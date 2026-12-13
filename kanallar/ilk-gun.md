@@ -2,9 +2,9 @@
 
 Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız "İlk Gün" serisine özgü olanları söyler.
 
-- Günde 1 bölüm. Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile zamanlanır. Kullanıcı otomatik
-  yayını onayladı.
-- Süre 45–60 sn (dikey Shorts). Uzun olduğu için render ~50 dk sürebilir; arka planda çalıştır.
+- Günde 1 bölüm. Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile her gün **17:00**'ye zamanlanır.
+  Kullanıcı otomatik yayını onayladı. Meslek izleyici yorumlarından seçilir (zamanlanmış görevin istemi).
+- Süre 55–75 sn (dikey Shorts). Render'ı 4 parçaya bölüp paralel çalıştır. Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6).
 - Ses bütçesi günde en fazla 500 kredi.
 - ElevenLabs akış adı: `İlk Gün — Bölüm <N> — <Meslek>`.
 - `shorts.py --kanal "İLK GÜN" --baslik "<Meslek>"`.
@@ -13,8 +13,8 @@ Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız "İlk Gün" serisine öz
 
 Atakan her bölümde yeni bir mesleğin ilk gününe başlar. Kıdemli Ferhat (kalın bıyıklı, kendinden çok emin) ona güler.
 Atakan sakin kalır, açıklama yapmaz. Sonunda Atakan'ın tuhaf hareketinin mantığı ortaya çıkar ve iş Ferhat'ın başına patlar.
-Son cümle en büyük sürpriz olur, ders verilmez. Her bölüm şu yazı kartıyla biter:
-"Atakan'ın sıradaki ilk günü hangi meslek olsun? Yorumlara yaz!"
+Son cümle en büyük sürpriz olur, ders verilmez. Final planının üstünde şu yazı durur (sesli değil):
+"Sıradaki meslek ne olsun? Yorumlara yaz!" Ardından döngülü son: anlatıcının ilk cümleye bağlanan sorusu ve ilk plana dönüş.
 
 Meslek seçimi, senaryo dokümanı ve yapılan bölümlerin kaydı zamanlanmış görevin kendi isteminde anlatılır. Senaryoyu
 para-stili filmine çevirirken:
@@ -22,7 +22,7 @@ para-stili filmine çevirirken:
 - Kanca (0–3 sn) → anlatıcı + 1. yazı kartı.
 - Kurulum, Dalga geçen, Kahraman, Tırmanış → Atakan ve Ferhat'ın replikleri, anlatıcı aralarda.
 - "Bak şimdi" ile başlayan Açıklama → anlatıcı; ekranda mantığı gösteren tek bir kahraman nesne.
-- Final → son vurucu replik, ardından kapanış kartı (2. yazı kartı).
+- Final → son vurucu replik + yorum çağrısı yazısı, ardından döngü planı (ilk planın setinde `loop: true`).
 - Senaryodaki 2,5 sn'lik çekim listesi plan sırasına rehberdir; birebir uymak zorunda değil, her plan 2–6 sn olabilir.
 
 ## Karakterler ve sesler
@@ -49,12 +49,12 @@ bir kahraman nesne (Atakan'ın tuhaf hareketinin nesnesi). Sette mesleği anlata
   TikTok `_000TLZqtub4UveXjM2u7L1l9a-tCbtWCUFm`, Instagram 29589614000700942.
 - `vidiq_social_post_draft_create` ile tek taslak. Ortak metin: senaryodaki başlık önerilerinden biriyle 1–2 cümlelik
   komik açıklama, "Atakan'ın sıradaki ilk günü hangi meslek olsun? Yorumlara yaz!" ve 5–6 Türkçe hashtag
-  (#ilkgün #çizgievren #<meslek> #komedi #shorts). Üç hedef de **aynı saatte, bugün 19:00** (Europe/Istanbul, +03:00):
-  - INSTAGRAM: bugün 19:00
-  - TIKTOK: bugün 19:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
-  - YOUTUBE: bugün 19:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek> 😂 #shorts` (≤100 karakter),
+  (#ilkgün #çizgievren #<meslek> #komedi #shorts). Üç hedef de **aynı saatte, bugün 17:00** (Europe/Istanbul, +03:00):
+  - INSTAGRAM: bugün 17:00
+  - TIKTOK: bugün 17:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
+  - YOUTUBE: bugün 17:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek> 😂 #shorts` (≤100 karakter),
     5–7 etiket
-- Taslak hazırsa `vidiq_social_post_publish`. 19:00 geçmişse üçünü birlikte 15 dk sonrasına koy (yine aynı saat). Bir hedef reddedilirse sebebini
+- Taslak hazırsa `vidiq_social_post_publish`. 17:00 geçmişse üçünü birlikte 15 dk sonrasına koy (yine aynı saat). Bir hedef reddedilirse sebebini
   düzeltmeyi dene; düzelmezse kalanları yayınla ve raporla.
 - Ücretli vidIQ aracı (compose vb.) kullanma. Yalnız bu üç Çizgi Evren hesabına paylaş.
 - Dosyayı ayrıca kullanıcıya da gönder (SendUserFile varsa).
@@ -62,3 +62,10 @@ bir kahraman nesne (Atakan'ın tuhaf hareketinin nesnesi). Sette mesleği anlata
 ## Rapor
 
 Meslek ve neden seçildiği, senaryo doc linki, film süresi, videonun indirme linki, her platformun zamanlanmış saati ve durumu, harcanan ve kalan ElevenLabs kredisi.
+
+## Yapılan bölümler
+
+| # | meslek | senaryo | film | paylaşım |
+|---|---|---|---|---|
+| 1 | Kurye | https://claude.ai/artifact/7YMfaW4sfjpKVsRmDNEann | (eski HyperFrames) | 2026-12-13 |
+| 2 | Aşçı | https://claude.ai/artifact/EjkG5aBBd5QMsxb7uirdUe | stories/ilk-gun-asci | 2026-12-14 17:00 |
