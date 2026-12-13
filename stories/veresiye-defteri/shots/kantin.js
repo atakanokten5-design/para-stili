@@ -26,8 +26,8 @@ let ahmet, murat, ledger, glass, glassHalo, bulb, bulbHalo;
 
 // times (absolute s): talk windows from the ElevenLabs word timings
 const T = {
-  K01: [7.68, 10.64], K02a: [11.06, 12.02], K02b: [12.18, 15.78], K03a: [16.16, 17.52], K03b: [17.76, 19.92],
-  K04a: [20.18, 22.74], K04c: [22.9, 23.62], K04b: [23.66, 26.04], WRITE: [14.0, 15.4],
+  K01: [7.68, 10.64], K02a: [10.90, 11.94], K02b: [12.02, 15.70], K03a: [16.16, 17.52], K03b: [17.76, 19.92],
+  K04a: [20.10, 22.66], K04c: [-2, -1], K04b: [22.90, 25.14], WRITE: [14.0, 15.4],
 };
 
 const pool = (g, w, h, cx, cy, r, a, col = WARM) => {
@@ -200,7 +200,7 @@ export async function setup(ctx, G) {
 const inW = (t, w) => t >= w[0] && t <= w[1];
 function act(t) {
   const shock = smoother(ramp(t, 16.05, 16.35)) * (1 - smoother(ramp(t, 19.9, 20.6)));
-  const deflate = smoother(ramp(t, 23.7, 24.4));
+  const deflate = smoother(ramp(t, 23.0, 23.7));
   const lift = smoother(ramp(t, 8.6, 9.3)) * (1 - smoother(ramp(t, 15.95, 16.15)));
   const mp = {
     mouth: talk(t, ...T.K01, 2) + talk(t, ...T.K03a, 3) * 1.3 + talk(t, ...T.K03b, 5),
