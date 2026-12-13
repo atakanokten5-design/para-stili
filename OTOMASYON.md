@@ -1,89 +1,67 @@
-# Şafak Sayar günlük para-stili Shorts
+# Günlük para-stili skeç filmleri
 
-Her gün bir Şafak Sayar skeci bu depodaki para-stili motoruyla filme çekilir ve yalnızca **YouTube Shorts** olarak
-Şafak Sayar kanalına yüklenir. Instagram, TikTok ve başka platform yok. Kullanıcı otomatik yayını onayladı.
+Kullanıcının bütün skeç videoları bu depodaki para-stili motoruyla, kâğıt kukla stilinde yapılır. Her gün bir zamanlanmış görev
+bir kanal için bir film çeker. Görev hangi kanal için çalıştığını söyler; o kanalın profilini `kanallar/` içinde oku:
 
-Önce `SKILL.md` ve `STIL_KITABI.md` dosyalarını oku. Örnek: `stories/veresiye-defteri/` (skeç 21, 30,6 sn).
+| profil | kanal | skeç kaynağı | nereye |
+|---|---|---|---|
+| `kanallar/safak-sayar.md` | Şafak Sayar (askerlik) | Claude Doc "Şafak Sayar skeç fikirleri" | yalnız YouTube Shorts, Zapier ile |
+| `kanallar/cizgi-evren.md` | Çizgi Evren (okul) | görev kendisi yazar | Instagram + TikTok + YouTube, vidIQ ile zamanlanır |
+| `kanallar/ilk-gun.md` | Çizgi Evren, "İlk Gün" serisi | Claude Docs senaryosu | paylaşılmaz, kullanıcıya indirme linki |
+
+Bu dosya ortak adımları anlatır. Ses tablosu, karakterler, setler, başlık ve yükleme profildedir; profil bu dosyayla
+çelişirse profil geçerlidir.
+
+Önce `SKILL.md` ve `STIL_KITABI.md` dosyalarını oku. Örnek film: `stories/veresiye-defteri/` (Şafak Sayar skeç 21, 30,6 sn).
 
 ## 1. Kurulum
+
+Önce depoyu `add_repo` (owner `atakanokten5-design`, repo `para-stili`, access `push`) ile ekle, sonra:
 
 ```bash
 git clone https://github.com/atakanokten5-design/para-stili && cd para-stili && git checkout otomasyon
 bash tools/kurulum.sh
 ```
 
-Önce depoyu `add_repo` (owner `atakanokten5-design`, repo `para-stili`, access `push`) ile ekle.
+## 2. Bütçe
 
-## 2. Skeçi seç
-
-- Skeçler Claude Doc "Şafak Sayar skeç fikirleri" içinde: doc id `8597ec0d-5cfe-47f6-9014-8e9efe2c1bd0`, gövde düğümü
-  `cff1041c-be12`.
-- Başlığının sonunda "🎬" işareti olmayan en küçük numaralı skeçi al.
-- Hiç kalmadıysa "Yedek fikirler" listesinin ilk maddesinden 4 sahnelik yeni bir skeç yaz. Kurallar dokümanın "Kurallar" bölümünde.
-- Bittikten sonra başlığın sonuna ` 🎬 YYYY-AA-GG` ekle (düz metin ekleme; başka bir şeye dokunma).
+- ElevenLabs `account_get_usage`: kalan kredi 3000'den azsa hiçbir şey üretme, bildir ve dur. Kredi üç görev arasında ortak.
+- `generations_count` 1. Bir üretimi asla tekrar başlatma: her başlatma ayrıca ücretlendirilir.
+- Günlük ses bütçesi profilde yazar. Görsel üretme. vidIQ'nun ücretli araçlarını kullanma.
 
 ## 3. Metin ve satırlar
 
-- Yapı (25–45 sn, Shorts için 58 sn'yi asla geçme):
+- Yapı (profildeki süreye uy):
   - Anlatıcı 1–2 cümleyle sahneyi kurar.
   - 1. yazı kartı vurucu cümleyi yazar.
-  - Skeçin replikleri **kelimesi kelimesine** dokümandaki gibidir.
-  - Sonda 2. yazı kartı ve anlatıcının tek cümlelik kapanışı gelir.
+  - Skeçin replikleri. Kaynak bir dokümansa **kelimesi kelimesine** oradaki gibi.
+  - Sonda 2. yazı kartı ve anlatıcının tek cümlelik kapanışı.
 - Sayılar yazıyla söylenir ("iki yüz kırk yedi").
-- Parantez içi sahne notları (bayılır, ağlayarak…) seslendirilmez; kuklanın hareketine çevrilir.
-- `voice/satirlar.json`: `kim` alanları `anlatici`, `kemal`, `murat`, `cavus`, `komutan`, `hasan`, `bora`, `sinan`, `emre`,
-  `fatih`, `selin`, `ahmet`, `anne`, `pamuk`.
+- Parantez içi sahne notları seslendirilmez; kuklanın hareketine çevrilir.
+- `voice/satirlar.json`: her satır `{id, kim, text}`. `kim` değerleri profildeki ses tablosundaki adlardır.
 - `voice/ses.json` içinde `"ayri_sesler": true`.
+- `voice/isimler.json`: `kim` → ekranda görünen ad (ör. `{"ogretmen_t02": "Kemal Hoca"}`). Dikey videoda konuşanın adı buradan
+  yazılır. Anlatıcıya ad yazılmaz.
 
 ## 4. Sesler (ElevenLabs, model `eleven_v4`, `generations_count` 1)
 
-| kim | voice_id |
-|---|---|
-| anlatıcı | COdkz4ChuvAg2K6SjDgy |
-| kemal | nhdKQlPtAiGaPMemdVVb |
-| murat | JLJv5u1SSuJtCgq35Lbi |
-| cavus | TjttUIReS7ilMpFyC37H |
-| komutan | EuXxf1RPMiSQu5kjqwZR |
-| hasan | 1FFHhxRxzSk9CuIG2VS6 |
-| bora | N2FBE4YTmkEcLbmsoKSy |
-| sinan | tgCTGyLaXXWb5TN6sS6N |
-| emre | NDwg6QapgJ6ruwE4JhiC |
-| fatih | wmrNHrMYqaw87bEKol5t |
-| selin | FZJ4zgeZglyoYfEXB25q |
-| ahmet | jSZVCUh9BpcfEReHzuUa |
-| anne | 3TVN4XRI2DCgooGeRXCC |
-
-- Önce `creative_create_flow` ile bir akış aç ve bütün üretimleri o akışa koy.
+- Önce `creative_create_flow` ile bir akış aç (adı profilde) ve bütün üretimleri o akışa koy.
 - Her karakterin replikleri için bir üretim yap; anlatıcı cümlelerini tek üretimde birleştir.
-- Duygu etiketleri kullanılabilir: `[shocked]`, `[calmly]`, `[chuckles]`.
-- Bir üretimi asla tekrar başlatma: her başlatma ayrıca ücretlendirilir.
-- Pamuk için ses üretme. Ekranda "Miyav." yazısı yeter.
-- Kredi bütçesi günde en fazla 350.
+- Duygu etiketlerini az kullan (`[shocked]`, `[calmly]`). Etiket okunuşu bozuyorsa kullanma: Veresiye Defteri'nde Ahmet Amca'nın
+  etiketli replikleri yanlış okundu ve yeniden yapılmak zorunda kalındı. Yaşlı / ağır karakterlerde etiket kullanma.
 - `creative_get_flow_run_status` ile bekle, mp3'leri indir (elevenlabsusercontent.com erişilebilir).
 - Kelime zamanlarına göre ffmpeg ile satırlara kes: `voice/satir/<id>.wav`, mono, 48 kHz.
 - `story.js` içindeki `LINES` ve konuşma pencereleri bu gerçek zamanlara göre yazılır.
 
 ## 5. Sahneler
 
-- `stories/_sablon/` klasörünü `stories/<skec-adi>/` olarak kopyala.
-- Seti en yakın mevcut setten türet: `stories/veresiye-defteri/shots/kantin.js` örneği. Mekânlar:
-  - koğuş: ranzalar, dolaplar
-  - içtima alanı: akşamüstü ya da sabah ışığı
-  - yemekhane: tepsi, kazan
-  - nöbet kulübesi: gece, tek lamba
-  - revir, telefon kulübesi, kantin
-- Gündüz sahnesi de kullan. Hep gece olmasın.
-- Karakter görünümleri (spec):
-  - **Askerler:** `hat: { style: 'kep', col: '#5a5a3a' }`, haki gövde `#5c5c3c`.
-  - **Kemal:** genç, saçı kısa.
-  - **Murat:** kısa koyu saç.
-  - **Çavuş Yılmaz:** bıyıklı, `brows: 'flat'`, kep biraz daha koyu.
-  - **Komutan:** gri saç, koyu yeşil-gri ceket `#3f4632`, kep `#3a3f2c`.
-  - **Hasan:** önlük (`apron`), şapkasız.
-  - **Ahmet Amca:** kantin örneğindeki gibi.
-  - **Doktor Selin:** beyaz önlük ceket `#ecebe6`, uzun saç.
-  - **Anne:** başörtüsüz, sıcak renkli hırka.
-- Her sahnede tek sıcak ışık ve parlayan tek bir kahraman nesne olmalı (çay bardağı, telefon ekranı, postal, tencere…).
+- `stories/_sablon/` klasörünü `stories/<ad>/` olarak kopyala (`<ad>`: küçük harf, Türkçe karaktersiz, tireli).
+- Seti en yakın mevcut setten türet. Örnek: `stories/veresiye-defteri/shots/kantin.js`. Kanalın setleri profilde.
+  Daha önce yapılmış bir kanal setini (`stories/*/shots/*.js`) yeniden kullanmak serbest ve hızlıdır.
+- Kukla görünümleri (spec) `engine/src/kukla.js` biçimindedir: `hair {style: short|side|fringe|curly|long, col}`,
+  `hat {style: kep|skullcap|wide|..., col}` ya da `null`, `collar`, `coat`, `shirt`, `apron`, `pants`, `shoes`, `moustache`,
+  `beard`, `glasses`, `brows: flat|sly|up`, `cheeks`. Karakterlerin spec'i profilde.
+- Her sahnede tek sıcak ışık ve parlayan tek bir kahraman nesne olmalı.
 - İsim etiketi (`nameLabel`) ve ipli etiket (`hangTag`) kullan. Yazı kartları `kart`.
 - `node render.mjs <ad> --stills=...` ile her planın karesini al ve **bak**:
   - eller doğru yerde mi?
@@ -97,34 +75,31 @@ bash tools/kurulum.sh
 cd engine
 node render.mjs <ad> --cues && python3 audio/mix.py ../stories/<ad>
 node render.mjs <ad> --name=<ad>
-cd .. && python3 tools/shorts.py stories/<ad> stories/<ad>/out/<ad>.mp4 stories/<ad>/out/<ad>_shorts.mp4 --baslik "<Skeç adı>"
+cd .. && python3 tools/shorts.py stories/<ad> stories/<ad>/out/<ad>.mp4 stories/<ad>/out/<ad>_shorts.mp4 \
+  --baslik "<Skeç adı>" --kanal "<KANAL ADI>"
 ```
 
-`render.mjs` çıktısı `out/<ad>.mp4` değilse, `out/` içindeki en yeni mp4'ü kullan. Shorts videosundan 3 kare alıp bak.
+- `render.mjs` çıktısı `out/<ad>.mp4` değilse, `out/` içindeki en yeni mp4'ü kullan.
+- Tam boy render yaklaşık 1,7 sn/kare sürer (30 sn film ≈ 26 dk). Uzun komutu arka planda çalıştır ve bitmesini bekle.
+- Shorts videosundan 3 kare alıp bak. `ffprobe` ile süre ve ses akışını kontrol et.
 
-## 7. Yükleme (yalnız YouTube)
+## 7. Yükleme
 
-- `vidiq_video_upload` (localFile) ile `_shorts.mp4` dosyasını yükle. Verilen komutu çalıştır, hazır olana kadar
-  uploadId'yi yokla ve indirme URL'sini al. Bu adım yalnız dosya barındırmak için; vidIQ'da gönderi açma.
-- Zapier `YouTubeV4CLIAPI` → `upload_video` ile Şafak Sayar kanalına yükle:
-  - kanal: @safaksayar5, UCSw9bYyTfMEpe0WAJG5Bing; bağlantı 029fdb14-140d-821f-a27a-ec696ab89d0e
-  - başlık: `<Skeç adı> 😂 #Shorts #askerlik #şafaksayar`, en fazla 100 karakter
-  - açıklama: iki satır özet ve `#Shorts #askerlik #asker #şafak #komedi`
-  - gizlilik: `public`, kategori: Comedy (23), çocuklar için yapılmadı
-- Yükleme başarısız olursa bir kez daha dene. Yine olmazsa videonun vidIQ indirme linkini bildirimde ver.
+Profildeki "Yükleme" bölümüne göre. Dosya barındırma her kanalda aynı:
+`vidiq_video_upload` (localFile) ile `_shorts.mp4` dosyasını yükle, verilen komutu çalıştır, hazır olana kadar uploadId'yi
+yokla ve `videoUrl` al.
 
 ## 8. Kaydet
 
-- `stories/<ad>/` klasörünü `otomasyon` dalına commit'le ve gönder. `out/`, `audio/*.wav` gibi üretilen dosyalar
-  `.gitignore` ile dışarıda kalır.
-- Commit sonuna iki satır ekle:
-  - `Co-Authored-By: Claude <noreply@anthropic.com>`
-  - oturumun linki
-- Bitirirken kısa bir Türkçe özet yaz: skeç, süre, YouTube linki, harcanan ElevenLabs kredisi.
+- `stories/<ad>/` klasörünü `otomasyon` dalına commit'le ve gönder (`git push origin otomasyon`). `out/`, `audio/*.wav` gibi
+  üretilen dosyalar `.gitignore` ile dışarıda kalır.
+- Commit sonuna iki satır ekle: `Co-Authored-By: Claude <noreply@anthropic.com>` ve oturumun linki.
+- Bitirirken kısa bir Türkçe rapor yaz (profilde ne olacağı yazar). Hata varsa yapılanı, hatayı ve kullanıcının ne yapması
+  gerektiğini yaz. Ağ engeli çıkarsa ortam ayarını değiştirmeye çalışma, raporla.
 
-## Yapma
+## Yapma (bütün kanallar)
 
-- Instagram'a, TikTok'a ya da başka bir platforma yükleme.
+- Bir kanalın videosunu başka bir kanala yükleme. Şafak Sayar videosu Çizgi Evren'e, Çizgi Evren videosu Şafak Sayar'a asla.
 - vidIQ'nun ücretli araçlarını kullanma.
-- Gerçek kişi, gerçek birlik adı, silah, şiddet, siyaset ya da din kullanma.
+- Gerçek kişi, marka, gerçek birlik/okul adı, silah, şiddet, siyaset ya da din kullanma.
 - Referans kanalın karakterlerini, haritalarını ya da grafiklerini kullanma (`STIL_KITABI.md` "Asla alma").

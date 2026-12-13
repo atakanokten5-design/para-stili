@@ -2,7 +2,7 @@
 #   python3 tools/shorts.py stories/<ad> <film.mp4> <cikti.mp4> --baslik "Veresiye Defteri" [--kanal "ŞAFAK SAYAR"]
 # Arka plan: filmin bulanık, koyulaştırılmış büyütülmüş hâli. Film ortada. Üstte kanal adı ve skeç başlığı,
 # altta o an konuşulan satırın altyazısı (konuşanın adı + metin). Satır zamanları story.js LINES, metinler
-# voice/satirlar.json, süreler voice/satir/<id>.wav dosyalarından gelir. Yazı tipleri depodaki fonts/ klasöründe.
+# voice/satirlar.json, konuşanın ekrandaki adı voice/isimler.json (varsa), süreler voice/satir/<id>.wav dosyalarından gelir. Yazı tipleri depodaki fonts/ klasöründe.
 import argparse, json, pathlib, re, subprocess, textwrap
 
 ap = argparse.ArgumentParser()
@@ -19,6 +19,8 @@ lines = re.findall(r"\['([^']+)',\s*([\d.]+)\]", re.search(r'export const LINES\
 satir = {L['id']: L for L in json.load(open(story / 'voice' / 'satirlar.json', encoding='utf-8'))}
 isim = {'murat': 'Murat', 'kemal': 'Kemal', 'cavus': 'Çavuş Yılmaz', 'komutan': 'Komutan', 'hasan': 'Hasan', 'bora': 'Bora',
         'sinan': 'Sinan', 'emre': 'Emre', 'fatih': 'Onbaşı Fatih', 'selin': 'Doktor Selin', 'ahmet': 'Ahmet Amca', 'anne': 'Anne', 'pamuk': 'Pamuk'}
+_ij = story / 'voice' / 'isimler.json'
+if _ij.exists(): isim.update(json.load(open(_ij, encoding='utf-8')))
 isim.update(json.loads(a.isimler))
 
 def dur(p):
