@@ -6,7 +6,7 @@ bir kanal için bir film çeker. Görev hangi kanal için çalıştığını sö
 | profil | kanal | skeç kaynağı | nereye |
 |---|---|---|---|
 | `kanallar/safak-sayar.md` | Şafak Sayar (askerlik) | Claude Doc "Şafak Sayar skeç fikirleri" | yalnız YouTube Shorts, Zapier ile |
-| `kanallar/cizgi-evren.md` | Çizgi Evren (okul) | görev kendisi yazar | Instagram + TikTok + YouTube, vidIQ ile zamanlanır |
+| `kanallar/cizgi-evren.md` | Çizgi Evren (okul) | Claude Doc "Sınıf Hâlleri — Skeç Serisi" | Instagram + TikTok + YouTube, vidIQ ile zamanlanır |
 | `kanallar/ilk-gun.md` | Çizgi Evren, "İlk Gün" serisi | Claude Docs senaryosu | paylaşılmaz, kullanıcıya indirme linki |
 
 Bu dosya ortak adımları anlatır. Ses tablosu, karakterler, setler, başlık ve yükleme profildedir; profil bu dosyayla
