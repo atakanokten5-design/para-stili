@@ -1,0 +1,11 @@
+[
+ {"id": "L01", "kim": "anlatici", "text": "Her kışlanın bir kantini vardır."},
+ {"id": "L02", "kim": "anlatici", "text": "Her kantinin de kalın bir defteri."},
+ {"id": "L03", "kim": "anlatici", "text": "Asker gider, defter kalır."},
+ {"id": "K01", "kim": "murat", "text": "Ahmet Amca, ben yarın gidiyorum, bir çay alayım."},
+ {"id": "K02", "kim": "ahmet", "text": "Hay hay oğlum. Defterde iki yüz kırk yedi çay borcun var, ona da ekleyeyim."},
+ {"id": "K03", "kim": "murat", "text": "İki yüz kırk yedi mi? Ben iki yılda o kadar çay içmedim ki!"},
+ {"id": "K04", "kim": "ahmet", "text": "İçmedin ama Kemal'e ısmarladın. Kemal'in de defteri var, merak etme."},
+ {"id": "L04a", "kim": "anlatici", "text": "Şafak sıfır."},
+ {"id": "L04b", "kim": "anlatici", "text": "Borç: iki yüz kırk sekiz çay."}
+]

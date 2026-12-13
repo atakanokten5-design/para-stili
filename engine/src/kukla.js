@@ -286,6 +286,11 @@ export function drawKukla(g, spec, pose = {}, x = 0, y = 0, R = 100) {
       g.beginPath(); g.ellipse(0, hy - .8, 1.7, .36, -.06, 0, Math.PI * 2); outlined(g, T.col, 1);
       g.beginPath(); g.moveTo(-.72, hy - .86); g.quadraticCurveTo(-.7, hy - 1.75, 0, hy - 1.72); g.quadraticCurveTo(.7, hy - 1.75, .72, hy - .86); g.closePath(); outlined(g, shade(T.col, 1.1), 1);
       if (T.plume) { g.beginPath(); g.moveTo(.4, hy - 1.2); g.bezierCurveTo(1.0, hy - 2.1, 1.7, hy - 1.8, 1.85, hy - 1.15); g.bezierCurveTo(1.4, hy - 1.5, .9, hy - 1.45, .5, hy - 1.0); g.closePath(); outlined(g, T.plume, 1, .05); }
+    } else if (T.style === 'kep') {
+      // soldier's field cap: straight-sided crown, flat top, short visor in front
+      g.beginPath(); g.moveTo(-.9, hy - .7); g.lineTo(-.84, hy - 1.42); g.quadraticCurveTo(0, hy - 1.52, .84, hy - 1.42); g.lineTo(.9, hy - .7); g.closePath(); outlined(g, T.col, 1);
+      g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = .05; g.beginPath(); g.moveTo(-.86, hy - .98); g.lineTo(.86, hy - .98); g.stroke();
+      g.beginPath(); g.ellipse(0, hy - .66, 1.05, .17, 0, 0, Math.PI * 2); outlined(g, shade(T.col, .8), 1, .06);
     } else if (T.style === 'skullcap') {
       g.beginPath(); g.arc(0, hy - .3, .78, Math.PI * 1.08, Math.PI * 1.92); g.closePath(); outlined(g, T.col, 1, .06);
     }
