@@ -148,6 +148,22 @@ def fx(c):
     elif k == 'ruzgar':
         n = int(max(d, .8) * SR); tt = np.arange(n) / SR; x = pad([hz('D4'), hz('A4'), hz('E5')], n / SR, .5, 2500, att=.3, rel=.4)
         put(sfx, t, x * .15)
+    elif k == 'cizirti':   # pan sizzle: crackling high noise (dur)
+        n = int(max(d, .5) * SR); tt = np.arange(n) / SR
+        x = band(rng.normal(0, 1, n), 2500, 9000) * (.6 + .4 * (rng.random(n) < .02))
+        x *= np.minimum(1, np.minimum(tt / .2, (n / SR - tt) / .3)).clip(0, 1); put(sfx, t, x * .035 * c.get('g', 1))
+    elif k == 'serpme':    # a handful of salt / sugar: a short dry rain of ticks
+        n = int(.55 * SR); x = np.zeros(n)
+        for j in range(60): i = int(rng.uniform(0, .45) * SR); x[i:i + 60] += rng.normal(0, 1, 60) * np.exp(-np.arange(60) / 12)
+        put(sfx, t, band(x, 3000, 11000) * .09 * c.get('g', 1))
+    elif k == 'tangir':    # tray / spoon on metal
+        put(sfx, t, bell(hz('C6') * 1.37, .9, .3)); put(sfx, t + .05, bell(hz('G6') * 1.11, .7, .22)); put(sfx, t, click(8, 800, 6000, .3))
+    elif k == 'davul': put(sfx, t, boom(.7, 90, 45, .7)); put(sfx, t + .02, click(20, 150, 2000, .3))
+    elif k == 'gulus':     # a short crowd laugh
+        n = int(1.4 * SR); tt = np.arange(n) / SR; x = np.zeros(n)
+        for j in range(6):
+            f = rng.uniform(150, 320); x += np.sin(2 * np.pi * f * tt * (1 + .03 * np.sin(2 * np.pi * 7 * tt))) * (.5 + .5 * np.sign(np.sin(2 * np.pi * rng.uniform(4, 6) * tt + j)))
+        x = band(x, 150, 2500) / 6 * np.exp(-tt * 1.4) * np.minimum(1, tt / .08); put(sfx, t, x * .05)
 for c in cfg['cues']: fx(c)
 
 # ------------------------------------------------------------------ mix + master

@@ -32,6 +32,7 @@ para-stili filmine çevirirken:
 | anlatici | — | — | cr2lC2WaRs7cWjykJZFc (enerjik, hızlı) |
 | atakan | Atakan | genç, `hair short` koyu, `hat: { style: 'kep', col: '#c0392b' }` (kırmızı kep), mesleğin kıyafeti + mesleğe uygun bir el nesnesi | 0yPH5QBdN7W2kpLjfaL4 (sakin) |
 | ferhat | Kıdemli Ferhat | kalın `moustache`, `brows: 'sly'`, biraz geniş gövde (`bodyW`), mesleğin kıyafeti | xtPlXcRNvdlUVw2QsITM (kendinden emin, komik) |
+| garson | Garson | ince, siyah yelek (`GARSON` in `stories/ilk-gun-asci/shots/_ortak.js`) | BYEWHFyDLw2N4T4XAVh8 (Mert, doğal) |
 
 Diğer karakterler (müşteri, patron…) gerekirse `creative_list_voices` (languages `tr`) ile seç ve bu tabloya ekleyip commit'le,
 böylece sonraki bölümlerde aynı ses kullanılır.

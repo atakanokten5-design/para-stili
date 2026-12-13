@@ -184,6 +184,12 @@ export function drawKukla(g, spec, pose = {}, x = 0, y = 0, R = 100) {
     else for (let i = 0; i <= 14; i++) { const a = Math.PI * (1.05 - i / 14 * 1.1), rr = 1.12 + (i % 2) * .12; g.lineTo(Math.cos(a) * rr, hy + .25 + Math.sin(a) * -1 * rr * .95 + (i % 2) * .05); }
     g.closePath(); outlined(g, H.col, 1);
   }
+  if (H.style === 'braids') {
+    for (const sd of [-1, 1]) {
+      for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(sd * (1.0 + i * .06), hy + .15 + i * .38, .2, .24, sd * .2, 0, 7); outlined(g, H.col, 1, .05); }
+      g.beginPath(); g.arc(sd * 1.22, hy + 1.65, .1, 0, 7); outlined(g, H.tie ?? '#d8453a', 1, .04);
+    }
+  }
   // collar under the chin
   if (S.collar === 'ruff') {
     const n = 22;
@@ -270,6 +276,10 @@ export function drawKukla(g, spec, pose = {}, x = 0, y = 0, R = 100) {
     else { g.moveTo(-.98, hy - .15); g.quadraticCurveTo(-.9, hy - 1.08, 0, hy - 1.08); g.quadraticCurveTo(.9, hy - 1.08, .98, hy - .15); g.quadraticCurveTo(.6, hy - .7, 0, hy - .72); g.quadraticCurveTo(-.6, hy - .7, -.98, hy - .15); }
     outlined(g, H.col, 1, .06);
   }
+  if (H.style === 'braids') {
+    g.beginPath(); g.moveTo(-1.0, hy - .05); g.quadraticCurveTo(-.95, hy - 1.12, 0, hy - 1.12); g.quadraticCurveTo(.95, hy - 1.12, 1.0, hy - .05); g.quadraticCurveTo(.6, hy - .55, .05, hy - .62); g.lineTo(0, hy - .9); g.lineTo(-.05, hy - .62); g.quadraticCurveTo(-.6, hy - .55, -1.0, hy - .05);
+    outlined(g, H.col, 1, .06);
+  }
   if ((H.style === 'long' || H.style === 'curly') && !S.hat) {
     g.beginPath(); g.moveTo(-1.0, hy - .05); g.quadraticCurveTo(-.95, hy - 1.12, 0, hy - 1.12); g.quadraticCurveTo(.95, hy - 1.12, 1.0, hy - .05); g.quadraticCurveTo(.5, hy - .6, 0, hy - .55); g.quadraticCurveTo(-.5, hy - .6, -1.0, hy - .05);
     outlined(g, H.col, 1, .06);
@@ -291,6 +301,20 @@ export function drawKukla(g, spec, pose = {}, x = 0, y = 0, R = 100) {
       g.beginPath(); g.moveTo(-.9, hy - .7); g.lineTo(-.84, hy - 1.42); g.quadraticCurveTo(0, hy - 1.52, .84, hy - 1.42); g.lineTo(.9, hy - .7); g.closePath(); outlined(g, T.col, 1);
       g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = .05; g.beginPath(); g.moveTo(-.86, hy - .98); g.lineTo(.86, hy - .98); g.stroke();
       g.beginPath(); g.ellipse(0, hy - .66, 1.05, .17, 0, 0, Math.PI * 2); outlined(g, shade(T.col, .8), 1, .06);
+    } else if (T.style === 'toque') {
+      // chef's hat: a band and a puffed top (three bumps); T.band colours the band, T.tilt leans it
+      g.save(); g.translate(0, hy - .7); g.rotate(T.tilt ?? 0); g.translate(0, -(hy - .7));
+      g.beginPath(); g.moveTo(-.78, hy - 1.05);
+      g.bezierCurveTo(-1.35, hy - 1.25, -1.2, hy - 2.05, -.55, hy - 1.95);
+      g.bezierCurveTo(-.45, hy - 2.55, .45, hy - 2.55, .55, hy - 1.95);
+      g.bezierCurveTo(1.2, hy - 2.05, 1.35, hy - 1.25, .78, hy - 1.05); g.closePath(); outlined(g, T.col ?? '#f6f3ec', 1, .06);
+      g.strokeStyle = 'rgba(27,20,17,.25)'; g.lineWidth = .04; g.beginPath(); g.moveTo(-.4, hy - 1.15); g.quadraticCurveTo(-.45, hy - 1.6, -.3, hy - 1.9); g.moveTo(.35, hy - 1.15); g.quadraticCurveTo(.42, hy - 1.6, .28, hy - 1.9); g.stroke();
+      g.beginPath(); g.moveTo(-.86, hy - .62); g.lineTo(-.8, hy - 1.1); g.lineTo(.8, hy - 1.1); g.lineTo(.86, hy - .62); g.closePath(); outlined(g, T.band ?? '#ebe6da', 1, .06);
+      g.restore();
+    } else if (T.style === 'kasket') {
+      // flat cap: low rounded crown, short peak to the front-left
+      g.beginPath(); g.moveTo(-.98, hy - .45); g.quadraticCurveTo(-1.02, hy - 1.15, 0, hy - 1.18); g.quadraticCurveTo(1.0, hy - 1.15, 1.02, hy - .5); g.quadraticCurveTo(0, hy - .72, -.98, hy - .45); g.closePath(); outlined(g, T.col, 1);
+      g.beginPath(); g.moveTo(-1.0, hy - .48); g.quadraticCurveTo(-1.45, hy - .5, -1.38, hy - .36); g.quadraticCurveTo(-.6, hy - .42, .2, hy - .62); g.closePath(); outlined(g, shade(T.col, .8), 1, .05);
     } else if (T.style === 'skullcap') {
       g.beginPath(); g.arc(0, hy - .3, .78, Math.PI * 1.08, Math.PI * 1.92); g.closePath(); outlined(g, T.col, 1, .06);
     }
