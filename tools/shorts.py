@@ -1,5 +1,5 @@
 # shorts.py : 16:9 filmi YouTube Shorts için dikey (1080 x 1920) videoya çevirir.
-#   python3 tools/shorts.py stories/<ad> <film.mp4> <cikti.mp4> --baslik "Veresiye Defteri" [--kanal "ŞAFAK SAYAR"]
+#   python3 tools/shorts.py stories/<ad> <film.mp4> <cikti.mp4> --baslik "Veresiye Defteri" [--kanal "İLK GÜN"]
 # Arka plan: filmin bulanık, koyulaştırılmış büyütülmüş hâli. Film ortada. Üstte kanal adı ve skeç başlığı,
 # altta o an konuşulan satırın altyazısı (konuşanın adı + metin). Satır zamanları story.js LINES, metinler
 # voice/satirlar.json, konuşanın ekrandaki adı voice/isimler.json (varsa), süreler voice/satir/<id>.wav dosyalarından gelir. Yazı tipleri depodaki fonts/ klasöründe.
@@ -7,7 +7,7 @@ import argparse, json, pathlib, re, subprocess, textwrap
 
 ap = argparse.ArgumentParser()
 ap.add_argument('story'); ap.add_argument('film'); ap.add_argument('out')
-ap.add_argument('--baslik', required=True); ap.add_argument('--kanal', default='ŞAFAK SAYAR')
+ap.add_argument('--baslik', required=True); ap.add_argument('--kanal', default='İLK GÜN')
 ap.add_argument('--isimler', default='{}', help='kim -> görünen ad, JSON. anlatıcı için ad yazılmaz')
 a = ap.parse_args()
 
@@ -17,8 +17,7 @@ F = lambda n: str(root / 'fonts' / n).replace(':', r'\:')
 src = (story / 'story.js').read_text(encoding='utf-8')
 lines = re.findall(r"\['([^']+)',\s*([\d.]+)\]", re.search(r'export const LINES\s*=\s*\[(.*?)\];', src, re.S).group(1))
 satir = {L['id']: L for L in json.load(open(story / 'voice' / 'satirlar.json', encoding='utf-8'))}
-isim = {'murat': 'Murat', 'kemal': 'Kemal', 'cavus': 'Çavuş Yılmaz', 'komutan': 'Komutan', 'hasan': 'Hasan', 'bora': 'Bora',
-        'sinan': 'Sinan', 'emre': 'Emre', 'fatih': 'Onbaşı Fatih', 'selin': 'Doktor Selin', 'ahmet': 'Ahmet Amca', 'anne': 'Anne', 'pamuk': 'Pamuk'}
+isim = {'atakan': 'Atakan', 'ferhat': 'Kıdemli Ferhat'}
 _ij = story / 'voice' / 'isimler.json'
 if _ij.exists(): isim.update(json.load(open(_ij, encoding='utf-8')))
 isim.update(json.loads(a.isimler))
