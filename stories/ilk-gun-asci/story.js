@@ -33,13 +33,13 @@ export const SHOTS = [
   { id: 'f01', mod: 'mutfak', t0: 62.30, t1: 66.65, v: 'donus', in: 'whip' },
   { id: 'f02', mod: 'yakin', t0: 66.65, t1: 70.15, v: 'patron', in: 'dive' },
   { id: 'f03', mod: 'mutfak', t0: 70.15, t1: 74.25, v: 'final' },
-  { id: 'k02', mod: 'kart', t0: 74.25, t1: 79.90, text: "Atakan'ın sıradaki ilk günü", text2: 'hangi meslek olsun? Yorumlara yaz!', start: .15, yaz: 1.4, yaz2: 1.6, size: 84 },
+  { id: 'd01', mod: 'mutfak', t0: 74.25, t1: 77.20, v: 'dongu', in: 'whip', loop: true },   // döngü: son kare = ilk kare (a01, t 0)
 ];
-export const DUR = 79.9;
+export const DUR = 77.2;   // tam 2316 kare; d01 filmin başına dikişsiz bağlanır
 // voice: [line id, start (s)]. Files are voice/satir/<id>.wav; who speaks (kim) is in voice/satirlar.json.
 export const LINES = [['L01', 0.30], ['L02', 6.15], ['L03', 11.75], ['L04', 15.15], ['F01', 19.35], ['L05', 24.95], ['L06', 28.40],
   ['L07', 33.05], ['F02', 37.20], ['L08', 39.65], ['L09', 43.25], ['L10', 48.80], ['L11', 52.15], ['L12', 57.05], ['L13', 62.30],
-  ['G01', 66.65], ['G02', 70.15], ['L14', 74.50]];
+  ['G01', 66.65], ['G02', 70.15], ['L15', 74.50]];
 export const CUES = [];
 export const QUIET = [];
 
@@ -84,7 +84,7 @@ export function frame(t, ctx) {
       m.frame(s.dur / 2, ctx, GROUPS[s.mod], { ...s, t: s.t0 + s.dur / 2 });
       ref = { p: ctx.cam.position.clone(), q: ctx.cam.quaternion.clone(), f: ctx.cam.fov };
     }
-    look = { ...look, ...(m.frame(tl, ctx, GROUPS[s.mod], { ...s, t }) || {}) };
+    look = { ...look, ...(m.frame(tl, ctx, GROUPS[s.mod], { ...s, t: s.loop ? t - DUR : t }) || {}) };
     if (ref) {
       const c = ctx.cam, k = s.calm;
       c.position.lerpVectors(ref.p, c.position.clone(), k);
@@ -120,5 +120,20 @@ export function overlay(g, t, ctx, look) {
   if (s.mod === 'kart') return typeCard(g, s.text, tl, { start: s.start, dur: s.yaz, size: s.size ?? 112 });
   if (s.mod === 'bolum') return chapterCard(g, s.num, s.title, tl);
   const m = MODS[s.mod];
-  if (m?.overlay) m.overlay(g, tl, ctx, { ...s, t });
+  if (m?.overlay) m.overlay(g, tl, ctx, { ...s, t: s.loop ? t - DUR : t });
+  if (s.id === 'f03') ctaBanner(g, tl);
+}
+
+// yorum çağrısı: döngülü sonda sesli soru yok, final planının üstünde yazı olarak durur
+function ctaBanner(g, tl) {
+  const a = Math.min(1, Math.max(0, (tl - .5) / .35));
+  if (a <= 0) return;
+  const txt = 'Sıradaki meslek ne olsun? Yorumlara yaz!';
+  g.save(); g.globalAlpha = a;
+  g.font = `700 58px ${FONTS.card}`; g.textBaseline = 'middle'; g.textAlign = 'center';
+  const w = g.measureText(txt).width + 80, y = 120 - (1 - a) * 20;
+  g.fillStyle = 'rgba(12,8,6,.82)'; g.beginPath(); g.roundRect(960 - w / 2, y - 48, w, 96, 48); g.fill();
+  g.lineWidth = 4; g.strokeStyle = PAL.amber; g.stroke();
+  g.fillStyle = PAL.amber; g.fillText(txt, 960, y + 2);
+  g.restore();
 }

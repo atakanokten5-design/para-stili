@@ -74,6 +74,18 @@ Kullanıcı Aşçı bölümünün müziğini beğendi ve bütün videolarda bu y
   - Kapanışta sakin (~0,45).
 - Sonuçtaki çarpan `m * 1.7` kalsın. `mix.py` konuşma altında müziği zaten kısar.
 - Kontrol: `ffmpeg -i audio/music.wav -af volumedetect` ortalaması konuşmadan ~10 dB aşağıda olmalı (ses ≈ −20 dB, müzik ≈ −30 dB).
+- Döngülü sonda müziğin son iki ölçüsü tam `DUR`'da biter ve başa bağlanır, sönme yapılmaz (aşağıya bak).
+
+### Döngülü son (her filmde)
+
+Shorts sonunda video fark edilmeden başa dönsün, izleyici yeniden izlesin. Örnek: `stories/ilk-gun-asci/` (shot `d01`).
+
+- Anlatıcının son cümlesi filmin ilk cümlesine bağlanan bir sorudur ("Peki bütün bunlar nasıl mı başladı?").
+  Son cümlenin bitişiyle `DUR` arası ~0,15 sn; ilk satır 0,3 sn'de başlar.
+- Son plan ilk planın setinde `loop: true` ile çekilir: story.js oyunculuğa `t - DUR` verir, kamera ilk planın ilk
+  pozunda durur. Yani son kare, ilk karenin aynısıdır. `DUR × 30` tam sayı olmalı.
+- Yorum çağrısı ("Sıradaki meslek ne olsun? Yorumlara yaz!") sesli değil, bir önceki planın üstünde yazı olarak durur.
+- İlk planın sesi (cızırtı vb.) son planda da çalar, böylece ses de dikişsiz geçer.
 
 ## 7. Render ve dikey video
 

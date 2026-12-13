@@ -261,7 +261,7 @@ export function frame(tl, ctx, G, info) {
   tickets.forEach((tk, i) => { tk.rotation.z = .07 * Math.sin(t * 2.3 + i * 1.7) + (v === 'ray' ? .05 * Math.sin(t * 5.1 + i) : 0); });
   // buhar
   for (const s of steam) {
-    const b = s.userData.base, ph = (t * .45 + s.userData.ph) % 1;
+    const b = s.userData.base, ph = (((t * .45 + s.userData.ph) % 1) + 1) % 1;
     s.position.set(b[0] + .08 * Math.sin(t * 1.3 + s.userData.ph * 9), b[1] + .1 + ph * .9, b[2] - .05);
     s.scale.setScalar(.6 + ph * 1.1); s.material.opacity = Math.sin(ph * Math.PI) * .55 * ((b === PAN_A ? panA : panF).visible ? 1 : 0);
   }
@@ -284,7 +284,15 @@ export function frame(tl, ctx, G, info) {
     case 'donus': cam = C([1.25, 1.25, 2.75], [1.15, 1.22, 2.45], [1.15, .95, -.9], 34); focus = 3.0; break;
     default: cam = C([1.0, 1.1, 1.35], [.9, 1.08, 1.05], [.95, 1.0, -1.1], 31); focus = 2.4;
   }
+  if (v === 'dongu') {          // döngü: kamera 'seker' planının ilk pozuna gelir ve orada durur (sonraki kare filmin ilk karesi)
+    const q = smoother(clamp01(tl / info.dur));
+    cam = { pos: [.15, 1.38, 2.7].map((x, i) => lerp(x, [-.55, 1.2, 1.0][i], q)), look: [-.15, .98, -1.1].map((x, i) => lerp(x, [-.58, .86, -1.0][i], q)), fov: lerp(35, 30, q) };
+    focus = lerp(3.6, 1.6, q);
+  }
   setCam(ctx.cam, cam);
+  if (v === 'dongu') { const q = smoother(clamp01(tl / info.dur));
+    return { bg: '#0b0806', focus, coc: lerp(7, 9, q), range: lerp(2.0, .7, q), nearK: 1.5, bloom: .75, bloomAt: .95, vignette: .5, vigSize: .95,
+      sat: 1.06, contrast: 1.05, grain: .02, lift: [.012, .01, .016] }; }
   const close = v === 'seker' || v === 'tuz3' || v === 'ray';
   return { bg: '#0b0806', focus, coc: close ? 9 : 7, range: close ? .7 : 2.0, nearK: 1.5, bloom: .75, bloomAt: .95, vignette: .5, vigSize: .95,
     sat: 1.06, contrast: 1.05, grain: .02, lift: [.012, .01, .016] };
@@ -313,6 +321,7 @@ export const CUES = info => {
     case 'tuz3': return [{ t: r(T.throw3[0] + .4), k: 'serpme', g: 1.8 }, { t: r(T.throw3[0] + .6), k: 'serpme', g: 1.4 }, { t: 3.0, k: 'sonme' }];
     case 'okudu': return [{ t: .3, k: 'kagit' }, { t: r(T.nod), k: 'tik' }];
     case 'donus': return [{ t: .1, k: 'kapi' }, { t: .4, k: 'adim' }, { t: .8, k: 'adim' }, { t: 1.2, k: 'adim' }, { t: r(T.give[0] + .2), k: 'kagit' }];
+    case 'dongu': return [{ t: .5, k: 'cizirti', dur: 2.45, g: .8 }];
     case 'final': return [{ t: r(T.G02[1] - .25), k: 'davul' }, { t: r(T.shDrop + .28), k: 'tangir' }, { t: r(T.shDrop + .4), k: 'gulus' }];
   }
   return [];

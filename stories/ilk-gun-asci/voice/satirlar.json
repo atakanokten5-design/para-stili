@@ -1,20 +1,92 @@
 [
- {"id": "L01", "kim": "anlatici", "text": "İlk iş gününde Atakan, menemene tuz yerine şeker attı."},
- {"id": "L02", "kim": "anlatici", "text": "Öğle saati, lokanta tamamen dolu. Mutfakta on iki sipariş birikmiş."},
- {"id": "L03", "kim": "anlatici", "text": "Atakan'ın ilk sınavı dört numaralı masanın menemeni."},
- {"id": "L04", "kim": "anlatici", "text": "Yanında yirmi yıllık usta Ferhat var. Kaşığı bırakıp gülüyor."},
- {"id": "F01", "kim": "ferhat", "text": "Menemene şeker mi? Oğlum sen aşçı değil, pastacı olmuşsun!"},
- {"id": "L05", "kim": "anlatici", "text": "Atakan cevap vermiyor. Karıştırmaya devam ediyor."},
- {"id": "L06", "kim": "anlatici", "text": "Ferhat kendi menemenine bir avuç tuz atıyor. Sonra bir avuç daha."},
- {"id": "L07", "kim": "anlatici", "text": "Garson Atakan'ın tabağını götürürken Ferhat arkasından bağırıyor."},
- {"id": "F02", "kim": "ferhat", "text": "Geri gelir o, yaz bir kenara!"},
- {"id": "L08", "kim": "anlatici", "text": "O kadar emin ki üçüncü avucu da atıyor, bakmadan."},
- {"id": "L09", "kim": "anlatici", "text": "Bak şimdi. Sen de siparişe \"soğansız olsun\" yazıp yine soğanlı yemek aldın, değil mi?"},
- {"id": "L10", "kim": "anlatici", "text": "Çünkü kimse o notu okumuyor. Atakan okudu."},
- {"id": "L11", "kim": "anlatici", "text": "Dört numaranın fişinde yazıyordu: \"Şekerli olsun, torunum öyle seviyor.\""},
- {"id": "L12", "kim": "anlatici", "text": "Salonda küçük bir kız menemenden bir kaşık alıyor ve dedesine kocaman gülümsüyor."},
- {"id": "L13", "kim": "anlatici", "text": "Tam o sırada Ferhat'ın tabağı geri geliyor. Garson fişi uzatıyor:"},
- {"id": "G01", "kim": "garson", "text": "\"Tuzsuz olsun, tansiyonum var.\" Patron."},
- {"id": "G02", "kim": "garson", "text": "Ferhat abi, patron diyor ki yarın senin de ilk günün."},
- {"id": "L14", "kim": "anlatici", "text": "Atakan'ın sıradaki ilk günü hangi meslek olsun? Yorumlara yaz!"}
+ {
+  "id": "L01",
+  "kim": "anlatici",
+  "text": "İlk iş gününde Atakan, menemene tuz yerine şeker attı."
+ },
+ {
+  "id": "L02",
+  "kim": "anlatici",
+  "text": "Öğle saati, lokanta tamamen dolu. Mutfakta on iki sipariş birikmiş."
+ },
+ {
+  "id": "L03",
+  "kim": "anlatici",
+  "text": "Atakan'ın ilk sınavı dört numaralı masanın menemeni."
+ },
+ {
+  "id": "L04",
+  "kim": "anlatici",
+  "text": "Yanında yirmi yıllık usta Ferhat var. Kaşığı bırakıp gülüyor."
+ },
+ {
+  "id": "F01",
+  "kim": "ferhat",
+  "text": "Menemene şeker mi? Oğlum sen aşçı değil, pastacı olmuşsun!"
+ },
+ {
+  "id": "L05",
+  "kim": "anlatici",
+  "text": "Atakan cevap vermiyor. Karıştırmaya devam ediyor."
+ },
+ {
+  "id": "L06",
+  "kim": "anlatici",
+  "text": "Ferhat kendi menemenine bir avuç tuz atıyor. Sonra bir avuç daha."
+ },
+ {
+  "id": "L07",
+  "kim": "anlatici",
+  "text": "Garson Atakan'ın tabağını götürürken Ferhat arkasından bağırıyor."
+ },
+ {
+  "id": "F02",
+  "kim": "ferhat",
+  "text": "Geri gelir o, yaz bir kenara!"
+ },
+ {
+  "id": "L08",
+  "kim": "anlatici",
+  "text": "O kadar emin ki üçüncü avucu da atıyor, bakmadan."
+ },
+ {
+  "id": "L09",
+  "kim": "anlatici",
+  "text": "Bak şimdi. Sen de siparişe \"soğansız olsun\" yazıp yine soğanlı yemek aldın, değil mi?"
+ },
+ {
+  "id": "L10",
+  "kim": "anlatici",
+  "text": "Çünkü kimse o notu okumuyor. Atakan okudu."
+ },
+ {
+  "id": "L11",
+  "kim": "anlatici",
+  "text": "Dört numaranın fişinde yazıyordu: \"Şekerli olsun, torunum öyle seviyor.\""
+ },
+ {
+  "id": "L12",
+  "kim": "anlatici",
+  "text": "Salonda küçük bir kız menemenden bir kaşık alıyor ve dedesine kocaman gülümsüyor."
+ },
+ {
+  "id": "L13",
+  "kim": "anlatici",
+  "text": "Tam o sırada Ferhat'ın tabağı geri geliyor. Garson fişi uzatıyor:"
+ },
+ {
+  "id": "G01",
+  "kim": "garson",
+  "text": "\"Tuzsuz olsun, tansiyonum var.\" Patron."
+ },
+ {
+  "id": "G02",
+  "kim": "garson",
+  "text": "Ferhat abi, patron diyor ki yarın senin de ilk günün."
+ },
+ {
+  "id": "L15",
+  "kim": "anlatici",
+  "text": "Peki bütün bunlar nasıl mı başladı?"
+ }
 ]
