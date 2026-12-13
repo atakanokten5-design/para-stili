@@ -1,0 +1,82 @@
+[
+ {
+  "id": "L01",
+  "kim": "anlatici",
+  "text": "Askerde en tehlikeli soru şudur: Aranızda yetenekli olan var mı?"
+ },
+ {
+  "id": "L02",
+  "kim": "anlatici",
+  "text": "Sabah içtiması. Çavuş elinde bir listeyle geliyor."
+ },
+ {
+  "id": "C01",
+  "kim": "cavus",
+  "text": "Komutan soruyor! Aranızda yeteneği olan, bir adım öne çıksın!"
+ },
+ {
+  "id": "M01",
+  "kim": "murat",
+  "text": "Çık öne acemi, yetenekliye izin veriyorlar."
+ },
+ {
+  "id": "L03",
+  "kim": "anlatici",
+  "text": "Kemal kıpırdamıyor."
+ },
+ {
+  "id": "L04",
+  "kim": "anlatici",
+  "text": "Murat sırıtarak öne çıkıyor."
+ },
+ {
+  "id": "M02",
+  "kim": "murat",
+  "text": "Komutanım! Ben çok güzel resim yaparım!"
+ },
+ {
+  "id": "C02",
+  "kim": "cavus",
+  "text": "Aferin. Kemal, senin yeteneğin ne?"
+ },
+ {
+  "id": "K01",
+  "kim": "kemal",
+  "text": "Komutanım, benim hiçbir yeteneğim yok."
+ },
+ {
+  "id": "L05",
+  "kim": "anlatici",
+  "text": "Murat gülmekten kırılıyor."
+ },
+ {
+  "id": "L06",
+  "kim": "anlatici",
+  "text": "Bak şimdi. Sen de bir kere \"bilgisayardan anlarım\" dedin, bütün akrabaların yazıcısını sen kurdun, değil mi?"
+ },
+ {
+  "id": "L07",
+  "kim": "anlatici",
+  "text": "Kemal biliyordu. Askerde yetenek sorulmaz. İş dağıtılır."
+ },
+ {
+  "id": "L08",
+  "kim": "anlatici",
+  "text": "Çavuşun listesinde her yeteneğin karşısında bir görev yazıyor."
+ },
+ {
+  "id": "C03",
+  "kim": "cavus",
+  "text": "Resim yapan! Yemekhanenin bütün duvarları sende. Fırça yok, rulo var."
+ },
+ {
+  "id": "C04",
+  "kim": "cavus",
+  "text": "Yeteneği olmayan... izinli. Yeteneksizle iş olmaz."
+ },
+ {
+  "id": "L09",
+  "kim": "anlatici",
+  "text": "Peki Kemal neden öne çıkmadı?"
+ }
+]
