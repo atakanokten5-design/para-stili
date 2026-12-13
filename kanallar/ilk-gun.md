@@ -48,12 +48,12 @@ bir kahraman nesne (Atakan'ın tuhaf hareketinin nesnesi). Sette mesleği anlata
   TikTok `_000TLZqtub4UveXjM2u7L1l9a-tCbtWCUFm`, Instagram 29589614000700942.
 - `vidiq_social_post_draft_create` ile tek taslak. Ortak metin: senaryodaki başlık önerilerinden biriyle 1–2 cümlelik
   komik açıklama, "Atakan'ın sıradaki ilk günü hangi meslek olsun? Yorumlara yaz!" ve 5–6 Türkçe hashtag
-  (#ilkgün #çizgievren #<meslek> #komedi #shorts). Saatler Europe/Istanbul (+03:00):
-  - INSTAGRAM: bugün 13:30
-  - TIKTOK: bugün 21:30, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
-  - YOUTUBE: yarın 09:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek> 😂 #shorts` (≤100 karakter),
+  (#ilkgün #çizgievren #<meslek> #komedi #shorts). Üç hedef de **aynı saatte, bugün 19:00** (Europe/Istanbul, +03:00):
+  - INSTAGRAM: bugün 19:00
+  - TIKTOK: bugün 19:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
+  - YOUTUBE: bugün 19:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek> 😂 #shorts` (≤100 karakter),
     5–7 etiket
-- Taslak hazırsa `vidiq_social_post_publish`. Saat geçmişse o hedefi 15 dk sonrasına koy. Bir hedef reddedilirse sebebini
+- Taslak hazırsa `vidiq_social_post_publish`. 19:00 geçmişse üçünü birlikte 15 dk sonrasına koy (yine aynı saat). Bir hedef reddedilirse sebebini
   düzeltmeyi dene; düzelmezse kalanları yayınla ve raporla.
 - Ücretli vidIQ aracı (compose vb.) kullanma. Yalnız bu üç Çizgi Evren hesabına paylaş.
 - Dosyayı ayrıca kullanıcıya da gönder (SendUserFile varsa).
