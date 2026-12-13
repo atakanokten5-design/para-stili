@@ -19,8 +19,11 @@ export const SHOTS = [
   { id: 'sa', mod: 'safak', t0: 1, t1: 2, v: 'avatar' },
   { id: 'eb', mod: 'evren', t0: 2, t1: 3, v: 'banner' },
   { id: 'ea', mod: 'evren', t0: 3, t1: 4, v: 'avatar' },
+  // profile pictures v2: flat 2D, one character (the 'avatar' stills above were judged bad)
+  { id: 'ps', mod: 'profil', t0: 4, t1: 5, v: 'safak' },
+  { id: 'pe', mod: 'profil', t0: 5, t1: 6, v: 'evren' },
 ];
-export const DUR = 4;
+export const DUR = 6;
 export const LINES = [];
 export const CUES = [];
 // quiet stretch for the master (s from, s to, dB): the chapter card, the reference's only quiet place
