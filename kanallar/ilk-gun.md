@@ -2,7 +2,8 @@
 
 Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız "İlk Gün" serisine özgü olanları söyler.
 
-- Günde 1 bölüm. **Paylaşım yapılmaz**: kullanıcı videoyu indirip kendisi paylaşır.
+- Günde 1 bölüm. Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile zamanlanır. Kullanıcı otomatik
+  yayını onayladı.
 - Süre 45–60 sn (dikey Shorts). Uzun olduğu için render ~50 dk sürebilir; arka planda çalıştır.
 - Ses bütçesi günde en fazla 500 kredi.
 - ElevenLabs akış adı: `İlk Gün — Bölüm <N> — <Meslek>`.
@@ -40,12 +41,23 @@ böylece sonraki bölümlerde aynı ses kullanılır.
 Her meslek kendi mekânında: mutfak, dükkân, kurye motoru ve sokak, berber koltuğu, çağrı merkezi masası… Bir sıcak ışık,
 bir kahraman nesne (Atakan'ın tuhaf hareketinin nesnesi). Sette mesleği anlatan bir ipli etiket (`hangTag`, ör. "İLK GÜN: AŞÇI").
 
-## Teslim (paylaşım yok)
+## Yükleme (vidIQ, Çizgi Evren'in üç hesabı)
 
-- `_shorts.mp4` dosyasını vidIQ ile barındır (OTOMASYON.md 7) ve `videoUrl` indirme linkini al.
-- Dosyayı kullanıcıya da gönder (SendUserFile varsa).
-- vidIQ'da gönderi açma, hiçbir yere yayınlama.
+- `_shorts.mp4` dosyasını vidIQ ile barındır (OTOMASYON.md 7) ve `videoUrl` al.
+- `vidiq_social_account_list` ile canPublish=true hesapları al. Beklenen: YouTube UCjLhisDN_OhBbDMOW1kd0gw,
+  TikTok `_000TLZqtub4UveXjM2u7L1l9a-tCbtWCUFm`, Instagram 29589614000700942.
+- `vidiq_social_post_draft_create` ile tek taslak. Ortak metin: senaryodaki başlık önerilerinden biriyle 1–2 cümlelik
+  komik açıklama, "Atakan'ın sıradaki ilk günü hangi meslek olsun? Yorumlara yaz!" ve 5–6 Türkçe hashtag
+  (#ilkgün #çizgievren #<meslek> #komedi #shorts). Saatler Europe/Istanbul (+03:00):
+  - INSTAGRAM: bugün 13:30
+  - TIKTOK: bugün 21:30, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
+  - YOUTUBE: yarın 09:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek> 😂 #shorts` (≤100 karakter),
+    5–7 etiket
+- Taslak hazırsa `vidiq_social_post_publish`. Saat geçmişse o hedefi 15 dk sonrasına koy. Bir hedef reddedilirse sebebini
+  düzeltmeyi dene; düzelmezse kalanları yayınla ve raporla.
+- Ücretli vidIQ aracı (compose vb.) kullanma. Yalnız bu üç Çizgi Evren hesabına paylaş.
+- Dosyayı ayrıca kullanıcıya da gönder (SendUserFile varsa).
 
 ## Rapor
 
-Meslek ve neden seçildiği, senaryo doc linki, film süresi, videonun indirme linki, harcanan ve kalan ElevenLabs kredisi.
+Meslek ve neden seçildiği, senaryo doc linki, film süresi, videonun indirme linki, her platformun zamanlanmış saati ve durumu, harcanan ve kalan ElevenLabs kredisi.

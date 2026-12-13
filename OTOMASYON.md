@@ -91,7 +91,7 @@ yokla ve `videoUrl` al.
 
 ## Yapma (bütün kanallar)
 
-- Kullanıcı istemedikçe hiçbir yere paylaşım yapma.
+- Profilde yazan hesaplar dışında hiçbir yere paylaşım yapma.
 - vidIQ'nun ücretli araçlarını kullanma.
 - Gerçek kişi, marka, silah, şiddet, siyaset ya da din kullanma.
 - Referans kanalın karakterlerini, haritalarını ya da grafiklerini kullanma (`STIL_KITABI.md` "Asla alma").
