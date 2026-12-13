@@ -61,7 +61,21 @@ bash tools/kurulum.sh
   - etiketler bir şeyin üstüne biniyor mu?
   Sorun varsa düzelt.
 
-## 6. Render ve dikey video
+## 6. Fon müziği (her filmde zorunlu)
+
+Kullanıcı Aşçı bölümünün müziğini beğendi ve bütün videolarda bu yaklaşımın kullanılmasını istedi.
+
+- `stories/ilk-gun-asci/audio/muzik.py` dosyasını `stories/<ad>/audio/muzik.py` olarak kopyala. `mix.py` onu kendiliğinden okur.
+- Tarz: sentezlenmiş, hafif komik fon müziği. Majör ton, 110–120 bpm, zıplayan bas (oom-pah), tahta blok, pizzicato ezgi.
+- Müzik hikâyeyi izler: `section(t0, t1, şiddet, melody)` aralıklarını yeni filmin `SHOTS` zamanlarına göre yeniden yaz.
+  - Açıklama ya da duygusal anda melodi çekilir, şiddet ~0,6.
+  - Doruk ve mutlu anda ~1,1.
+  - Vurucu sürprizden hemen önce müzik bir an durur ve "sönen" bir sweep çalar.
+  - Kapanışta sakin (~0,45).
+- Sonuçtaki çarpan `m * 1.7` kalsın. `mix.py` konuşma altında müziği zaten kısar.
+- Kontrol: `ffmpeg -i audio/music.wav -af volumedetect` ortalaması konuşmadan ~10 dB aşağıda olmalı (ses ≈ −20 dB, müzik ≈ −30 dB).
+
+## 7. Render ve dikey video
 
 ```bash
 cd engine
@@ -75,13 +89,13 @@ cd .. && python3 tools/shorts.py stories/<ad> stories/<ad>/out/<ad>.mp4 stories/
 - Tam boy render yaklaşık 1,7 sn/kare sürer (30 sn film ≈ 26 dk). Uzun komutu arka planda çalıştır ve bitmesini bekle.
 - Shorts videosundan 3 kare alıp bak. `ffprobe` ile süre ve ses akışını kontrol et.
 
-## 7. Yükleme
+## 8. Yükleme
 
 Profildeki "Yükleme" bölümüne göre. Dosya barındırma her kanalda aynı:
 `vidiq_video_upload` (localFile) ile `_shorts.mp4` dosyasını yükle, verilen komutu çalıştır, hazır olana kadar uploadId'yi
 yokla ve `videoUrl` al.
 
-## 8. Kaydet
+## 9. Kaydet
 
 - `stories/<ad>/` klasörünü `otomasyon` dalına commit'le ve gönder (`git push origin otomasyon`). `out/`, `audio/*.wav` gibi
   üretilen dosyalar `.gitignore` ile dışarıda kalır.
