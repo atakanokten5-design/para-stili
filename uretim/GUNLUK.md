@@ -90,6 +90,9 @@ Komutlar `engine/` içinde çalışır:
 ```
 node render.mjs <klasor> --cues
 python audio/mix.py ../stories/<klasor>
+bash paralel.sh <klasor>          # hızlı yol: çekirdek başına bir Chrome, parçalar birleşir, altyazı basılır
+                                   # -> out/<klasor>_dikey.mp4 (aşağıdaki iki satırın işi; 4 çekirdekte ~3 kat hızlı)
+# tek süreçle (yavaş, bir çekirdek):
 node render.mjs <klasor> --dikey --scale=0.75 --name=<ad>_dikey_ham     # 810x1440, sesli; ~1,8 sn/kare
 python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 ../stories/<klasor>/out/<ad>_dikey.mp4 --yerel
 ```
