@@ -10,10 +10,11 @@
 import { lerp, clamp01, ease, smoother, ramp, rng, mix } from './layer.js';
 export { lerp, clamp01, ease, smoother, ramp, rng, mix };
 
-export const FONTS = { card: "'Segoe Print'", script: "'Segoe Script'", ink: "'Ink Free'", ui: 'Bahnschrift', serif: 'Georgia', book: "'Bookman Old Style'" };
+// Windows fonts first; open fallbacks (Google Fonts, OFL, all with Turkish letters) for Linux / macOS: Kalam, Caveat, Patrick Hand, Oswald, Lora
+export const FONTS = { card: "'Segoe Print', 'Kalam'", script: "'Segoe Script', 'Caveat'", ink: "'Ink Free', 'Patrick Hand'", ui: "Bahnschrift, 'Oswald'", serif: "Georgia, 'Lora'", book: "'Bookman Old Style', 'Lora'" };
 export async function loadFonts() {
   await Promise.all(["700 64px 'Segoe Print'", "400 64px 'Segoe Print'", "700 64px 'Segoe Script'", "400 64px 'Ink Free'", '700 64px Bahnschrift', '400 64px Bahnschrift',
-    '700 64px Georgia', "700 64px 'Bookman Old Style'"].map(f => document.fonts.load(f, 'ĞğŞşİıÇçÖöÜüÂâ')));
+    '700 64px Georgia', "700 64px 'Bookman Old Style'", "700 64px 'Kalam'", "700 64px 'Caveat'", "400 64px 'Patrick Hand'", "700 64px 'Oswald'", "700 64px 'Lora'"].map(f => document.fonts.load(f, 'ĞğŞşİıÇçÖöÜüÂâ')));
 }
 export const PAL = {
   amber: '#ffb648', amberHot: '#ffe2a0', amberDeep: '#e07a1c', tulip: '#d8453a', tulipDark: '#8e2420',
