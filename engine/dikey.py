@@ -11,7 +11,7 @@
 #
 # --yerel subtitles sit high: their bottom edge is fixed at y 1400 of 1920 (73 %) and they grow upwards, so the apps'
 # description, name and music line (the bottom ~25 %) never cover them; the right margin keeps clear of the like/share
-# buttons. Narration is white, a character's line is warm yellow with a dash; each line sits on a dark see-through box.
+# buttons. Narration is white, a character's line is warm yellow with a dash; each line has a thick dark outline and a soft shadow, no box (the box hid too much of the picture).
 #
 # Subtitles: the text of each line (voice/satirlar.json) from its start in audio/cues.json ("lines", written by
 # `node render.mjs <ad> --cues`) to the end of its voice file (voice/satir/<id>.wav). Lines with no voice file are left out.
@@ -60,8 +60,8 @@ def main():
     sub_y = FILM_Y + FILM_H + 70
     yer = a.yerel
     # --yerel: alignment 2 (bottom centre), MarginV 520 -> bottom edge at y 1400; L 90 / R 160 keeps off the side buttons
-    satir_st = ('Style: Satir,Patrick Hand,84,&H00FFFFFF,&H00FFFFFF,&H5A0E1014,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,90,160,520,1\n'
-                'Style: Replik,Patrick Hand,84,&H0070D8FF,&H0070D8FF,&H5A0E1014,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,90,160,520,1') if yer else (
+    satir_st = ('Style: Satir,Patrick Hand,84,&H00FFFFFF,&H00FFFFFF,&H00101216,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,90,160,520,1\n'
+                'Style: Replik,Patrick Hand,84,&H0070D8FF,&H0070D8FF,&H00101216,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,90,160,520,1') if yer else (
                 f'Style: Satir,Patrick Hand,66,&H00FFFFFF,&H00FFFFFF,&H00111418,&HA0000000,0,0,0,0,100,100,0,0,1,5,2,8,80,80,{sub_y},1\n'
                 f'Style: Replik,Patrick Hand,66,&H0090D8FF,&H0090D8FF,&H00111418,&HA0000000,0,0,0,0,100,100,0,0,1,5,2,8,80,80,{sub_y},1')
     head = f"""[Script Info]
