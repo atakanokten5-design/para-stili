@@ -1,0 +1,332 @@
+{
+ "kaynak": "https://listelist.com/eglenceli-ilginc-bilgiler/",
+ "yayin_saati": "12:00 Europe/Istanbul",
+ "hesaplar": {
+  "youtube": "UCjLhisDN_OhBbDMOW1kd0gw",
+  "instagram": "29589614000700942",
+  "tiktok": "_000TLZqtub4UveXjM2u7L1l9a-tCbtWCUFm"
+ },
+ "ses": {
+  "arac": "ElevenLabs",
+  "voice_id": "C6X7MvMd1a1C6vJsixHV",
+  "ad": "Alparslan - Deep, Calm, Natural Narrator",
+  "model": "eleven_v4"
+ },
+ "filmler": [
+  {
+   "madde": 21,
+   "baslik": "Bebeklerin postayla gönderilmesi",
+   "klasor": "postayla-bebek",
+   "durum": "hazirlaniyor",
+   "not": "İddia yanlış: postalamalar 1913'te başladı, 1914'te yasaklandı.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 32,
+   "baslik": "Singapur'da sakız yasağı",
+   "klasor": "sakiz-yasagi",
+   "durum": "metin",
+   "not": "Metin ve kaynaklar hazır, setler yok.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 22,
+   "baslik": "Frizbinin mucidi ve külleri",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Kontrol et: küllerinden disk yapılan kişi Morrison değil, Ed Headrick olabilir. Para: Wham-O'ya satılan haklar.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 23,
+   "baslik": "Hollanda'nın Kanada'ya lale göndermesi",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Örnek film de lale üzerine: setleri tekrar etme. Rakamı (20.000) kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 12,
+   "baslik": "Sincaplar ve elektrik kesintileri",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "%20 iddiasını kontrol et. Para: kesintilerin maliyeti.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 17,
+   "baslik": "Polonya'da buğday kepeğinden tabak",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Şirket: Biotrem. Para: fiyat, üretim.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 14,
+   "baslik": "Eyfel Kulesi'nin basamakları",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "1710 sayısını kontrol et. Para: yapım maliyeti, bilet.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 5,
+   "baslik": "Çikolatalı süt ve kahverengi inekler",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Anketin kaynağı (2017) ve %7 / 16,4 milyon.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 13,
+   "baslik": "Çin'de sosyal medya sansürü",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Güncel durumu kontrol et (TikTok/Douyin ayrımı). Para: yerli platformların ekonomisi.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 20,
+   "baslik": "Louvre'u gezmek 100 gün sürer",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Hesabı kontrol et. Para: koleksiyon, bilet.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 15,
+   "baslik": "Los Angeles'ın asıl adı",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "1781 mi 1769 mu: kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 16,
+   "baslik": "Sahra Çölü'ne kar yağması",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "'Sadece iki kez' büyük olasılıkla yanlış (2018, 2021, 2022).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 8,
+   "baslik": "Korelilerde koltuk altı kokusu",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "%0,006 iddiasını kontrol et (ABCC11). Para: deodorant pazarı.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 2,
+   "baslik": "Yılanlar depremi önceden sezer",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Bilimsel dayanağı zayıf olabilir: dürüst anlat.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 3,
+   "baslik": "Kargalar kin besler",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Washington Üniversitesi maske deneyi.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 28,
+   "baslik": "VIII. Henry baltayla uyurdu",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Kaynağı zayıf olabilir; 70 bin idam iddiasını kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 27,
+   "baslik": "Antarktika buzunun %3'ü penguen idrarı",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Büyük olasılıkla yanlış (internet şakası): dürüst anlat.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 31,
+   "baslik": "Rusya Plüton'dan büyük",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Alanlar: 17,1 milyon km² / ~16,6 milyon km².",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 34,
+   "baslik": "Saint Lucia kadın adı taşıyan tek ülke",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "'Tek' iddiası tartışmalı: kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 35,
+   "baslik": "Uganda'da nüfusun yarısı 15 yaş altı",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Güncel oranı kontrol et. Para: genç nüfus ekonomisi.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 9,
+   "baslik": "Bir ömürde 50 küvet tükürük",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Hesabı kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 26,
+   "baslik": "Etiyopya'da Cehennem Kapısı",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Dallol / Danakil. Tuz ticareti para açısı.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 19,
+   "baslik": "Emoji kelimesinin kökeni",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Para: ilk emoji seti (1999, NTT Docomo).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 25,
+   "baslik": "Erkeklerin solak olma olasılığı",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "%23 iddiasının çalışmasını bul.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 30,
+   "baslik": "İngilizcede en sık harf E",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Para: Scrabble puanları ya da Mors alfabesi.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 6,
+   "baslik": "Kanguru kuyruğu",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "İddiayı kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 7,
+   "baslik": "Muz neden kavisli",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Negatif geotropizma. Para: muz ticareti.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 10,
+   "baslik": "Vücuttaki en küçük kemik",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Üzengi kemiği ölçüleri.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 11,
+   "baslik": "Yavru ahtapotun boyu",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Sayfada 10. maddenin içine karışmış.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 18,
+   "baslik": "Erkek kedilerin kuyruğu",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Kaynağı zayıf: kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 24,
+   "baslik": "Uluyan çekirge faresi",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Akrep ve kırkayak sürüngen değildir: düzelt.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 29,
+   "baslik": "Başsız hamam böceği",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Kontrol et.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 33,
+   "baslik": "Yeni doğanlar siyah beyaz görür",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Basitleştirilmiş iddia: dürüst anlat.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 1,
+   "baslik": "Pteronofobi",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Kontrol et; fobi konusu: saygılı anlat.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 4,
+   "baslik": "Çerofobi",
+   "klasor": null,
+   "durum": "bekliyor",
+   "not": "Ruh sağlığı konusu: saygılı, alay etmeden anlat.",
+   "yayin": null,
+   "post_id": null
+  }
+ ]
+}

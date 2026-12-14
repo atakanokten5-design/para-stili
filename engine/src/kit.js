@@ -12,7 +12,13 @@ export { lerp, clamp01, ease, smoother, ramp, rng, mix };
 
 // Windows fonts first; open fallbacks (Google Fonts, OFL, all with Turkish letters) for Linux / macOS: Kalam, Caveat, Patrick Hand, Oswald, Lora
 export const FONTS = { card: "'Segoe Print', 'Kalam'", script: "'Segoe Script', 'Caveat'", ink: "'Ink Free', 'Patrick Hand'", ui: "Bahnschrift, 'Oswald'", serif: "Georgia, 'Lora'", book: "'Bookman Old Style', 'Lora'" };
+// the open fallbacks ship in engine/fonts/ (no install needed on a fresh machine)
+const OPEN_FONTS = [['Kalam', 'Kalam-Bold', '700'], ['Kalam', 'Kalam-Regular', '400'], ['Caveat', 'Caveat-Bold', '700'], ['Patrick Hand', 'PatrickHand-Regular', '400'],
+  ['Oswald', 'Oswald-Bold', '700'], ['Oswald', 'Oswald-Medium', '500'], ['Lora', 'Lora-Bold', '700']];
 export async function loadFonts() {
+  await Promise.all(OPEN_FONTS.map(async ([fam, file, weight]) => {
+    try { const f = new FontFace(fam, `url(/engine/fonts/${file}.ttf)`, { weight }); await f.load(); document.fonts.add(f); } catch (e) { /* a system copy may still serve */ }
+  }));
   await Promise.all(["700 64px 'Segoe Print'", "400 64px 'Segoe Print'", "700 64px 'Segoe Script'", "400 64px 'Ink Free'", '700 64px Bahnschrift', '400 64px Bahnschrift',
     '700 64px Georgia', "700 64px 'Bookman Old Style'", "700 64px 'Kalam'", "700 64px 'Caveat'", "400 64px 'Patrick Hand'", "700 64px 'Oswald'", "700 64px 'Lora'"].map(f => document.fonts.load(f, 'ĞğŞşİıÇçÖöÜüÂâ')));
 }

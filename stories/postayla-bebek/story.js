@@ -50,7 +50,7 @@ export const SHOTS = [
 export const DUR = 88.6;
 // voice: [line id, start (s)]. Files are voice/satir/<id>.wav; who speaks (kim) and the PLANNED start of each line are in
 // voice/satirlar.json. Empty until the user brings the voice (SKILL.md step 8); then copy the real starts here.
-export const LINES = [];
+export const LINES = [['L01a', 0.3], ['L01b', 2.85], ['L02', 6.1], ['L03a', 8.3], ['L03b', 10.0], ['L04', 12.74], ['L05', 15.99], ['L06', 19.66], ['K01', 21.93], ['K02', 23.7], ['K03a', 25.64], ['K03b', 26.5], ['K04', 28.1], ['L07a', 30.9], ['L07b', 32.7], ['L08', 36.2], ['L09', 38.5], ['L10', 41.34], ['D01', 46.0], ['D02', 50.7], ['D03', 55.2], ['D04', 58.6], ['D05', 61.84], ['D06', 66.4], ['D07', 69.8], ['D08', 73.5], ['D09', 79.4], ['D10', 83.85]];
 export const CUES = [];
 // quiet stretch for the master (s from, s to, dB): the chapter card, the reference's only quiet place
 export const QUIET = [[43.4, 45.7, -7]];
