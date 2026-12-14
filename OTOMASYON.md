@@ -1,8 +1,8 @@
 # Günlük para-stili skeç filmleri
 
-Kullanıcının skeç videoları bu depodaki para-stili motoruyla, kâğıt kukla stilinde yapılır. Şu an tek seri var:
-Çizgi Evren hesabının "İlk Gün" serisi. Her gün bir zamanlanmış görev bir bölüm çeker. Serinin profili
-`kanallar/ilk-gun.md`: sesler, karakterler, setler ve teslim orada. Profil bu dosyayla çelişirse profil geçerlidir.
+Kullanıcının skeç videoları bu depodaki para-stili motoruyla, kâğıt kukla stilinde yapılır. İki seri var, her biri
+her gün bir zamanlanmış görevle bir bölüm çeker: Çizgi Evren'in "İlk Gün" serisi (`kanallar/ilk-gun.md`, 10:47) ve Şafak
+Sayar (`kanallar/safak-sayar.md`, 16:41). Profilde sesler, karakterler, setler ve teslim yazar. Profil bu dosyayla çelişirse profil geçerlidir.
 
 Önce `SKILL.md` ve `STIL_KITABI.md` dosyalarını oku. Örnek film: `stories/laleden-yapay-zekaya/`; yeni hikâye `stories/_sablon/` kopyalanarak başlar.
 
