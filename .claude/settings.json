@@ -1,10 +1,20 @@
 {
+  "enabledPlugins": {
+    "marketing-skills@marketingskills": true,
+    "caveman@caveman": true
+  },
   "extraKnownMarketplaces": {
     "marketingskills": {
-      "source": { "source": "github", "repo": "coreyhaines31/marketingskills" }
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills"
+      }
+    },
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
     }
-  },
-  "enabledPlugins": {
-    "marketing-skills@marketingskills": true
   }
 }
