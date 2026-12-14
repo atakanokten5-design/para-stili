@@ -1,0 +1,14 @@
+{
+ "ayri_sesler": true,
+ "sesler": {
+  "ogrenci": {
+   "voice_id": "2w5twzryiFg9VNnXphRP",
+   "ad": "Deniz"
+  },
+  "ogretmen": {
+   "voice_id": "yLicw52DLpAN2Snhr13z",
+   "ad": "Bade"
+  }
+ },
+ "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz."
+}

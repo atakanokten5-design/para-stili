@@ -7,6 +7,9 @@ stories/*/audio/*.wav
 stories/*/audio/cues.json
 # ham ses indirmeleri; miks voice/satir/ içindeki kesilmiş satırları kullanır
 stories/*/voice/aistudio/
+# ElevenLabs indirmeleri (audio/ses.py bunlardan voice/satir/ yazar); oturum kimlikleri listesi kalır
+stories/*/voice/ham/*
+!stories/*/voice/ham/_oturumlar.txt
 # videolar yalnızca ornek/ içinde
 *.mp4
 !ornek/*.mp4

@@ -1,0 +1,344 @@
+{
+ "kaynak": "https://listelist.com/eglenceli-ilginc-bilgiler/",
+ "yayin_saati": "12:00 Europe/Istanbul",
+ "hesaplar": {
+  "youtube": "UCjLhisDN_OhBbDMOW1kd0gw",
+  "instagram": "29589614000700942",
+  "tiktok": "_000TLZqtub4UveXjM2u7L1l9a-tCbtWCUFm"
+ },
+ "ses": {
+  "arac": "ElevenLabs",
+  "voice_id": "C6X7MvMd1a1C6vJsixHV",
+  "ad": "Alparslan - Deep, Calm, Natural Narrator",
+  "model": "eleven_v4"
+ },
+ "filmler": [
+  {
+   "madde": 21,
+   "baslik": "Bebeklerin postayla gönderilmesi",
+   "klasor": "postayla-bebek",
+   "durum": "render",
+   "not": "İddia yanlış: postalamalar 1913'te başladı, 1914'te yasaklandı. Ses, müzik hazır; render sürüyor.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 32,
+   "baslik": "Singapur'da sakız yasağı",
+   "klasor": "sakiz-yasagi",
+   "durum": "render",
+   "not": "Setler, ses (27 satır), müzik hazır; render sürüyor.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 22,
+   "baslik": "Frizbinin mucidi ve külleri",
+   "klasor": "frizbi",
+   "durum": "metin",
+   "not": "İddia yanlış kişiye bağlı: külleri diske katılan Ed Headrick (2002), Morrison değil. Metin ve kaynaklar hazır, setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 23,
+   "baslik": "Hollanda'nın Kanada'ya lale göndermesi",
+   "klasor": "kanadaya-lale",
+   "durum": "metin",
+   "not": "Kısmen doğru: bugün yılda ~10.000 soğan (1945: 100.000; 1946: 20.500). Margriet'in Ottawa'daki doğumu kanca. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 12,
+   "baslik": "Sincaplar ve elektrik kesintileri",
+   "klasor": "sincap-kesinti",
+   "durum": "metin",
+   "not": "Abartılı: %20 yalnız Orta Batı'ya yakın (%19,2); Cyber Squirrel 1 sayımı: 1.753 kesintinin 879'u sincap. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 17,
+   "baslik": "Polonya'da buğday kepeğinden tabak",
+   "klasor": "bugday-tabak",
+   "durum": "metin",
+   "not": "Doğru: Biotrem, Zambrów; 2019'da yılda ~15 milyon parça, tanesi ~15 euro sent; ~30 günde çürüyor. 'Çoğu restoran' iddiası kaynaksız. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 14,
+   "baslik": "Eyfel Kulesi'nin basamakları",
+   "klasor": "eyfel-basamak",
+   "durum": "metin",
+   "not": "Yanlış sayı: bugün 1.665 (ziyaretçi 674'e kadar). 1983'te sökülen merdiven parçaları açık artırmada (rekor 2016: 523.800 €). Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 5,
+   "baslik": "Çikolatalı süt ve kahverengi inekler",
+   "klasor": "cikolatali-sut",
+   "durum": "metin",
+   "not": "Anket gerçek (2017, süt sektörü, ~1.000 kişi): %7 / %48; 16,4 milyon nüfusa vurma. Yöntem doğrulanamıyor. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 13,
+   "baslik": "Çin'de sosyal medya sansürü",
+   "klasor": "cin-sansur",
+   "durum": "metin",
+   "not": "Doğru; ama Çin'de TikTok değil Douyin var. Blok yılları: YouTube 2009, Facebook/Twitter 2009, Instagram 2014, WhatsApp 2017. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 20,
+   "baslik": "Louvre'u gezmek 100 gün sürer",
+   "klasor": "louvre-hesap",
+   "durum": "metin",
+   "not": "Hesap: 35.000 eser × 30 sn ÷ 8 saat = ~36 gün. Bilet 2026'dan beri AEA dışı 32 €, AEA 22 €. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 15,
+   "baslik": "Los Angeles'ın asıl adı",
+   "klasor": "los-angeles-adi",
+   "durum": "metin",
+   "not": "Kısmen yanlış: uzun ad 1769'da nehre verildi; kasaba 4 Eylül 1781'de kuruldu, kayıttaki adı daha kısa; asıl ad tartışmalı. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 16,
+   "baslik": "Sahra Çölü'ne kar yağması",
+   "klasor": "sahra-kar",
+   "durum": "metin",
+   "not": "Yanlış: Ain Sefra'ya 1979, 2016, 2017, 2018, 2021, 2022'de kar yağdı; 'iki kez' değil. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 8,
+   "baslik": "Korelilerde koltuk altı kokusu",
+   "klasor": "kore-deodorant",
+   "durum": "metin",
+   "not": "Büyük ölçüde doğru (ABCC11 AA Doğu Asya'da yaygın); %0,006 doğrulanamadı. Para: kokmayanların %78'i yine deodorant kullanıyor (Bristol 2013). Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 2,
+   "baslik": "Yılanlar depremi önceden sezer",
+   "klasor": "yilan-deprem",
+   "durum": "metin",
+   "not": "Kanıtsız: 2006 Nanning bürosunun iddiası (120 km, 3–5 gün); USGS: tekrarlanabilir bağ yok. Haicheng 1975 tahmini öncü sarsıntılara dayanıyordu. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 3,
+   "baslik": "Kargalar kin besler",
+   "klasor": "karga-maske",
+   "durum": "metin",
+   "not": "Doğru: Marzluff maske deneyi (2006–2023); kargalar yüzü yıllarca hatırladı. Para: İsveç'te izmarit toplayan karga girişimi (2022), tasarruf iddiası kurucunun tahminiydi. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 28,
+   "baslik": "VIII. Henry baltayla uyurdu",
+   "klasor": "kral-henry",
+   "durum": "metin",
+   "not": "Kaynaksız/abartılı: balta yok; 72.000 Harrison 1577 (kaynaksız); 6.500 doğrulanmadı. Para: 'Büyük Değer Düşürme' ve 'Old Coppernose' sikkeleri. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 27,
+   "baslik": "Antarktika buzunun %3'ü penguen idrarı",
+   "klasor": "penguen-guano",
+   "durum": "metin",
+   "not": "Yanlış: %3'ün kaynağı yok; penguen idrar etmez, beyaz guano bırakır. Uydudan guano lekesiyle koloni sayımı (BAS). Para: 19. yy guano çağı. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 31,
+   "baslik": "Rusya Plüton'dan büyük",
+   "klasor": "pluton-rusya",
+   "durum": "metin",
+   "not": "Artık yanlış: New Horizons (2015) yarıçap 1.188 km → yüzey ~17,7 milyon km², Rusya 17,1. Görev ~780 milyon $. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 34,
+   "baslik": "Saint Lucia kadın adı taşıyan tek ülke",
+   "klasor": "saint-lucia",
+   "durum": "metin",
+   "not": "Doğru (tarihî kadın): Sirakuzalı Lucia. Ada 14 kez el değiştirdi ('Batı Hint Adalarının Helen'i'); 1979'da bağımsız. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 35,
+   "baslik": "Uganda'da nüfusun yarısı 15 yaş altı",
+   "klasor": "uganda-genc",
+   "durum": "metin",
+   "not": "Yaklaşık doğru: 15 yaş altı %43–48, yarısı 18 altı (UBOS 2024); nüfus 1950 ~5,2 m → 2024 45,9 m. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 9,
+   "baslik": "Bir ömürde 50 küvet tükürük",
+   "klasor": "tukuruk-kit",
+   "durum": "metin",
+   "not": "Mertebe doğru: ~20.000 L ≈ 53 küvet (Science Focus). Para: 23andMe tükürük kitleri, 15 milyon müşteri, iflas ve 305 milyon $'a satış (2025). Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 26,
+   "baslik": "Etiyopya'da Cehennem Kapısı",
+   "klasor": "dallol-tuz",
+   "durum": "metin",
+   "not": "Doğru (lakap): Dallol, 1960–66 ortalaması ~34,6 °C. Para: Afar tuz kervanları ve para olarak kullanılan amole tuz kalıpları. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 19,
+   "baslik": "Emoji kelimesinin kökeni",
+   "klasor": "emoji-kurita",
+   "durum": "metin",
+   "not": "Doğru: e+moji; 'emotion' ile ilgisi yok. Kurita, 1999, 176 emoji, i-mode; MoMA 2016. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 25,
+   "baslik": "Erkeklerin solak olma olasılığı",
+   "klasor": "solak-maas",
+   "durum": "metin",
+   "not": "Doğru: olasılık oranı 1,23 (Papadatou-Pastou 2008). Para: Goodman 2014, solaklar %10–12 daha az kazanıyor (yönteme duyarlı). Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 30,
+   "baslik": "İngilizcede en sık harf E",
+   "klasor": "e-harfi",
+   "durum": "metin",
+   "not": "Doğru: metinde ~%12,7, sözlükte ~%11. Morse'ta tek nokta; Scrabble'da 1 puan ve 12 taş. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 6,
+   "baslik": "Kanguru kuyruğu",
+   "klasor": "kanguru-kuyruk",
+   "durum": "metin",
+   "not": "Kanıtsız: zıplarken kuyruk havada. Gerçek: yavaş yürüyüşte kuyruk 'beşinci bacak' (O'Connor 2014). Para: 1984 Avustralya 1 doları, 5 kanguru. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 7,
+   "baslik": "Muz neden kavisli",
+   "klasor": "egri-muz",
+   "durum": "metin",
+   "not": "Büyük ölçüde doğru (negatif geotropizma + ışık). Para: AB 2257/94 'anormal eğrilik' kuralı ve efsanesi. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 10,
+   "baslik": "Vücuttaki en küçük kemik",
+   "klasor": "uzengi-kemigi",
+   "durum": "metin",
+   "not": "Doğru: üzengi ~2,6–3,4 mm, 2–4 mg. Para: stapedektomi ABD'de ~7–15 bin $; protez parçası birkaç yüz–2 bin $. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 11,
+   "baslik": "Yavru ahtapotun boyu",
+   "klasor": "ahtapot-ciftlik",
+   "durum": "metin",
+   "not": "Türe göre değişir (pirinç tanesi yumurta, birkaç mm yavru). Para: Nueva Pescanova'nın Kanarya çiftliği planı, Washington yasağı (2024). Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 18,
+   "baslik": "Erkek kedilerin kuyruğu",
+   "klasor": "kedi-kuyruk",
+   "durum": "metin",
+   "not": "Kanıtsız: ölçen çalışma yok; kuyruk boyu kalıtsal. Para: maneki-neko (para kedisi) ve kısa kuyruk. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 24,
+   "baslik": "Uluyan çekirge faresi",
+   "klasor": "ulayan-fare",
+   "durum": "metin",
+   "not": "Doğru (uluma). Düzeltme: akrep sürüngen değil. Para: zehre dayanıklılığın anahtarı Nav1.8 ağrı kanalı; yeni opioid dışı ağrı kesiciler bu kanalı hedefliyor. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 29,
+   "baslik": "Başsız hamam böceği",
+   "klasor": "hamam-bocegi",
+   "durum": "metin",
+   "not": "Büyük ölçüde doğru (haftalarca, Kunkel); ölüm genelde susuzluktan. Para: Xichang'da ~6 milyar böcek (ilaç), Jinan'da günde 50 ton gıda atığı. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 33,
+   "baslik": "Yeni doğanlar siyah beyaz görür",
+   "klasor": "bebek-renk",
+   "durum": "metin",
+   "not": "Yanlış: renk görürler (önce kırmızı); keskinlik düşük. Tam renk 2–3 ay; renk kategorileri 4–6 ay (Sussex 2017). Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 1,
+   "baslik": "Pteronofobi",
+   "klasor": "tuy-korkusu",
+   "durum": "metin",
+   "not": "Ad var, klinik veri yok (özgül fobi kapsamı). Para: İzlanda pufla tüyü, temizlenmiş 1.400 €/kg üstü; dünyada yılda en fazla ~4.000 kg. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": 4,
+   "baslik": "Çerofobi",
+   "klasor": "mutluluk-korkusu",
+   "durum": "metin",
+   "not": "Kavram doğru, tanı değil (DSM-5'te yok). Joshanloo 2013: Mutluluk Korkusu Ölçeği 14 kültürde. Para açısı zorlanmadı. Metin, kaynaklar ve çekim planı hazır; setler yok (SCRIPT.md).",
+   "yayin": null,
+   "post_id": null
+  }
+ ],
+ "tiktok": {
+  "musicUsageConfirmed": true,
+  "isAiGenerated": false,
+  "privacyLevel": "PUBLIC_TO_EVERYONE",
+  "allowComment": true
+ },
+ "onay": {
+  "tur": "haftalik",
+  "gun": "Pazar",
+  "not": "Yayınlama aracı her gönderi için kullanıcı onayı istiyor. Kullanıcı haftalık toplu onay seçti (14.12.2026)."
+ },
+ "stok_hedefi": 10
+}

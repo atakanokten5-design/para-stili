@@ -1,0 +1,16 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Gece, Arizona çölü. Bir kaya. Üstünde bir fare uluyor.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Evet, uluyor.", "plan": 4.7},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi doğru: çekirge faresi bölgesini uluyarak duyuruyor. Ama bir düzeltme: akrep sürüngen değil.", "plan": 5.9},
+ {"id": "K01", "satir": "K01", "kim": "asistan", "text": "Akrep onu soktu!", "plan": 12.6},
+ {"id": "K02", "satir": "K02", "kim": "biyolog", "text": "Bekle.", "plan": 14.4},
+ {"id": "K03", "satir": "K03", "kim": "asistan", "text": "Neden kaçmıyor?", "plan": 15.3},
+ {"id": "K04", "satir": "K04", "kim": "biyolog", "text": "Çünkü acıyı hissetmiyor.", "plan": 16.6},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir farenin, ve acıyı kapatan bir sinir kanalının hikâyesi.", "plan": 18.4},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Çekirge faresi etçil. Böcek, kırkayak, hatta akrep yiyor. Kabuk akrebi dahil: sokması insan için bile çok acı verici.", "plan": 26.1},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "İki bin on üçte biyolog Ashlee Rowe ve ekibi sebebini buluyor. Zehir, farenin ağrı sinyalini taşıyan bir kanala yapışıp onu tıkıyor.", "plan": 34.5, "altyazi": "2013'te biyolog Ashlee Rowe ve ekibi sebebini buluyor. Zehir, farenin ağrı sinyalini taşıyan bir kanala yapışıp onu tıkıyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Yani zehir, farede ağrı kesici gibi çalışıyor.", "plan": 44.3},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Bu kanalın adı Nav1.8. İlaç şirketleri yıllardır onu hedefliyor.", "plan": 47.8},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "İki bin yirmi beşte Amerika'da bu kanalı engelleyen, opioid olmayan ilk ağrı kesicilerden biri onaylanıyor.", "plan": 52.2, "altyazi": "2025'te Amerika'da bu kanalı engelleyen, opioid olmayan ilk ağrı kesicilerden biri onaylanıyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Gece, Arizona çölü. Bir fare uluyor.", "plan": 59.3}
+]

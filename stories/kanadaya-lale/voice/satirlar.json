@@ -1,0 +1,23 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Ottawa, bin dokuz yüz kırk üç, Ocak.", "plan": 0.3, "altyazi": "Ottawa, Ocak 1943."},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Bu hastane odası, bir günlüğüne Kanada sayılmıyor.", "plan": 3.8},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İçeride doğacak bebek bir prenses. Hollandalı doğsun diye.", "plan": 7.3},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "O bebeğin ülkesinden Kanada'ya bugün hâlâ her yıl lale soğanı geliyor.", "plan": 11.2},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "İnternette sayı yirmi bin diye geçiyor. Bugünkü sayı yaklaşık on bin.", "plan": 16.6, "altyazi": "İnternette sayı 20.000 diye geçiyor. Bugünkü sayı yaklaşık 10.000."},
+ {"id": "K01", "satir": "K01", "kim": "bahcivan", "text": "Bu kadar soğan nereye gidiyor?", "plan": 21.9},
+ {"id": "K02", "satir": "K02", "kim": "memur", "text": "Kanada'ya. Yüz bin tane.", "plan": 24.6, "altyazi": "Kanada'ya. 100.000 tane."},
+ {"id": "K03", "satir": "K03", "kim": "bahcivan", "text": "Hepsi bir teşekkür için mi?", "plan": 26.8},
+ {"id": "L06", "satir": "L06", "kim": "anlatici", "text": "Bu hediyenin arkasında bir savaş, bir hastane odası ve bir söz var.", "plan": 29.5},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Bin dokuz yüz kırk. Almanya Hollanda'yı işgal ediyor.", "plan": 38.0, "altyazi": "1940. Almanya Hollanda'yı işgal ediyor."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Prenses Juliana kızlarıyla Kanada'ya, Ottawa'ya sığınıyor.", "plan": 42.0},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Üçüncü bebeği yolda. Kanada hükümeti bir karar çıkarıyor:", "plan": 45.0},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Doğumhane geçici olarak Kanada toprağı sayılmayacak.", "plan": 49.0},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "On dokuz Ocak bin dokuz yüz kırk üç. Prenses Margriet doğuyor.", "plan": 52.0, "altyazi": "19 Ocak 1943. Prenses Margriet doğuyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Ertesi gün Ottawa'da, parlamentonun kulesinde Hollanda bayrağı dalgalanıyor.", "plan": 57.3},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Bin dokuz yüz kırk beşte Kanada askerleri Hollanda'nın kurtuluşunda büyük rol oynuyor.", "plan": 61.3, "altyazi": "1945'te Kanada askerleri Hollanda'nın kurtuluşunda büyük rol oynuyor."},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Aynı sonbahar Ottawa'ya yüz bin lale soğanı geliyor.", "plan": 67.0, "altyazi": "Aynı sonbahar Ottawa'ya 100.000 lale soğanı geliyor."},
+ {"id": "D09", "satir": "D09", "kim": "anlatici", "text": "Ertesi yıl Juliana yirmi bin beş yüz soğan daha yolluyor. Ve bunun her yıl sürmesini istiyor.", "plan": 71.0, "altyazi": "Ertesi yıl Juliana 20.500 soğan daha yolluyor. Ve bunun her yıl sürmesini istiyor."},
+ {"id": "D10", "satir": "D10", "kim": "anlatici", "text": "Ottawa bu çiçeklerin çevresinde bir festival kuruyor: bin dokuz yüz elli üçten beri.", "plan": 78.5, "altyazi": "Ottawa bu çiçeklerin çevresinde bir festival kuruyor: 1953'ten beri."},
+ {"id": "D11", "satir": "D11", "kim": "anlatici", "text": "Bugün gelen soğan sayısı yaklaşık on bin. Yine Hollanda'dan, yine her yıl.", "plan": 84.8, "altyazi": "Bugün gelen soğan sayısı yaklaşık 10.000. Yine Hollanda'dan, yine her yıl."},
+ {"id": "D12", "satir": "D12", "kim": "anlatici", "text": "Hepsi, bir günlüğüne başka bir ülke sayılan bir odayla başlamıştı.", "plan": 90.5}
+]

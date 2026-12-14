@@ -1,0 +1,14 @@
+{
+ "ayri_sesler": true,
+ "sesler": {
+  "kervanci": {
+   "voice_id": "XGmF8ef40uAmGiSNFK6y",
+   "ad": "Cem"
+  },
+  "madenci": {
+   "voice_id": "exRx32NL158PW5v9XGp1",
+   "ad": "Murat"
+  }
+ },
+ "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz."
+}

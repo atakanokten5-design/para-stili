@@ -1,0 +1,16 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir muz salkımı. Muzlar yere değil, yukarı bakıyor.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Bu eğrinin bir sebebi var; ve bir yönetmeliği.", "plan": 4.2},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: muz güneşe döndüğü için eğri. Büyük ölçüde doğru.", "plan": 8.2},
+ {"id": "K01", "satir": "K01", "kim": "memur", "text": "Bu muz fazla eğri.", "plan": 13.0},
+ {"id": "K02", "satir": "K02", "kim": "tuccar", "text": "Muz zaten eğri!", "plan": 15.3},
+ {"id": "K03", "satir": "K03", "kim": "memur", "text": "Ama bu kadarı ekstra sınıfa girmez.", "plan": 17.1},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir eğrinin, ve onun etrafında doğan bir efsanenin hikâyesi.", "plan": 20.2},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Muz salkımı önce aşağı sarkar. Sonra meyveler uçlarını yukarı çevirir.", "plan": 27.9},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Buna negatif geotropizma deniyor: yerçekiminin tersine büyüme. Bitki hormonu oksin bir yanı daha hızlı büyütüyor.", "plan": 32.8},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Işık da rol oynuyor. Sonuç: eğri muz.", "plan": 39.9},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Bin dokuz yüz doksan dörtte Avrupa Birliği muz standartları yazıyor: en iyi sınıftaki muzlarda 'anormal eğrilik' olmamalı.", "plan": 43.4, "altyazi": "1994'te Avrupa Birliği muz standartları yazıyor: en iyi sınıftaki muzlarda 'anormal eğrilik' olmamalı."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Gazeteler hemen yazıyor: Brüksel eğri muzu yasakladı. Bu doğru değildi; kural sadece sınıflandırmaydı.", "plan": 51.4},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Yönetmelik iki bin on birde yenisiyle değişti. Efsane ise kaldı.", "plan": 57.6, "altyazi": "Yönetmelik 2011'de yenisiyle değişti. Efsane ise kaldı."},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Bir muz salkımı. Muzlar hâlâ yukarı bakıyor.", "plan": 62.4}
+]

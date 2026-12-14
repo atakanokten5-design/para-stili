@@ -1,0 +1,15 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Güzel bir gün. Pasta, mumlar, gülen yüzler.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Ve biri, içinden, tahtaya vuruyor.", "plan": 3.8},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: çerofobi, mutlu olma korkusu. Kavram gerçek. Ama ayrı bir tanı değil.", "plan": 6.4},
+ {"id": "K01", "satir": "K01", "kim": "arkadas", "text": "Bugün her şey çok güzel gitti.", "plan": 12.6},
+ {"id": "K02", "satir": "K02", "kim": "misafir", "text": "Şşş, yüksek sesle söyleme.", "plan": 15.8},
+ {"id": "K03", "satir": "K03", "kim": "arkadas", "text": "Neden?", "plan": 18.0},
+ {"id": "K04", "satir": "K04", "kim": "misafir", "text": "Göz değmesin.", "plan": 18.9},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu mutluluktan çekinmenin, ve onu ölçmeye çalışan bir ölçeğin hikâyesi.", "plan": 20.2},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Psikiyatrinin tanı kitabında çerofobi diye ayrı bir bozukluk yok. Bazı uzmanlar onu kaygının bir biçimi olarak görüyor.", "plan": 27.9},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "İki bin on üçte psikolog Mohsen Joshanloo bir ölçek geliştiriyor: mutluluk korkusu ölçeği.", "plan": 35.9, "altyazi": "2013'te psikolog Mohsen Joshanloo bir ölçek geliştiriyor: mutluluk korkusu ölçeği."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Ölçek on dört farklı ülkede güvenilir çıkıyor. 'Çok sevinirsen arkası kötü gelir' düşüncesi birçok kültürde var.", "plan": 42.1, "altyazi": "Ölçek 14 farklı ülkede güvenilir çıkıyor. 'Çok sevinirsen arkası kötü gelir' düşüncesi birçok kültürde var."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Çoğumuz bunu bazen hissederiz. Hayatı zorlaştırıyorsa, bir uzmanla konuşmak iyi gelir.", "plan": 49.7},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Güzel bir gün. Ve bu kez, tahtaya vurulmuyor.", "plan": 55.0}
+]
