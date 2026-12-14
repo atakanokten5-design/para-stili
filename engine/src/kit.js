@@ -132,10 +132,28 @@ export function candlePaint(g, w, h, t = 0) {
 export function typeCard(g, text, tl, { start = .1, dur = 1.3, size = 112, y = 540, col = '#f3ead8' } = {}) {
   g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080);
   const n = Math.round(clamp01((tl - start) / dur) * text.length);
-  g.font = `700 ${size}px ${FONTS.card}`; g.textBaseline = 'middle';
-  const full = g.measureText(text).width, x0 = 960 - full / 2;
-  g.fillStyle = col; g.textAlign = 'left'; g.fillText(text.slice(0, n), x0, y);
+  g.font = `700 ${size}px ${FONTS.card}`; g.textBaseline = 'middle'; g.fillStyle = col; g.textAlign = 'left';
+  const V = view(), lines = wrapText(g, text, (V.x1 - V.x0) * .84), lh = size * 1.18, cx = (V.x0 + V.x1) / 2;
+  if (globalThis.__VIEW && y === 540) y = V.y0 + .4 * (V.y1 - V.y0);   // --dikey: above the subtitles
+  let i = 0;
+  lines.forEach((L, k) => {   // typing runs across the lines; each line keeps its final centred position
+    const x0 = cx - g.measureText(L).width / 2, m = Math.max(0, Math.min(L.length, n - i));
+    g.fillText(L.slice(0, m), x0, y + (k - (lines.length - 1) / 2) * lh); i += L.length + 1;
+  });
   return n;
+}
+// the visible part of the 1920 x 1080 overlay space: all of it, or the 9:16 window in --dikey (set by main.js)
+export function view() { return globalThis.__VIEW || { x0: 0, x1: 1920, y0: 0, y1: 1080 }; }
+// greedy word wrap to maxW (in the current font); one line when it fits
+export function wrapText(g, text, maxW) {
+  const out = []; let cur = '';
+  for (const w of text.split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && g.measureText(t).width > maxW) { out.push(cur); cur = w; } else cur = t; }
+  if (cur) out.push(cur); return out;
+}
+// keep an overlay box [x, x + w] inside the visible window (only on the overlay canvas, only in --dikey)
+function keepIn(g, x, w, pad = 24) {
+  const V = globalThis.__VIEW; if (!V || g !== globalThis.__OVG) return x;
+  return Math.min(Math.max(x, V.x0 + pad), V.x1 - pad - w);
 }
 // times (relative to the card start) at which each character appears: for typing ticks in the mix
 export function typeTimes(text, { start = .3, dur = 1.3 } = {}) {
@@ -144,21 +162,29 @@ export function typeTimes(text, { start = .3, dur = 1.3 } = {}) {
 // chapter card: appears at once (no typing), small amber number line + big cream title + a hand-drawn underline
 export function chapterCard(g, num, title, tl) {
   g.fillStyle = '#000'; g.fillRect(0, 0, 1920, 1080);
-  g.save(); g.translate(960, 540);          // static: the reference's chapter card does not move
+  const V = view();
+  g.save(); g.translate((V.x0 + V.x1) / 2, globalThis.__VIEW ? V.y0 + .4 * (V.y1 - V.y0) : 540);          // static: the reference's chapter card does not move
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `700 44px ${FONTS.ui}`; g.letterSpacing = '12px'; g.fillStyle = PAL.amber; g.fillText(num, 0, -118);
-  g.letterSpacing = '0px'; g.font = `700 138px ${FONTS.card}`; g.fillStyle = PAL.cream; g.fillText(title, 0, 10);
-  const w = g.measureText(title).width; g.strokeStyle = PAL.amber; g.lineWidth = 5; g.lineCap = 'round';
-  g.lineWidth = 6; g.beginPath(); g.moveTo(-w * .42, 112); g.bezierCurveTo(-w * .1, 104, w * .15, 120, w * .42, 108); g.stroke();
+  g.letterSpacing = '0px'; g.font = `700 138px ${FONTS.card}`;
+  const lines = wrapText(g, title, (V.x1 - V.x0) * .86), lh = 150, top = 10 - (lines.length - 1) * lh / 2;
+  g.font = `700 44px ${FONTS.ui}`; g.letterSpacing = '12px'; g.fillStyle = PAL.amber; g.fillText(num, 0, top - 128);
+  g.letterSpacing = '0px'; g.font = `700 138px ${FONTS.card}`; g.fillStyle = PAL.cream;
+  lines.forEach((L, k) => g.fillText(L, 0, top + k * lh));
+  const w = g.measureText(lines[lines.length - 1]).width, uy = top + (lines.length - 1) * lh;
+  g.strokeStyle = PAL.amber; g.lineCap = 'round';
+  g.lineWidth = 6; g.beginPath(); g.moveTo(-w * .42, uy + 102); g.bezierCurveTo(-w * .1, uy + 94, w * .15, uy + 110, w * .42, uy + 98); g.stroke();
   g.restore();
 }
 // name label: torn cream paper strip + red wax seal. Slides in over .25 s from tl = 0. side: 'left' | 'right'
 export function nameLabel(g, name, sub, x, y, tl, { side = 'left', a = 1 } = {}) {
   const k = smoother(clamp01(tl / .28)); if (k <= 0) return;
   g.save(); g.globalAlpha = a * Math.min(1, k * 1.5);
-  g.translate(x + (1 - k) * (side === 'left' ? -60 : 60), y); g.rotate(-.025);
   g.font = `700 46px ${FONTS.script}`; const tw = g.measureText(name).width; g.font = `700 21px ${FONTS.ui}`; const sw = g.measureText(sub || '').width + 30;
   const W = Math.max(tw, sw) + 120, H = 104, R = rng(name.length * 7 + 3);
+  x = keepIn(g, x, W, 60);    // the seal sticks out 38 px on the left
+  // --dikey: the subtitles sit in the lower middle of the phone picture, so the label moves up to 28 % of the height
+  if (globalThis.__VIEW && g === globalThis.__OVG) { const V = globalThis.__VIEW; y = V.y0 + .28 * (V.y1 - V.y0); }
+  g.translate(x + (1 - k) * (side === 'left' ? -60 : 60), y); g.rotate(-.025);
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 18; g.shadowOffsetY = 6;
   g.beginPath(); g.moveTo(0, 0);
   for (let i = 1; i <= 24; i++) g.lineTo(W * i / 24, (R() - .5) * 6);
@@ -178,6 +204,7 @@ export function nameLabel(g, name, sub, x, y, tl, { side = 'left', a = 1 } = {})
 // hang tag: kraft tag on a string from an anchor above. Draw into a texture (g, w, h space) or onto the overlay.
 //   x, y = tag centre; ax, ay = where the string is tied (null: no string); rot in radians
 export function hangTag(g, text, x, y, { w = 240, h = 120, rot = -.06, ax = null, ay = null, sub = '', col = PAL.kraft, ink = '#2a1a10', font = FONTS.ink, size } = {}) {
+  { const nx = keepIn(g, x - w / 2, w) + w / 2; if (ax != null) ax += nx - x; x = nx; }
   if (ax != null) { g.strokeStyle = '#e8dcc0'; g.lineWidth = Math.max(2, w * .012); g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo((ax + x - w / 2) / 2, (ay + y) / 2 + h * .2, x - w * .38 * Math.cos(rot), y - w * .38 * Math.sin(rot)); g.stroke(); }
   g.save(); g.translate(x, y); g.rotate(rot);
   g.beginPath(); g.moveTo(-w / 2 + h * .28, -h / 2); g.lineTo(w / 2, -h / 2); g.lineTo(w / 2, h / 2); g.lineTo(-w / 2 + h * .28, h / 2); g.lineTo(-w / 2, h * .22); g.lineTo(-w / 2, -h * .22); g.closePath();

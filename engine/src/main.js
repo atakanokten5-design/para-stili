@@ -21,6 +21,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
 const g = out.getContext('2d');
+globalThis.__OVG = g;   // kit.js keeps overlay labels inside the --dikey window
 
 const base = `/stories/${STORY}/`;
 const story = await import(base + 'story.js');

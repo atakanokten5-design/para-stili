@@ -61,6 +61,10 @@ const DEFAULT_LOOK = { bg: '#000000', bloom: .6, bloomAt: .95, vignette: .5, vig
 
 export async function setup(ctx) {
   await loadFonts();
+  // --dikey (9:16) framing per shot: [pan, k]. pan moves the window centre by pan x 1920 (16:9 units), k is the zoom-out
+  // (1.5 = 47 % of the width; 1.8 = 57 %, for two people far apart). Picked from a 16:9 contact sheet; shots not listed: [0, 1.5].
+  const DIKEY = { a01: [-.1, 1.8], a02: [0, 1.6], a03: [.1, 1.6], a05: [.05], s01: [-.02, 2.0], s02: [-.03, 2.0], b01: [.05], b02: [.12, 1.6], d01: [.1], d01b: [.1], d02: [-.05], d03: [-.05, 1.8], d04: [-.1], d05: [-.02], d06: [.05], d07: [-.03], d08: [-.1], d09: [.05, 1.8], e01: [-.05] };
+  for (const s of SHOTS) if (DIKEY[s.id]) s.dikey = { pan: DIKEY[s.id][0], k: DIKEY[s.id][1] };
   for (let i = 0; i < SHOTS.length; i++) { SHOTS[i].dur = SHOTS[i].t1 - SHOTS[i].t0; SHOTS[i].prev = SHOTS[i - 1]?.id; SHOTS[i].next = SHOTS[i + 1]?.id; }
   for (const s of SHOTS) {
     if (s.mod === 'kart' || s.mod === 'bolum' || MODS[s.mod]) continue;
