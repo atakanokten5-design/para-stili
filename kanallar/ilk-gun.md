@@ -47,13 +47,14 @@ bir kahraman nesne (Atakan'ın tuhaf hareketinin nesnesi). Sette mesleği anlata
 - `_shorts.mp4` dosyasını vidIQ ile barındır (OTOMASYON.md 7) ve `videoUrl` al.
 - `vidiq_social_account_list` ile canPublish=true hesapları al. Beklenen: YouTube UCjLhisDN_OhBbDMOW1kd0gw,
   TikTok `_000TLZqtub4UveXjM2u7L1l9a-tCbtWCUFm`, Instagram 29589614000700942.
-- `vidiq_social_post_draft_create` ile tek taslak. Ortak metin: senaryodaki başlık önerilerinden biriyle 1–2 cümlelik
-  komik açıklama, "Atakan'ın sıradaki ilk günü hangi meslek olsun? Yorumlara yaz!" ve 5–6 Türkçe hashtag
-  (#ilkgün #çizgievren #<meslek> #komedi #shorts). Üç hedef de **aynı saatte, bugün 17:00** (Europe/Istanbul, +03:00):
+- `vidiq_social_post_draft_create` ile tek taslak. Ortak metin: bölümü anlatan tek kısa cümle ve alt satırda
+  "Atakan'ın sıradaki ilk günü hangi meslek olsun?" (yorumdan meslek seçimi buna bağlı). Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi. Konuşma dilinde 1 kısa cümle. Hashtag yok
+  (#shorts, #reels dahil), YouTube etiketi (tags) yok, emoji yok. Yapay zekâ kokan kalıp yok: "inanılmaz", "işte",
+  "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama. Üç hedef de **aynı saatte, bugün 17:00** (Europe/Istanbul, +03:00):
   - INSTAGRAM: bugün 17:00
   - TIKTOK: bugün 17:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
-  - YOUTUBE: bugün 17:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek> 😂 #shorts` (≤100 karakter),
-    5–7 etiket
+  - YOUTUBE: bugün 17:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek>` (≤100 karakter),
+    tags verme
 - Taslak hazırsa `vidiq_social_post_publish`. 17:00 geçmişse üçünü birlikte 15 dk sonrasına koy (yine aynı saat). Bir hedef reddedilirse sebebini
   düzeltmeyi dene; düzelmezse kalanları yayınla ve raporla.
 - Ücretli vidIQ aracı (compose vb.) kullanma. Yalnız bu üç Çizgi Evren hesabına paylaş.

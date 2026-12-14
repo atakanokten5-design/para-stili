@@ -73,14 +73,15 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
   barındırmadır: vidIQ'da taslak açma, vidIQ ile paylaşma (vidIQ'daki hesaplar Çizgi Evren'in).
 - Windsor `get_connectors` ile hesapları doğrula. Beklenen: Instagram `17841457690325708` (safaksayar5), YouTube `201484`
   (safaksayar055), TikTok `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`. Başka hesap kullanma.
-- Ortak metin: 1–2 cümlelik komik açıklama + "Sen olsan ne yapardın? Yorumlara yaz! 👇" + hashtag'ler
-  (#şafaksayar #asker #askerlik #komedi #animasyon).
-  - INSTAGRAM: `instagram_create_video_post` (account 17841457690325708, video_url, caption + #reels, share_to_feed true).
+- Ortak metin: bölümün durumunu anlatan tek kısa cümle. Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi. Konuşma dilinde 1 kısa cümle. Hashtag yok
+  (#shorts, #reels dahil), YouTube etiketi (tags) yok, emoji yok. Yapay zekâ kokan kalıp yok: "inanılmaz", "işte",
+  "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama.
+  - INSTAGRAM: `instagram_create_video_post` (account 17841457690325708, video_url, caption = ortak metin, share_to_feed true).
     Hemen yayınlar.
-  - YOUTUBE: `youtube_upload_video` (account 201484, video_url, title `Şafak Sayar: <Bölüm> 😅 <kanca> #shorts` ≤100 karakter,
-    description = ortak metin + #shorts, tags 5–7, category_id "23", made_for_kids false, privacy_status public).
+  - YOUTUBE: `youtube_upload_video` (account 201484, video_url, title `Şafak Sayar: <Bölüm>` ≤100 karakter,
+    description = ortak metin, tags verme, category_id "23", made_for_kids false, privacy_status public).
   - TIKTOK: Windsor yalnız TikTok'un doğruladığı alan adlarından video çeker; vidIQ bağlantısını reddetti (14.12.2026).
-    Bir kez `tiktok_organic_create_video_post` dene (account `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`, caption, video_url).
+    Bir kez `tiktok_organic_create_video_post` dene (account `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`, caption = ortak metin, video_url).
     Reddederse yeniden deneme: `_shorts.mp4` dosyasını kullanıcıya gönder ve raporda "TikTok'a elle yükle" de.
 - Bir platform reddederse sebebini yaz, ötekilerle devam et. Aynı videoyu bir hesaba iki kez paylaşma: önce Windsor
   `get_action_history` ile bugün paylaşılmış mı bak.
