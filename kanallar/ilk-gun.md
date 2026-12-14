@@ -4,7 +4,7 @@ Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız "İlk Gün" serisine öz
 
 - Günde 1 bölüm. Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile her gün **17:00**'ye zamanlanır.
   Kullanıcı otomatik yayını onayladı. Meslek izleyici yorumlarından seçilir (zamanlanmış görevin istemi).
-- Süre 55–75 sn (dikey Shorts). Render'ı 4 parçaya bölüp paralel çalıştır. Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6).
+- Süre 45–55 sn (dikey Shorts), metin ~110–135 kelime. Kullanıcı 14.12.2026: uzun bölümler sonuna kadar izlenmiyor (Kurye 63 sn, sonuna kadar izleyen %0,5). Render'ı 4 parçaya bölüp paralel çalıştır. Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6).
 - Ses bütçesi günde en fazla 500 kredi.
 - ElevenLabs akış adı: `İlk Gün — Bölüm <N> — <Meslek>`.
 - `shorts.py --kanal "İLK GÜN" --baslik "<Meslek>"`.
