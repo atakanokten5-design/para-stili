@@ -34,9 +34,9 @@
   {
    "madde": 22,
    "baslik": "Frizbinin mucidi ve külleri",
-   "klasor": null,
-   "durum": "bekliyor",
-   "not": "Kontrol et: küllerinden disk yapılan kişi Morrison değil, Ed Headrick olabilir. Para: Wham-O'ya satılan haklar.",
+   "klasor": "frizbi",
+   "durum": "metin",
+   "not": "İddia yanlış kişiye bağlı: külleri diske katılan Ed Headrick (2002), Morrison değil. Metin ve kaynaklar hazır, setler yok (SCRIPT.md).",
    "yayin": null,
    "post_id": null
   },
