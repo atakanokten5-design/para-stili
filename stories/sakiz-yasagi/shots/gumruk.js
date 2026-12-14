@@ -10,7 +10,7 @@ import { KADRO, gumPack, packPile, ink, holdCase } from './_kadro.js';
 import { LINES } from '../story.js';
 
 const COOL = '226,240,255', TOP = .7;
-const PLAN = { K01: [23.2, 1.0], K02: [25.0, 1.0], K03a: [28.4, .6], K03b: [29.4, .9] };
+const PLAN = { K01: [23.2, .92], K02: [25.0, 1.26], K03a: [28.4, .53], K03b: [29.4, 1.18] };   // voice/satir/*.wav lengths
 const span = id => { const l = LINES.find(x => x[0] === id); const [p, d] = PLAN[id]; const a = l ? l[1] : p; return [a, a + d]; };
 let S = null;
 const lg = (g, x0, y0, x1, y1, st) => { const gr = g.createLinearGradient(x0, y0, x1, y1); st.forEach(([k, c]) => gr.addColorStop(k, c)); return gr; };

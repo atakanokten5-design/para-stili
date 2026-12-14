@@ -229,10 +229,10 @@ export function frame(tl, ctx, G, info) {
     S.basket.visible = true; kg = 4.9;
     const a = (x, y) => talk(t, x, y, 3), m = (x, y) => talk(t, x, y, 9);
     place(S.anne, -.35, -.62); place(S.baba, -1.05, -.75);
-    annePose = { ...annePose, mouth: Math.max(a(21.8, 23.2), a(25.6, 26.1), a(26.5, 27.5)), look: [.55, .1], brow: t > 25.5 && t < 27.6 ? .5 : 0, smile: t > 26.4 && t < 28 ? -.1 : .4, handR: t > 25.5 && t < 27.6 ? [1.1, -3.0] : undefined, tilt: t > 26.4 && t < 27.6 ? -.06 : 0 };
+    annePose = { ...annePose, mouth: Math.max(a(21.93, 23.6), a(25.6, 26.25), a(26.5, 27.95)), look: [.55, .1], brow: t > 25.5 && t < 27.6 ? .5 : 0, smile: t > 26.4 && t < 28 ? -.1 : .4, handR: t > 25.5 && t < 27.6 ? [1.1, -3.0] : undefined, tilt: t > 26.4 && t < 27.6 ? -.06 : 0 };
     const slam = 29.8;
     const sRaise = smoother(ramp(t, 28.8, 29.5)), sHit = ramp(t, 29.6, slam);
-    memurPose = { ...memurPose, mouth: Math.max(m(23.6, 25.1), m(28.1, 29.4)), look: t > 26.4 && t < 28 ? [-.2, .5] : [-.5, .05], brow: t > 26.5 && t < 28 ? .7 : t > 23.5 && t < 25.2 ? -.3 : 0,
+    memurPose = { ...memurPose, mouth: Math.max(m(23.7, 25.42), m(28.1, 29.38)), look: t > 26.4 && t < 28 ? [-.2, .5] : [-.5, .05], brow: t > 26.5 && t < 28 ? .7 : t > 23.5 && t < 25.2 ? -.3 : 0,
       handL: t > 28.7 ? [lerp(-1.0, -1.6, sRaise), lerp(-2.4, -3.6, sRaise) + 1.3 * sHit] : undefined, holdL: t > 28.7 ? holdStamp({ rot: .2 }) : undefined, frontL: true };
     babaPose = { ...babaPose, look: [.6, .1], eyes: t > 26.5 && t < 28.4 ? 'happy' : undefined, smile: .5 };
     bOpt.face = { look: t > 26.4 && t < 28 ? [-.6, -.2] : [.4, -.2], blink: blink(t, 4), mouth: t > 26.6 && t < 27.4 ? .7 : 0 };

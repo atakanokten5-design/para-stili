@@ -1,7 +1,14 @@
 {
- "ayri_sesler": false,
- "perde": {
-  "anne": 1.16,
-  "memur": 0.86
- }
+ "ayri_sesler": true,
+ "sesler": {
+  "anne": {
+   "voice_id": "2w5twzryiFg9VNnXphRP",
+   "ad": "Deniz - Warm Turkish Storyteller"
+  },
+  "memur": {
+   "voice_id": "XGmF8ef40uAmGiSNFK6y",
+   "ad": "Cem - Relaxed and Personable"
+  }
+ },
+ "not": "Skeç karakterleri ayrı, lisanslı hazır ElevenLabs kütüphane sesleri (eleven_v4); perde kaydırılmaz."
 }
