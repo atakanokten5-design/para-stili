@@ -1,6 +1,6 @@
 # Postayla Bebek — çekim planı
 
-83,6 sn · 16:9 · kâğıt kukla. Satır zamanları `plan` değerleridir; gerçek ses gelince `story.js` → `LINES` güncellenir.
+88,6 sn · 16:9 · kâğıt kukla · döngü: son plan (e01, postanenin kapısı) kararır ve ilk plana (a01, aynı çiftin içeri girişi) bağlanır. Satır zamanları `plan` değerleridir; gerçek ses gelince `story.js` → `LINES` güncellenir.
 
 ## Planlar
 
@@ -34,6 +34,7 @@
 | d08 | harita | 73.40 | 79.20 |
 | d09 | masa · yasak | 79.20 | 81.20 |
 | k05 | kart | 81.20 | 83.60 |
+| e01 | kapi | 83.60 | 88.60 |
 
 ## Metin
 
@@ -66,3 +67,4 @@
 | D07 | anlatici | 69.8 | Paketler büyüdükçe, içine sığan çocuklar da büyüyor. |
 | D08 | anlatici | 73.5 | Bin dokuz yüz on beş: altı yaşındaki Edna, bin yüz kilometreden uzun yolu on beş sente gidiyor. |
 | D09 | anlatici | 79.4 | Oysa insan postalamak, bir yıl önce yasaklanmıştı. |
+| D10 | anlatici | 83.85 | Bizim hikâyemiz ise, Ohio'da küçük bir postanede başlamıştı. |

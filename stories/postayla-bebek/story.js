@@ -1,10 +1,12 @@
-// postayla-bebek : "Postayla bebek" (16:9, 30 fps, 83.6 s). Ohio 1913: a couple mails their baby to the grandmother for
+// postayla-bebek : "Postayla bebek" (16:9, 30 fps, 88.6 s). Ohio 1913: a couple mails their baby to the grandmother for
 // 15 cents. Then May (Idaho 1914) rides the mail train with 53 cents of stamps on her coat. Chapter 1 explains the loophole
 // (parcel post, 1 January 1913) and how it closed (the 1914 ban), and that children were mailed even after it (Edna, 1915).
+// The film is a loop, like the sample film: the last shot (kapi) walks the same couple up to the post office door and fades
+// to dark, and the first shot (a01) has them walk in through that door.
 // Source of the topic: listelist.com, "35 eğlenceli bilgi", fact 21, which is wrong ("before 1913"): see KAYNAKLAR.md.
 //
 // Sets (shots/): postane (the post office counter), yol (country road, porch, farm, depot), tren (mail train), masa (desk
-// documents), harita (paper map). One module serves many shots through variants (v).
+// documents), harita (paper map), kapi (the post office from outside, the last shot). One module serves many shots through variants (v).
 import * as THREE from 'three';
 import { typeCard, chapterCard, typeTimes, loadFonts, ramp } from '/engine/src/kit.js';
 
@@ -42,8 +44,10 @@ export const SHOTS = [
   { id: 'd08', mod: 'harita', t0: 73.40, t1: 79.20, in: 'dive' },
   { id: 'd09', mod: 'masa', t0: 79.20, t1: 81.20, v: 'yasak' },
   { id: 'k05', mod: 'kart', t0: 81.20, t1: 83.60, text: 'Yasaktı.', start: .08, yaz: .8 },
+  // ---- the loop: back to the post office door of the opening; the fade at the end hands over to a01
+  { id: 'e01', mod: 'kapi', t0: 83.60, t1: 88.60 },
 ];
-export const DUR = 83.6;
+export const DUR = 88.6;
 // voice: [line id, start (s)]. Files are voice/satir/<id>.wav; who speaks (kim) and the PLANNED start of each line are in
 // voice/satirlar.json. Empty until the user brings the voice (SKILL.md step 8); then copy the real starts here.
 export const LINES = [];
