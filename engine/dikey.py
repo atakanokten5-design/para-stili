@@ -9,7 +9,7 @@
 #   python dikey.py ../stories/<ad> <kare.png> <cikis.png> --yerel --kare=<saniye>                (test frame: the subtitle
 #        shown at that second, burnt on a still from `--dikey --stills`)
 #
-# --yerel subtitles sit high: their bottom edge is fixed at y 1400 of 1920 (73 %) and they grow upwards, so the apps'
+# --yerel subtitles sit high: their bottom edge is fixed at y 1460 of 1920 (76 %) and they grow upwards, so the apps'
 # description, name and music line (the bottom ~25 %) never cover them; the right margin keeps clear of the like/share
 # buttons. Narration is white, a character's line is warm yellow with a dash; each line has a thick dark outline and a soft shadow, no box (the box hid too much of the picture).
 #
@@ -69,10 +69,10 @@ def main():
         ev = [(0, 99, x[2], x[3]) for x in ev if x[0] <= a.kare < x[1]]
     sub_y = FILM_Y + FILM_H + 70
     yer = a.yerel
-    # --yerel: alignment 2 (bottom centre), MarginV 520 -> bottom edge at y 1400; L 60 / R 120 keeps off the side buttons.
-    # Size 72 and 31 characters a line: wide, mostly two lines, so the text covers little of the picture.
-    satir_st = ('Style: Satir,Patrick Hand,72,&H00FFFFFF,&H00FFFFFF,&H00101216,&H80000000,-1,0,0,0,100,100,0,0,1,5,3,2,60,120,520,1\n'
-                'Style: Replik,Patrick Hand,72,&H0070D8FF,&H0070D8FF,&H00101216,&H80000000,-1,0,0,0,100,100,0,0,1,5,3,2,60,120,520,1') if yer else (
+    # --yerel: alignment 2 (bottom centre), MarginV 460 -> bottom edge at y 1460 (76 %); L 60 / R 120 keeps off the side buttons.
+    # Size 60 and 36 characters a line: wide, mostly two lines, so the text covers little of the picture.
+    satir_st = ('Style: Satir,Patrick Hand,60,&H00FFFFFF,&H00FFFFFF,&H00101216,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,60,120,460,1\n'
+                'Style: Replik,Patrick Hand,60,&H0070D8FF,&H0070D8FF,&H00101216,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,60,120,460,1') if yer else (
                 f'Style: Satir,Patrick Hand,66,&H00FFFFFF,&H00FFFFFF,&H00111418,&HA0000000,0,0,0,0,100,100,0,0,1,5,2,8,80,80,{sub_y},1\n'
                 f'Style: Replik,Patrick Hand,66,&H0090D8FF,&H0090D8FF,&H00111418,&HA0000000,0,0,0,0,100,100,0,0,1,5,2,8,80,80,{sub_y},1')
     head = f"""[Script Info]
@@ -95,7 +95,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     rows = [f'Dialogue: 0,{ts(0)},{ts(dur)},Baslik,,0,0,0,,{title}'] if title and not yer else []
     if a.alt and not yer: rows.append(f'Dialogue: 0,{ts(0)},{ts(dur)},Alt,,0,0,0,,{esc(a.alt.upper())}')
     for t0, t1, text, kim in ev:
-        body = '\\N'.join(denk(esc(text), 31) if yer else textwrap.wrap(esc(text), 28))
+        body = '\\N'.join(denk(esc(text), 36) if yer else textwrap.wrap(esc(text), 28))
         if kim != 'anlatici': body = f'— {body}'
         fad = '' if a.kare is not None else '{\\fad(120,80)}'
         rows.append(f'Dialogue: 1,{ts(t0)},{ts(t1)},{"Satir" if kim == "anlatici" else "Replik"},,0,0,0,,{fad}{body}')

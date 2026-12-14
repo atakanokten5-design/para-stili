@@ -97,7 +97,7 @@ node render.mjs <klasor> --dikey --scale=0.75 --name=<ad>_dikey_ham     # 810x14
 python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 ../stories/<klasor>/out/<ad>_dikey.mp4 --yerel
 ```
 
-- Dikey video 1080x1920, tam ekran. Altyazı yukarıda: alt kenarı y 1400'de (%73), platformların açıklama alanının ve
+- Dikey video 1080x1920, tam ekran. Altyazı yukarıda: alt kenarı y 1460'ta (%76), 60 punto, satır başı 36 harf, platformların açıklama alanının ve
   sağdaki butonların dışında, koyu yarı saydam kutu üstünde. Başlık yok.
 - Yayından önce deneme karesi: `node render.mjs <klasor> --dikey --stills=<t>` ve
   `python dikey.py ../stories/<klasor> ../stories/<klasor>/out/stills/s_<t>.png <cikis>.png --yerel --kare=<t>`.
