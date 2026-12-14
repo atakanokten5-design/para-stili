@@ -1,31 +1,56 @@
-// _sablon : the smallest working story of the money-story style (16:9, 30 fps, 9.2 s). Copy this folder to start a new one:
-//   stories/<new-name>/  ->  node render.mjs <new-name> --stills=1,4,6
-// It is the sample film's story.js without its voice time map (zaman.js): shots, voice lines and cues all live on one timeline.
+// sakiz-yasagi : "Sakız yasağı" (16:9, 30 fps, 96 s). Singapore 1991: someone sticks gum on a metro door sensor and the
+// trains stop; the 5-billion-dollar MRT, Singapore's most expensive project, is held up by gum. From 3 January 1992 selling
+// and importing gum is banned (chewing is not). Chapter 1: the idea of 1983 that Lee Kuan Yew had turned down as too harsh,
+// the 1991 sabotage, the ban, his "try a banana" answer, then Wrigley in Chicago, Washington, and the 2004 US-Singapore free
+// trade agreement that let therapeutic gum back into pharmacies. Loop: the last shot (e01) returns to the metro door of the
+// opening and fades to dark; the first shot (a01) is that hand sticking the gum.
+// Source of the topic: listelist.com, "35 eğlenceli bilgi", fact 32 (partly wrong: buying/chewing is not banned): KAYNAKLAR.md.
 //
-// Each shot is a module in shots/<mod>.js:
-//   export async function setup(ctx, G)          build into the THREE.Group G (hidden unless the shot is on screen)
-//   export function frame(tl, ctx, G, info)       set ctx.cam for local time tl (s from shot start), return a post look
-//   export function overlay(g, tl, ctx, info)     optional 2D on top (1920 x 1080 space): labels, tags, captions
-//   export const CUES = [{ t, k, v }]             optional sound cues, t relative to the shot start (see engine/audio/mix.py)
-// info = { id, mod, t0, t1, dur, v (variant), t (absolute time), prev, next }
-// Two shot kinds need no module: 'kart' (black typed card) and 'bolum' (chapter card).
+// Sets (shots/): metro (car, door, platform, viaduct, 1987 opening), harita (paper maps), masa (desk documents), dukkan
+// (shop shelf, night street, pharmacy), gumruk (customs skit), bakanlik (offices 1983, interview, Washington corridor).
 import * as THREE from 'three';
 import { typeCard, chapterCard, typeTimes, loadFonts, ramp } from '/engine/src/kit.js';
 
-export const NAME = 'sablon'; export const FPS = 30;
+export const NAME = 'sakiz_yasagi'; export const FPS = 30;
 export const SHOTS = [
-  { id: 'a01', mod: 'oda', t0: 0.00, t1: 3.20, v: 'genis' },
-  { id: 'k01', mod: 'kart', t0: 3.20, t1: 5.20, text: 'Fiyatı: bir ev.', start: .05, yaz: 1.3 },
-  { id: 'a02', mod: 'oda', t0: 5.20, t1: 7.00, v: 'yakin', in: 'whip' },
-  { id: 'b01', mod: 'bolum', t0: 7.00, t1: 9.20, num: '1. BÖLÜM', title: 'Başlık' },
+  // ---- hook: Singapore, 1991, night metro
+  { id: 'a01', mod: 'metro', t0: 0.00, t1: 2.60, v: 'vagon' },
+  { id: 'a02', mod: 'metro', t0: 2.60, t1: 6.00, v: 'kapi' },
+  { id: 'a03', mod: 'metro', t0: 6.00, t1: 8.60, v: 'peron' },
+  { id: 'a04', mod: 'metro', t0: 8.60, t1: 11.40, v: 'dis', in: 'whip' },
+  { id: 'a05', mod: 'harita', t0: 11.40, t1: 14.20, v: 'ada', in: 'dive' },
+  { id: 'k01', mod: 'kart', t0: 14.20, t1: 16.40, text: 'Durduran: bir sakız.', start: .06, yaz: 1.3 },
+  { id: 'a06', mod: 'masa', t0: 16.40, t1: 20.40, v: 'gazete' },
+  { id: 'a07', mod: 'dukkan', t0: 20.40, t1: 22.80, v: 'raf', in: 'whip' },
+  // ---- skit at customs
+  { id: 's01', mod: 'gumruk', t0: 22.80, t1: 27.60, v: 'skec', calm: .25 },
+  { id: 's02', mod: 'gumruk', t0: 27.60, t1: 31.60, v: 'skec2', calm: .3 },
+  { id: 'b01', mod: 'dukkan', t0: 31.60, t1: 36.00, v: 'sokak', in: 'whip' },
+  { id: 'k02', mod: 'kart', t0: 36.00, t1: 38.40, text: 'Bir sakızın hikâyesi.', start: .08, yaz: 1.4, size: 104 },
+  { id: 'b02', mod: 'masa', t0: 38.40, t1: 43.40, v: 'dosya' },
+  { id: 'c00', mod: 'bolum', t0: 43.40, t1: 45.80, num: '1. BÖLÜM', title: 'Beş Milyarlık Kapı' },
+  // ---- chapter 1
+  { id: 'd01', mod: 'bakanlik', t0: 45.80, t1: 50.40, v: 'teklif' },
+  { id: 'd02', mod: 'bakanlik', t0: 50.40, t1: 54.00, v: 'red' },
+  { id: 'd03', mod: 'metro', t0: 54.00, t1: 56.60, v: 'acilis', in: 'whip' },
+  { id: 'd04', mod: 'metro', t0: 56.60, t1: 59.40, v: 'sensor' },
+  { id: 'd05', mod: 'masa', t0: 59.40, t1: 66.40, v: 'takvim', in: 'dive' },
+  { id: 'd06', mod: 'bakanlik', t0: 66.40, t1: 68.80, v: 'roportaj' },
+  { id: 'k03', mod: 'kart', t0: 68.80, t1: 72.40, text: 'Muz dene.', start: .9, yaz: .8 },
+  { id: 'd07', mod: 'harita', t0: 72.40, t1: 76.40, v: 'okyanus', in: 'dive' },
+  { id: 'd08', mod: 'bakanlik', t0: 76.40, t1: 79.00, v: 'koridor', in: 'whip' },
+  { id: 'd09', mod: 'masa', t0: 79.00, t1: 86.40, v: 'imza' },
+  { id: 'd10', mod: 'dukkan', t0: 86.40, t1: 91.00, v: 'eczane', in: 'whip' },
+  // ---- the loop: the same car and door as the opening; the fade at the end hands over to a01
+  { id: 'e01', mod: 'metro', t0: 91.00, t1: 96.00, v: 'son' },
 ];
-export const DUR = 9.2;
-// voice: [line id, start (s)]. Files are voice/satir/<id>.wav; who speaks (kim) is in voice/satirlar.json.
-// Empty here: the template has no voice. Example: [['L01a', 0.30], ['L01b', 1.90]]
-export const LINES = [];
+export const DUR = 96.0;
+// voice: [line id, start (s)]. Files are voice/satir/<id>.wav; who speaks (kim) and the PLANNED start of each line are in
+// voice/satirlar.json. audio/ses.py fills this from the real takes.
+export const LINES = [['L01a', 0.3], ['L01b', 2.6], ['L02', 6.0], ['L03', 8.6], ['L04', 11.4], ['L05', 14.2], ['L06', 18.4], ['L07', 20.4], ['K01', 23.2], ['K02', 25.0], ['K03a', 28.4], ['K03b', 29.4], ['L08', 32.0], ['L09', 36.2], ['L10', 40.0], ['D01', 46.0], ['D02', 50.6], ['D04', 54.0], ['D05', 56.6], ['D06', 59.4], ['D07', 66.4], ['D08', 69.0], ['D09', 72.4], ['D10', 76.4], ['D11', 79.0], ['D12', 86.4], ['D13', 91.0]];
 export const CUES = [];
-// quiet stretch for the master (s from, s to, dB): the chapter card, the reference's only quiet place
-export const QUIET = [[7.0, 9.2, -7]];
+// quiet stretch for the master (s from, s to, dB): the chapter card
+export const QUIET = [[43.4, 45.8, -7]];
 
 const WHIP = .13;               // half length of a whip / dive (s): the reference's flowing transitions last .3-.4 s
 const MODS = {}, GROUPS = {};

@@ -39,7 +39,7 @@ def main():
     for lid, t0 in cues.get('lines', []):
         p = story / 'voice' / 'satir' / f'{lid}.wav'
         if lid not in satir or not p.exists(): continue
-        ev.append((t0, t0 + wav_len(p) + .15, satir[lid]['text'], satir[lid].get('kim', 'anlatici')))
+        ev.append((t0, t0 + wav_len(p) + .15, satir[lid].get('altyazi', satir[lid]['text']), satir[lid].get('kim', 'anlatici')))
     ev.sort()
     # a line never overlaps the next one on screen
     for i in range(len(ev) - 1):

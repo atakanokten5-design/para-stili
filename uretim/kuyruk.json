@@ -17,8 +17,8 @@
    "madde": 21,
    "baslik": "Bebeklerin postayla gönderilmesi",
    "klasor": "postayla-bebek",
-   "durum": "hazirlaniyor",
-   "not": "İddia yanlış: postalamalar 1913'te başladı, 1914'te yasaklandı.",
+   "durum": "render",
+   "not": "İddia yanlış: postalamalar 1913'te başladı, 1914'te yasaklandı. Ses, müzik hazır; render sürüyor.",
    "yayin": null,
    "post_id": null
   },
@@ -26,8 +26,8 @@
    "madde": 32,
    "baslik": "Singapur'da sakız yasağı",
    "klasor": "sakiz-yasagi",
-   "durum": "metin",
-   "not": "Metin ve kaynaklar hazır, setler yok.",
+   "durum": "render",
+   "not": "Setler, ses (27 satır), müzik hazır; render sürüyor.",
    "yayin": null,
    "post_id": null
   },

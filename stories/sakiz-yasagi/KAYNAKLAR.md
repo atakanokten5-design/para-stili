@@ -47,3 +47,9 @@ Gümrükteki skeç (K01–K03) canlandırmadır; gerçek bir olayı anlatmaz. Es
 
 Not: bu oturumdan Wikipedia ve haber sitelerine doğrudan erişilemedi; olgular arama sonuçlarındaki alıntılarla, en az iki
 kaynaktan çapraz kontrol edildi. Çekimden önce sayfalar tarayıcıda bir kez daha açılmalı.
+
+## Ekrandaki yazılar
+
+Gazete ("GÜNLÜK HABER"), anlaşma maddesi, gümrük ve dükkân tabelaları, bakanlık dosyası ve "FAZLA SERT" mührü temsilîdir:
+gerçek belgelerin kopyası değildir, filmdeki olguyu görselleştirir. Singapur ve Pasifik haritaları şematiktir; metro hatları
+gerçek güzergâh değildir. Lee Kuan Yew'un sözü serbest Türkçe çeviridir.

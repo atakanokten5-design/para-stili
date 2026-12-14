@@ -28,6 +28,8 @@ bu dosyayı baştan sona uygular.
 - `stories/_sablon/` klasörünü `stories/<klasor>/` olarak kopyala ve şunları yaz:
   - `KAYNAKLAR.md`
   - `voice/satirlar.json`: `plan` alanlı satırlar. Hedef 60–90 sn ve 150–200 kelime.
+    Sayılar `text` içinde okunuşla yazılır ("bin dokuz yüz on üç"). Böyle satırlara rakamlı `altyazi` alanı ekle
+    ("1913"): dikey videonun altyazısı onu kullanır.
   - `SCRIPT.md`: plan tablosu.
 - İskelet `STIL_KITABI.md` "Kurgu" bölümünden gelir: 0–2 sn sahne, ilk 8 sn'de kart, skeç ve bölüm kartı.
 - Son plan açılış planına bağlanır: döngü. Örnek: `stories/postayla-bebek/shots/kapi.js`.
