@@ -8,27 +8,28 @@
  },
  "ses": {
   "arac": "ElevenLabs",
-  "voice_id": "C6X7MvMd1a1C6vJsixHV",
-  "ad": "Alparslan - Deep, Calm, Natural Narrator",
-  "model": "eleven_v4"
+  "voice_id": "jSZVCUh9BpcfEReHzuUa",
+  "ad": "Baris - Warm and Unhurried",
+  "model": "eleven_v4",
+  "not": "14.12.2026: kullanıcı anlatıcıyı Alparslan'dan (C6X7MvMd1a1C6vJsixHV) Barış'a çevirdi."
  },
  "filmler": [
   {
    "madde": 21,
    "baslik": "Bebeklerin postayla gönderilmesi",
    "klasor": "postayla-bebek",
-   "durum": "planlandi",
-   "not": "İddia yanlış: postalamalar 1913'te başladı, 1914'te yasaklandı. Dikey video hazır, 14.12.2026 onaylandı, vidIQ ile planlandı.",
-   "yayin": "2026-12-15 12:00",
+   "durum": "kismen_planlandi",
+   "not": "İddia yanlış: postalamalar 1913'te başladı, 1914'te yasaklandı. YouTube Wl5AK29Lox8 eski (Alparslan) sesle planlı; Instagram ve TikTok iptal edildi, Barış sesli yeni sürüm hazırlanıyor (14.12.2026).",
+   "yayin": "YouTube 2026-12-15 12:00 (eski ses); Instagram+TikTok Barış sesiyle, tarih onay bekliyor",
    "post_id": "e77af43e-0b58-4798-abff-7affcb153a43"
   },
   {
    "madde": 32,
    "baslik": "Singapur'da sakız yasağı",
    "klasor": "sakiz-yasagi",
-   "durum": "planlandi",
-   "not": "Dikey video hazır, 14.12.2026 onaylandı, vidIQ ile planlandı.",
-   "yayin": "2026-12-16 12:00",
+   "durum": "kismen_planlandi",
+   "not": "YouTube 0jpyvwQoq6M eski (Alparslan) sesle planlı; Instagram ve TikTok iptal edildi, Barış sesli yeni sürüm hazırlanıyor (14.12.2026).",
+   "yayin": "YouTube 2026-12-16 12:00 (eski ses); Instagram+TikTok Barış sesiyle, tarih onay bekliyor",
    "post_id": "b2b18878-d724-42b6-b2be-baf4b29724c0"
   },
   {

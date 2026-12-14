@@ -64,7 +64,7 @@ doğrula. Metnin kaynağı `uretim/metin/filmler_*.py`; değiştirirsen `python 
 
 ## 3. Ses (lisanslı hazır yapay ses; klon yok, gerçek kişi taklidi yok)
 
-- Ses aracı ElevenLabs. Kullanılacak ses `kuyruk.json` → `ses.voice_id`: "Alparslan", Türkçe belgesel anlatıcısı,
+- Ses aracı ElevenLabs. Kullanılacak ses `kuyruk.json` → `ses.voice_id`: "Barış" (Baris - Warm and Unhurried, 14.12.2026'dan beri; önceki Alparslan), Türkçe anlatıcı,
   kütüphane sesi. Başka sesi yalnızca kullanıcı seçer.
 - `satirlar.json` içindeki her satır için `creative_generate_speech` çağır:
   - `model_id`: `ses.model`, `generations_count`: 1, `prompt`: satırın metni.
