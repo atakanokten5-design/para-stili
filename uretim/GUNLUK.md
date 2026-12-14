@@ -1,17 +1,13 @@
-# Günlük üretim: her gün 12:00'de bir film, haftalık toplu onay
+# Günlük üretim: her gün 12:00'de bir film, onaysız yayın
 
 Çizgi Evren hesapları (YouTube, Instagram, TikTok) için listelist.com'daki 35 bilgiden her gün bir film yayınlanır. Sıra,
 durum ve hesap kimlikleri `uretim/kuyruk.json` dosyasında.
 
-İki zamanlanmış görev var:
+Zamanlanmış görev **Üretim** (günde iki kez) yeni bir oturum açar, bu dosyadaki 0–6. adımları uygular, bir film üretir
+ve onu **onay sormadan** kendi gününün 12:00'sine planlar (`durum: "planlandi"`). Stokta `stok_hedefi` kadar gelecek
+tarihli film varsa yeni film başlatmaz.
 
-- **Üretim** (günde iki kez): yeni bir oturum açar, bu dosyadaki 0–6. adımları uygular ve bir film üretir. Film taslak
-  olarak bekler (`durum: "hazir"`). Stokta `stok_hedefi` kadar gelecek tarihli film varsa yeni film başlatmaz.
-- **Haftalık onay** (Pazar): "Haftalık onay" bölümünü uygular. Bekleyen bütün taslakları kullanıcıya tek seferde gösterir,
-  onay alınca her birini kendi gününün 12:00'sine planlar.
-
-Yayınlama aracı her gönderi için kullanıcının taslağı görüp onaylamasını istiyor. Kullanıcı bunu haftada bir, toplu
-vermeyi seçti (`kuyruk.json` → `onay`).
+Kullanıcı 14.12.2026'da "yayın için onay sorma" dedi (`kuyruk.json` → `onay`). Haftalık toplu onay kalktı.
 
 ## 0. Hazırlık
 
@@ -22,9 +18,9 @@ vermeyi seçti (`kuyruk.json` → `onay`).
 - Kuyruğu güncel tut:
   - Durumu `planlandi` olup yayın saati geçmiş filmleri `vidiq_social_post_status` ile kontrol et. Yayınlandıysa
     `durum: "yayinda"` yap, hata varsa kullanıcıya yaz.
-  - Durumu `hazir` olup `yayin` saati geçmiş ya da 24 saatten az kalmış taslak varsa (onay yetişmedi): bu taslakları ve
-    sonrakileri `vidiq_social_post_draft_update` ile birer gün ileri kaydır, `kuyruk.json` içindeki `yayin` değerlerini
-    de güncelle.
+  - Durumu `hazir` olan eski taslak varsa (onaysız yayından önce kalmış): yayın saati gelecekteyse
+    `vidiq_social_post_publish` ile planla ve `planlandi` yap; geçmişse onu ve sonrakileri birer gün ileri kaydır
+    (`vidiq_social_post_draft_update`), sonra planla.
 - Stok: `yayin` tarihi gelecekte olan `hazir` ve `planlandi` filmleri say. Sayı `stok_hedefi` veya üstündeyse yeni film
   başlatma; kısa rapor yaz ve bitir.
 - Film seç: önce `metin` ya da `hazirlaniyor` durumundaki ilk film, yoksa `bekliyor` durumundaki ilk film.
@@ -122,23 +118,11 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 .
     - `privacyLevel`: `PUBLIC_TO_EVERYONE`, `allowComment`: true.
     - `privacyLevel`, `allowComment`, `musicUsageConfirmed`, `isAiGenerated`: `kuyruk.json` → `tiktok` içindeki değerler
       (müzik onaylı, YZ etiketi kapalı; kullanıcının seçimi).
-- Kuyruğu güncelle: `durum: "hazir"`, `post_id`, `yayin: "<tarih saat>"`.
-- `SendUserFile` ile dikey videoyu gönder (`status: "proactive"`): kısa başlık, yayın günü ve "Pazar toplu onayına
-  eklendi" notu.
-- Yayın günü bir sonraki Pazar onayından önceyse (ya da o Pazar'ın kendisiyse) onayı beklemeden bu oturumda sor:
-  "<gün> 12:00'de üç hesapta yayınlansın mı?" Kullanıcı onaylarsa `vidiq_social_post_publish` çağır (`postId`,
-  `revision`) ve `durum: "planlandi"` yap.
-
-## Haftalık onay (Pazar görevi)
-
-- 0. adımdaki hazırlığı ve kuyruk güncellemesini yap; film üretme.
-- `durum: "hazir"` olan bütün filmler için `vidiq_social_post_draft_get` ile taslağı oku: başlık, açıklama, yayın saati.
-- Kullanıcıya tek mesajda listele: her film için gün ve saat, başlık, bir cümlelik özet ve düzeltilen iddia. Videolar
-  üretim oturumlarında gönderildi; istenirse taslaktaki medya bağlantısını ver.
-- Tek soru sor: "Bu <n> film, yazılı günlerde 12:00'de üç hesapta yayınlansın mı?" Kullanıcı bazılarını çıkarabilir.
-- Onaylananlar için `vidiq_social_post_publish` çağır (`postId`, `revision`) ve `durum: "planlandi"` yap. Çıkarılanlar
-  `hazir` kalır; yayın günleri sonraki filmlerle kaydırılır.
-- Commit'le, dala gönder ve kısa rapor yaz.
+- Onay sorma: taslağı açar açmaz `vidiq_social_post_publish` çağır (`postId`, `revision`; kullanıcı 14.12.2026'da
+  onaysız yayını istedi). Sonuçta üç hedefin de `scheduled` olduğuna bak; reddedilen hedefi bir kez düzeltip yeniden dene,
+  olmazsa kullanıcıya yaz.
+- Kuyruğu güncelle: `durum: "planlandi"`, `post_id`, `yayin: "<tarih saat>"`.
+- `SendUserFile` ile dikey videoyu gönder (`status: "proactive"`): kısa başlık ve "<gün> 12:00'ye planlandı" notu.
 
 ## 6. Kayıt
 

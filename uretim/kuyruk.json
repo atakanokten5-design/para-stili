@@ -337,9 +337,8 @@
   "allowComment": true
  },
  "onay": {
-  "tur": "haftalik",
-  "gun": "Pazar",
-  "not": "Yayınlama aracı her gönderi için kullanıcı onayı istiyor. Kullanıcı haftalık toplu onay seçti (14.12.2026)."
+  "tur": "yok",
+  "not": "14.12.2026: kullanıcı 'yayın için onay sorma' dedi. Üretim oturumu taslağı açınca hemen vidiq_social_post_publish ile planlar. Önceki: haftalık toplu onay (Pazar)."
  },
  "stok_hedefi": 10
 }
