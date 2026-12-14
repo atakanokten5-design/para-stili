@@ -1,0 +1,20 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir telefonda bu uygulamalar açılmıyor.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Facebook, Instagram, YouTube.", "plan": 2.9},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternete göre Çin'de onların yerine TikTok kullanılıyor.", "plan": 4.6},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Yarısı doğru. Çin'de kullanılan uygulamanın adı TikTok değil, Douyin.", "plan": 8.1},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Aynı şirket, ayrı uygulama. TikTok Çin'de yok.", "plan": 12.5},
+ {"id": "K01", "satir": "K01", "kim": "turist", "text": "Sana Instagram'dan yazarım.", "plan": 16.0},
+ {"id": "K02", "satir": "K02", "kim": "yerel", "text": "Burada açılmaz. WeChat'in var mı?", "plan": 17.8},
+ {"id": "K03", "satir": "K03", "kim": "turist", "text": "O ne?", "plan": 20.5},
+ {"id": "L06", "satir": "L06", "kim": "anlatici", "text": "Bu, duvarın arkasında kendi devlerini büyüten bir pazarın hikâyesi.", "plan": 21.9},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "İki bin dokuz. Çin'de YouTube erişime kapanıyor. Aynı yıl Facebook ve Twitter da.", "plan": 29.1, "altyazi": "2009. Çin'de YouTube erişime kapanıyor. Aynı yıl Facebook ve Twitter da."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "İki bin onda Google, Çin'deki arama hizmetini kapatıyor.", "plan": 35.2, "altyazi": "2010'da Google, Çin'deki arama hizmetini kapatıyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "İki bin on dörtte Instagram, iki bin on yedide WhatsApp.", "plan": 39.2, "altyazi": "2014'te Instagram, 2017'de WhatsApp."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Boşluğu yerli şirketler dolduruyor. Mesaj, ödeme, taksi, fatura: hepsi WeChat'te.", "plan": 44.1},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "WeChat'in aylık kullanıcısı yaklaşık bir virgül dört milyar.", "plan": 48.9, "altyazi": "WeChat'in aylık kullanıcısı yaklaşık 1,4 milyar."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Kısa video için Douyin, mikroblog için Weibo.", "plan": 52.9},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "İki bin on yedide Douyin'in şirketi dünyaya ayrı bir uygulama çıkarıyor: TikTok.", "plan": 56.4, "altyazi": "2017'de Douyin'in şirketi dünyaya ayrı bir uygulama çıkarıyor: TikTok."},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Duvar içeriye girmeyi engelliyor. Ama dışarı çıkmayı değil.", "plan": 62.1},
+ {"id": "D09", "satir": "D09", "kim": "anlatici", "text": "Ve Çin'deki gençler TikTok'u değil, Douyin'i açıyor.", "plan": 66.1}
+]

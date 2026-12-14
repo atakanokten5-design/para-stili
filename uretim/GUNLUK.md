@@ -31,6 +31,11 @@ vermeyi seçti (`kuyruk.json` → `onay`).
 
 ## 1. Kaynaklar ve metin (bekliyor → metin)
 
+Bütün filmlerin metni yazıldı (Aralık 2026): durumu `metin` olan filmin klasöründe `SCRIPT.md`, `KAYNAKLAR.md`,
+`voice/satirlar.json` ve `voice/ses.json` hazır; bu adımı atla, yalnız "kontrol" notlu olguları kaynağından bir kez daha
+doğrula. Metnin kaynağı `uretim/metin/filmler_*.py`; değiştirirsen `python uretim/metin/gen.py . ` klasörleri yeniden yazar
+(`story.js` ve setlere dokunmaz).
+
 - Bilgiyi web'de en az iki kaynaktan kontrol et. Listelist'teki pek çok bilgi abartılı ya da yanlış. Yanlışsa film doğrusunu
   anlatır: "İnternette dolaşan bilgi şu. Gerçek şu." Bu kanal için iyi bir kanca.
 - Para açısı varsa onu bul: fiyat, maliyet, pazar, ceza ya da ticaret. Yoksa zorlama, hikâyeyi aynı üslupla anlat.

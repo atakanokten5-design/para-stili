@@ -1,0 +1,15 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir harf taşı. Üstünde E. Değeri: bir puan.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Çünkü E, İngilizcenin en sık harfi.", "plan": 4.2},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi doğru: metinlerde harflerin yaklaşık yüzde on üçü E.", "plan": 7.3, "altyazi": "İnternetteki bilgi doğru: metinlerde harflerin yaklaşık %12,7'si E."},
+ {"id": "K01", "satir": "K01", "kim": "musteri", "text": "Mesaj ne kadar?", "plan": 12.2},
+ {"id": "K02", "satir": "K02", "kim": "telgrafci", "text": "Kelime başına.", "plan": 14.0},
+ {"id": "K03", "satir": "K03", "kim": "musteri", "text": "O zaman hep E'li kelimeler yazayım.", "plan": 15.3},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir harfin, ve sıklığın nasıl fiyata dönüştüğünün hikâyesi.", "plan": 18.5},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Telgraf alfabesi hazırlanırken, anlatıldığına göre, bir matbaanın harf kasasına bakılıyor: hangi harften kaç tane var?", "plan": 25.7},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "En çok E var. Ona en kısa kod veriliyor: tek bir nokta.", "plan": 32.8},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Sık harf kısa kod demek. Kısa kod hızlı mesaj, hızlı mesaj da ucuz telgraf.", "plan": 38.5},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Bin dokuz yüz otuz sekiz. Mimar Alfred Butts bir kelime oyunu tasarlıyor. O da gazetelerdeki harfleri sayıyor.", "plan": 45.1, "altyazi": "1938. Mimar Alfred Butts bir kelime oyunu tasarlıyor. O da gazetelerdeki harfleri sayıyor."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "E'ye on iki taş ve bir puan veriyor. En nadir harfler Q ve Z ise on puan.", "plan": 53.1, "altyazi": "E'ye 12 taş ve bir puan veriyor. En nadir harfler Q ve Z ise on puan."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Bir harf taşı. Üstünde E. Değeri: bir puan.", "plan": 61.1}
+]

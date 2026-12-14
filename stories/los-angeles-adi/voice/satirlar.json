@@ -1,0 +1,20 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "El Pueblo de Nuestra Señora la Reina de los Ángeles de Porciúncula.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "İnternete göre Los Angeles'ın asıl adı bu.", "plan": 6.0},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "Bu uzun ad aslında önce bir nehre verildi.", "plan": 9.6},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Şehrin kuruluşundaki adı daha kısaydı. Ve tarih, bin yedi yüz altmış dokuz değil.", "plan": 13.5, "altyazi": "Şehrin kuruluşundaki adı daha kısaydı. Ve tarih, 1769 değil."},
+ {"id": "K01", "satir": "K01", "kim": "kaptan", "text": "Bu nehre bir ad verelim.", "plan": 19.7},
+ {"id": "K02", "satir": "K02", "kim": "yazici", "text": "Takvimdeki günün adını verelim.", "plan": 22.4},
+ {"id": "K03", "satir": "K03", "kim": "kaptan", "text": "Çok uzun olur.", "plan": 24.6},
+ {"id": "K04", "satir": "K04", "kim": "yazici", "text": "Yazarım.", "plan": 26.4},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Bu, upuzun bir adın iki harfe inmesinin hikâyesi.", "plan": 27.3},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Bin yedi yüz altmış dokuz. İspanyol bir keşif ekibi bir nehrin kıyısında kamp kuruyor.", "plan": 34.1, "altyazi": "1769. İspanyol bir keşif ekibi bir nehrin kıyısında kamp kuruyor."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Ekibin günlüğünü tutan Juan Crespí, nehre o uzun adı yazıyor.", "plan": 40.7},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "On iki yıl sonra, dört Eylül bin yedi yüz seksen birde, yakına bir köy kuruluyor.", "plan": 45.6, "altyazi": "On iki yıl sonra, 4 Eylül 1781'de, yakına bir köy kuruluyor."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Gelen yerleşimci sayısı: kırk dört.", "plan": 52.7, "altyazi": "Gelen yerleşimci sayısı: 44."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Köyün kayıtlardaki adı daha kısa: El Pueblo de la Reina de los Ángeles.", "plan": 55.3},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Tarihçiler, uzun adın şehrin resmî adı olup olmadığını hâlâ tartışıyor.", "plan": 61.5},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Zamanla ad kısalıyor: Los Ángeles. Sonra yalnız iki harf: L.A.", "plan": 66.3},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Bugün o köy, Amerika'nın en kalabalık ikinci şehri.", "plan": 71.2},
+ {"id": "D09", "satir": "D09", "kim": "anlatici", "text": "Ve adı hâlâ o nehrin kıyısından geliyor.", "plan": 75.1}
+]

@@ -1,0 +1,14 @@
+{
+ "ayri_sesler": true,
+ "sesler": {
+  "arkadas": {
+   "voice_id": "2w5twzryiFg9VNnXphRP",
+   "ad": "Deniz"
+  },
+  "misafir": {
+   "voice_id": "XGmF8ef40uAmGiSNFK6y",
+   "ad": "Cem"
+  }
+ },
+ "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz."
+}

@@ -1,0 +1,14 @@
+{
+ "ayri_sesler": true,
+ "sesler": {
+  "calisan1": {
+   "voice_id": "2w5twzryiFg9VNnXphRP",
+   "ad": "Deniz"
+  },
+  "calisan2": {
+   "voice_id": "exRx32NL158PW5v9XGp1",
+   "ad": "Murat"
+  }
+ },
+ "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz."
+}

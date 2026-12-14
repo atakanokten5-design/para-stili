@@ -33,6 +33,10 @@ const DEFAULT_LOOK = { bg: '#000000', bloom: .6, bloomAt: .95, vignette: .5, vig
 
 export async function setup(ctx) {
   await loadFonts();
+  // --dikey (9:16, the default for every film): per-shot framing [pan, k]. pan moves the window centre by pan x 1920
+  // (16:9 units), k is the zoom-out (1.5 = 47 % of the width; 1.8-2.0 for two people far apart). Measure on a 16:9 sheet.
+  const DIKEY = {};
+  for (const s of SHOTS) if (DIKEY[s.id]) s.dikey = { pan: DIKEY[s.id][0], k: DIKEY[s.id][1] };
   for (let i = 0; i < SHOTS.length; i++) { SHOTS[i].dur = SHOTS[i].t1 - SHOTS[i].t0; SHOTS[i].prev = SHOTS[i - 1]?.id; SHOTS[i].next = SHOTS[i + 1]?.id; }
   for (const s of SHOTS) {
     if (s.mod === 'kart' || s.mod === 'bolum' || MODS[s.mod]) continue;

@@ -1,0 +1,20 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Kahverengi inek, çikolatalı süt.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Amerikalıların yüzde yedisi buna inanıyormuş.", "plan": 2.4, "altyazi": "Amerikalıların %7'si buna inanıyormuş."},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "Bu, yaklaşık on altı virgül dört milyon kişi demek.", "plan": 5.0, "altyazi": "Bu, yaklaşık 16,4 milyon kişi demek."},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Haber dünyanın her yerinde manşet oldu. Peki bunu kim ölçtü? Ve nasıl?", "plan": 9.4},
+ {"id": "K01", "satir": "K01", "kim": "calisan1", "text": "Haziran süt ayı. İnsanlara bir soru soralım.", "plan": 15.2},
+ {"id": "K02", "satir": "K02", "kim": "calisan2", "text": "Çikolatalı süt nereden gelir?", "plan": 18.8},
+ {"id": "K03", "satir": "K03", "kim": "calisan1", "text": "Bunu herkes bilir.", "plan": 21.1},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Bu, küçük bir anketin bütün dünyayı dolaşmasının hikâyesi.", "plan": 22.9},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "İki bin on yedi, Nisan. Anketi yaptıran, süt üreticilerinin kurduğu bir merkez.", "plan": 29.6, "altyazi": "2017, Nisan. Anketi yaptıran, süt üreticilerinin kurduğu bir merkez."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Yaklaşık bin yetişkine soru soruluyor.", "plan": 35.4, "altyazi": "Yaklaşık 1.000 yetişkine soru soruluyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Yüzde yedisi kahverengi inek diyor. Yüzde kırk sekizi emin değilim diyor.", "plan": 38.0, "altyazi": "%7'si kahverengi inek diyor. %48'i emin değilim diyor."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Yüzde yedi nüfusa vurulunca on altı virgül dört milyon kişiye dönüşüyor.", "plan": 43.2, "altyazi": "%7 nüfusa vurulunca 16,4 milyon kişiye dönüşüyor."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Ama bin kişide yüzde yedi, yetmiş kişi kadar eder.", "plan": 48.5, "altyazi": "Ama bin kişide %7, yetmiş kişi kadar eder."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Haziranda büyük gazeteler yazıyor. Sonra herkes.", "plan": 52.9},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Bilim yazarları anketin sorularına ve yöntemine ulaşamıyor.", "plan": 56.0},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Bazıları şaka yapmış olabilir. Bazıları soruyu yanlış anlamış olabilir.", "plan": 59.5},
+ {"id": "D09", "satir": "D09", "kim": "anlatici", "text": "Çikolatalı süt nereden gelir? Süte kakao ve şeker katılarak yapılır.", "plan": 63.9},
+ {"id": "D10", "satir": "D10", "kim": "anlatici", "text": "Kahverengi inekten değil. Ama haber, yıllardır süt sektörünün adını anıyor.", "plan": 68.7}
+]

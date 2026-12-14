@@ -1,0 +1,18 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Sahra Çölü. Kum tepelerinin üstünde kar.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "İnternetteki bilgi şöyle: Sahra'ya bugüne kadar yalnızca iki kez kar yağmış.", "plan": 3.4},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "Sayalım bakalım.", "plan": 8.7},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Kasabanın adı Ain Sefra. Cezayir'de, Atlas dağlarının eteğinde, çölün kapısında.", "plan": 9.9},
+ {"id": "K01", "satir": "K01", "kim": "komsu", "text": "Bu kaçıncı kar oldu?", "plan": 14.8},
+ {"id": "K02", "satir": "K02", "kim": "fotografci", "text": "Ben saymayı bıraktım.", "plan": 17.0},
+ {"id": "K03", "satir": "K03", "kim": "komsu", "text": "İnternette iki diyorlar.", "plan": 18.8},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Bu bir yanlış bilginin, ve bir kasabanın takviminin hikâyesi.", "plan": 20.6},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Şubat bin dokuz yüz yetmiş dokuz. Ain Sefra'ya yarım saat kar yağıyor ve hemen eriyor.", "plan": 27.8, "altyazi": "Şubat 1979. Ain Sefra'ya yarım saat kar yağıyor ve hemen eriyor."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Otuz yedi yıl sonra, on dokuz Aralık iki bin on altıda yine yağıyor. Fotoğraflar dünyayı dolaşıyor.", "plan": 34.9, "altyazi": "Otuz yedi yıl sonra, 19 Aralık 2016'da yine yağıyor. Fotoğraflar dünyayı dolaşıyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Bilgi o gün yazılmış olmalı: iki kez.", "plan": 42.4},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Ama kar durmuyor. İki bin on yedi, iki bin on sekiz. Bazı tepelerde kırk santimetre.", "plan": 45.9, "altyazi": "Ama kar durmuyor. 2017, 2018. Bazı tepelerde kırk santimetre."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Sonra iki bin yirmi bir ve iki bin yirmi iki.", "plan": 53.0, "altyazi": "Sonra 2021 ve 2022."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Neden burası? Atlas dağları yüksek ve Atlantik'e yakın: soğuk havayı yakalıyor.", "plan": 57.9},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Üstelik uydu kayıtları bin dokuz yüz yetmişlerde başlıyor. Daha önce kaç kez yağdığını kimse bilmiyor.", "plan": 63.2, "altyazi": "Üstelik uydu kayıtları 1970'lerde başlıyor. Daha önce kaç kez yağdığını kimse bilmiyor."},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Yani 'iki kez' değil. Sadece, birinin saymayı bıraktığı yer.", "plan": 70.3}
+]
