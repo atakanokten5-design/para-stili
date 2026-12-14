@@ -107,13 +107,15 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 .
   Format: `YYYY-MM-DDT12:00:00+03:00`.
 - `vidiq_video_upload` aracına `localFile` ile dikey videoyu ver. Aracın verdiği komutu çalıştır, sonra aynı araca
   `uploadId` ver.
+- Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi, konuşma dilinde. Hashtag yok (`#Shorts` dahil),
+  YouTube etiketi (`tags`) yok, emoji yok. Yapay zekâ kokan kalıp yok: "inanılmaz", "işte", "kaçırma", "bu videoda",
+  "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama.
 - `vidiq_social_post_draft_create` ile tek taslak oluştur. Medya bu video, `publishAt` yukarıdaki saat. Hedefler:
   - **YOUTUBE**:
-    - `title`: 100 karakterden kısa, sonunda `#Shorts`.
+    - `title`: 100 karakterden kısa, düz cümle.
     - `privacyStatus`: `public`.
-    - `text`: 2–3 cümle özet, "Kaynaklar:" ve 2–3 bağlantı.
-    - `tags`.
-  - **INSTAGRAM**: `text` = kısa açıklama ve 3–5 etiket.
+    - `text`: 1–2 sade cümle, sonra "Kaynaklar:" ve 2–3 bağlantı.
+  - **INSTAGRAM** ve **TIKTOK** `text`: tek kısa cümle.
   - **TIKTOK**:
     - `privacyLevel`: `PUBLIC_TO_EVERYONE`, `allowComment`: true.
     - `privacyLevel`, `allowComment`, `musicUsageConfirmed`, `isAiGenerated`: `kuyruk.json` → `tiktok` içindeki değerler
