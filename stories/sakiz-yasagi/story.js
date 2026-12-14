@@ -44,10 +44,12 @@ export const SHOTS = [
   // ---- the loop: the same car and door as the opening; the fade at the end hands over to a01
   { id: 'e01', mod: 'metro', t0: 91.00, t1: 96.00, v: 'son' },
 ];
-export const DUR = 96.0;
+export const DUR = 99.42;
 // voice: [line id, start (s)]. Files are voice/satir/<id>.wav; who speaks (kim) and the PLANNED start of each line are in
 // voice/satirlar.json. audio/ses.py fills this from the real takes.
-export const LINES = [['L01a', 0.3], ['L01b', 2.6], ['L02', 6.0], ['L03', 8.6], ['L04', 11.4], ['L05', 14.2], ['L06', 18.4], ['L07', 20.4], ['K01', 23.2], ['K02', 25.0], ['K03a', 28.4], ['K03b', 29.4], ['L08', 32.0], ['L09', 36.2], ['L10', 40.0], ['D01', 46.0], ['D02', 50.6], ['D04', 54.0], ['D05', 56.6], ['D06', 59.4], ['D07', 66.4], ['D08', 69.0], ['D09', 72.4], ['D10', 76.4], ['D11', 79.0], ['D12', 86.4], ['D13', 91.0]];
+export const LINES = [['L01a', 0.3], ['L01b', 2.961], ['L02', 6.527], ['L03', 9.127], ['L04', 11.927], ['L05', 14.959], ['L06', 19.159], ['L07', 21.31], ['K01', 24.25], ['K02', 26.05], ['K03a', 29.45], ['K03b', 30.45], ['L08', 33.05], ['L09', 37.25], ['L10', 41.154], ['D01', 47.154], ['D02', 52.114], ['D04', 55.728], ['D05', 58.497], ['D06', 61.453], ['D07', 68.453], ['D08', 71.486], ['D09', 74.886], ['D10', 79.545], ['D11', 82.145], ['D12', 89.618], ['D13', 94.419]];
+// film time -> drawn time (audio/esnet.py: the lines at natural speed; the picture under a grown line is slowed)
+export const ZAMAN = [[0.3, 0.3], [2.86, 2.499], [2.961, 2.6], [6.42, 5.893], [11.927, 11.4], [14.848, 14.09], [19.159, 18.4], [21.205, 20.294], [21.31, 20.4], [24.147, 23.097], [37.25, 36.2], [41.047, 39.893], [47.154, 46.0], [52.006, 50.492], [52.114, 50.6], [55.626, 53.898], [55.728, 54.0], [58.393, 56.496], [58.497, 56.6], [61.347, 59.295], [68.453, 66.4], [71.403, 68.917], [74.886, 72.4], [79.442, 76.297], [82.145, 79.0], [89.513, 86.295], [89.618, 86.4], [94.305, 90.886]];
 export const CUES = [];
 // quiet stretch for the master (s from, s to, dB): the chapter card
 export const QUIET = [[43.4, 45.8, -7]];

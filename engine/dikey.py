@@ -95,7 +95,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if a.kare is not None:
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.film, '-vf', f"scale={W}:{H},ass='{ass}':fontsdir='{fonts}'", '-frames:v', '1', a.out], check=True)
         else:
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.film, '-vf', f"ass='{ass}':fontsdir='{fonts}',format=yuv420p",
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.film, '-vf', f"scale={W}:{H}:flags=lanczos,ass='{ass}':fontsdir='{fonts}',format=yuv420p",
                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'copy', '-movflags', '+faststart', a.out], check=True)
         print('->', a.out, f'{len(ev)} satır altyazı'); return
     vf = (f'[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=28,eq=brightness=-0.16:saturation=0.8[bg];'

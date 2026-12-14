@@ -47,8 +47,15 @@ vermeyi seçti (`kuyruk.json` → `onay`).
 ## 2. Setler ve sahneler (metin → hazirlaniyor)
 
 - Setleri ve kuklaları `stories/postayla-bebek/` ile `stories/laleden-yapay-zekaya/` klasörlerinden ödünç al.
-- Her planı `node render.mjs <klasor> --stills=...` ile kontrol et. Okunmayan yazı, kesilen kafa ya da patlayan ışık
-  bırakma.
+- Film **hep dikey** çizilir (kullanıcının kararı, 2026-12-14). Her planı dikey kontrol et:
+  `node render.mjs <klasor> --dikey --stills=... --cols=9`. Okunmayan yazı, kesilen kafa ya da patlayan ışık bırakma.
+- Dikey pencere 16:9 sahnenin ortasındaki dar bir dilimi gösterir (k=1,5'te genişliğin %47'si). Özne ortada değilse
+  `story.js` içindeki `DIKEY` tablosuna planın `[pan, k]` değerini yaz:
+  - `pan`: pencerenin merkezini 1920'nin `pan` katı kaydırır (özne x=1300'deyse pan ≈ (1300-960)/1920 = .18).
+  - `k`: iki kişi uzak duruyorsa 1,8–2,0 (genişliğin %57–63'ü). 2,0'ı geçme: setin üstü ve altı biter, siyah şerit çıkar.
+  - Önce yatay temas sayfası al (`--stills`, `--dikey` olmadan), öznenin yerini oradan ölç.
+- İsim etiketleri, yazı kartları ve bölüm kartları dikeyde kendiliğinden yerleşir (kit.js). Sahneye elle yazdığın yazıları
+  pencerenin içinde tut.
 
 ## 3. Ses (lisanslı hazır yapay ses; klon yok, gerçek kişi taklidi yok)
 
@@ -61,10 +68,15 @@ vermeyi seçti (`kuyruk.json` → `onay`).
 - `creative_get_flow_run_status` ile bitmesini bekle. Ses dosyasını curl ile `stories/<klasor>/voice/ham/<id>.mp3`
   olarak indir. `elevenlabsusercontent.com` adresine ağ izni var.
 - Aynı üretimi tekrar başlatma. Başarısız olan satırı bir kez yeniden üret.
-- Skeçteki karakter replikleri de aynı sesle üretilir; perdeyi `voice/ses.json` değiştirir.
+- Skeçteki her karakterin **kendi kütüphane sesi** var (perde kaydırma yok; kullanıcı "karakter sesleri kötü" dedi).
+  `voice/ses.json`: `{"ayri_sesler": true, "sesler": {"<kim>": {"voice_id": "...", "ad": "..."}}}`. Seçilmiş sesler
+  (Türkçe, kütüphane): Deniz 2w5twzryiFg9VNnXphRP (kadın), Cem XGmF8ef40uAmGiSNFK6y (rahat erkek), Murat
+  exRx32NL158PW5v9XGp1 (orta yaşlı erkek), Efe nhdKQlPtAiGaPMemdVVb (genç erkek), Mustafa TjttUIReS7ilMpFyC37H (kalın),
+  Ayse 3TVN4XRI2DCgooGeRXCC, Bade yLicw52DLpAN2Snhr13z. Örnek: `stories/postayla-bebek/voice/ses.json`.
 - `python audio/ses.py ../stories/<klasor>` çalıştır.
   - Sesleri kırpar, yerleştirir ve `story.js` içindeki LINES değerini yazar.
-  - "UYARI" çıkarsa son planı uzat ve DUR değerini güncelle.
+  - Satırlar **hızlandırılmaz** (kullanıcı: hızlanmış anlatıcı kötü). Satır planından uzunsa sonrakiler kayar; "plandan
+    geç" diyen satırlara göre planları ve DUR değerini uzat, `ses.py`'yi yeniden çalıştır.
 
 ## 4. Render ve dikey format
 
@@ -73,12 +85,14 @@ Komutlar `engine/` içinde çalışır:
 ```
 node render.mjs <klasor> --cues
 python audio/mix.py ../stories/<klasor>
-node render.mjs <klasor> --scale=0.75 --name=<ad>        # 1440x810, dikey video 1080 geniş; tam boyuttan 2 kat hızlı
-python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>.mp4 ../stories/<klasor>/out/<ad>_dikey.mp4 --baslik "<Kısa başlık>" --alt "<tarih · yer>"
+node render.mjs <klasor> --dikey --scale=0.75 --name=<ad>_dikey_ham     # 810x1440, sesli; ~1,8 sn/kare
+python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 ../stories/<klasor>/out/<ad>_dikey.mp4 --yerel
 ```
 
-- Dikey video 1080x1920 olur. Film olduğu gibi ortada durur; altyazı altta, başlık üstte. Shorts, Reels ve TikTok'ta
-  bozulmadan görünür.
+- Dikey video 1080x1920, tam ekran. Altyazı yukarıda: alt kenarı y 1400'de (%73), platformların açıklama alanının ve
+  sağdaki butonların dışında, koyu yarı saydam kutu üstünde. Başlık yok.
+- Yayından önce deneme karesi: `node render.mjs <klasor> --dikey --stills=<t>` ve
+  `python dikey.py ../stories/<klasor> ../stories/<klasor>/out/stills/s_<t>.png <cikis>.png --yerel --kare=<t>`.
 - `ffprobe` ile süreye, sese ve çözünürlüğe bak.
 - Dikey videodan 4 kare çıkar ve hepsine bak.
 - Bir şey bozuksa yayına gönderme. Düzelt, düzeltemiyorsan kullanıcıya yaz.

@@ -47,10 +47,12 @@ export const SHOTS = [
   // ---- the loop: back to the post office door of the opening; the fade at the end hands over to a01
   { id: 'e01', mod: 'kapi', t0: 83.60, t1: 88.60 },
 ];
-export const DUR = 88.6;
+export const DUR = 94.23;
 // voice: [line id, start (s)]. Files are voice/satir/<id>.wav; who speaks (kim) and the PLANNED start of each line are in
 // voice/satirlar.json. Empty until the user brings the voice (SKILL.md step 8); then copy the real starts here.
-export const LINES = [['L01a', 0.3], ['L01b', 2.85], ['L02', 6.1], ['L03a', 8.3], ['L03b', 10.0], ['L04', 12.74], ['L05', 15.99], ['L06', 19.66], ['K01', 21.93], ['K02', 23.7], ['K03a', 25.6], ['K03b', 26.5], ['K04', 28.1], ['L07a', 30.9], ['L07b', 32.7], ['L08', 36.2], ['L09', 38.5], ['L10', 41.34], ['D01', 46.0], ['D02', 50.7], ['D03', 55.2], ['D04', 58.6], ['D05', 61.84], ['D06', 66.4], ['D07', 69.8], ['D08', 73.5], ['D09', 79.4], ['D10', 83.85]];
+export const LINES = [['L01a', 0.3], ['L01b', 3.273], ['L02', 6.656], ['L03a', 8.856], ['L03b', 10.647], ['L04', 13.847], ['L05', 17.65], ['L06', 21.401], ['K01', 23.671], ['K02', 25.745], ['K03a', 27.645], ['K03b', 28.545], ['K04', 30.145], ['L07a', 32.945], ['L07b', 34.996], ['L08', 38.661], ['L09', 40.992], ['L10', 44.317], ['D01', 48.977], ['D02', 53.677], ['D03', 58.802], ['D04', 62.613], ['D05', 66.43], ['D06', 70.99], ['D07', 74.544], ['D08', 78.244], ['D09', 85.025], ['D10', 89.475]];
+// film time -> drawn time (audio/esnet.py: the lines at natural speed; the picture under a grown line is slowed)
+export const ZAMAN = [[0.3, 0.3], [3.176, 2.752], [3.273, 2.85], [6.557, 6.001], [8.856, 8.3], [10.541, 9.895], [10.647, 10.0], [13.769, 12.662], [13.847, 12.74], [17.571, 15.911], [17.65, 15.99], [21.322, 19.58], [23.671, 21.93], [25.672, 23.627], [32.945, 30.9], [34.884, 32.587], [34.996, 32.7], [38.556, 36.095], [38.661, 36.2], [40.875, 38.383], [40.992, 38.5], [44.237, 41.26], [53.677, 50.7], [58.685, 55.083], [58.802, 55.2], [62.496, 58.483], [62.613, 58.6], [66.349, 61.759], [70.99, 66.4], [74.436, 69.692], [78.244, 73.5], [84.914, 79.289]];
 export const CUES = [];
 // quiet stretch for the master (s from, s to, dB): the chapter card, the reference's only quiet place
 export const QUIET = [[43.4, 45.7, -7]];

@@ -36,7 +36,18 @@ if (DIKEY) {   // a full-frame fill in the 1920 x 1080 overlay space also covers
   const fr = g.fillRect.bind(g);
   g.fillRect = (x, y, w, h) => (x <= 0 && y <= 0 && w >= 1920 && h >= 1080) ? fr(-1e4, -1e4, 2e4 + W, 2e4 + H) : fr(x, y, w, h);
 }
+// ZAMAN (optional, written by audio/esnet.py): [[film time, drawn time], ...] knots. A line that grew when it was no longer
+// sped up stretches the picture under it by the same amount; everything between lines only shifts. Shots, mouths and cues
+// are written in drawn time; LINES and DUR in film time.
+const ZK = story.ZAMAN || null;
+const zmap = (t, a, b) => {
+  if (!ZK || !ZK.length) return t;
+  if (t <= ZK[0][a]) return t - ZK[0][a] + ZK[0][b];
+  for (let i = 1; i < ZK.length; i++) if (t <= ZK[i][a]) { const p = ZK[i - 1], q = ZK[i], k = q[a] > p[a] ? (t - p[a]) / (q[a] - p[a]) : 1; return p[b] + k * (q[b] - p[b]); }
+  const L = ZK[ZK.length - 1]; return t - L[a] + L[b];
+};
 window.render = (t) => {
+  t = zmap(t, 0, 1);
   const look = story.frame(t, ctx) || {};
   cam.near = look.near ?? .05; cam.far = look.far ?? 600;
   let ov = { s: W / 1920, sy: H / 1080, x: 0, y: 0 };
@@ -56,7 +67,8 @@ window.render = (t) => {
   g.globalAlpha = 1; g.drawImage(glc, 0, 0);
   if (story.overlay) { g.save(); g.translate(ov.x, ov.y); g.scale(ov.s, ov.sy); story.overlay(g, t, ctx, look); g.restore(); }
 };
-window.__meta = { DIKEY, DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, W, H, CUES: story.CUES || [], LINES: story.LINES || [], SHOTS: story.SHOTS || [], QUIET: story.QUIET || [] };
+window.__meta = { DIKEY, DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, W, H, CUES: (story.CUES || []).map(c => ({ ...c, t: +zmap(c.t, 1, 0).toFixed(3) })), LINES: story.LINES || [], SHOTS: story.SHOTS || [],
+  QUIET: (story.QUIET || []).map(([a, b, ...r]) => [+zmap(a, 1, 0).toFixed(3), +zmap(b, 1, 0).toFixed(3), ...r]), ZAMAN: ZK };
 window.__ready = true;
 if (q.has('t')) window.render(+q.get('t'));
 else if (!q.has('capture')) { const t0 = performance.now(); const loop = () => { window.render(((performance.now() - t0) / 1000) % story.DUR); requestAnimationFrame(loop); }; loop(); }

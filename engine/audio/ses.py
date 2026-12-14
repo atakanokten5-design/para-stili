@@ -4,14 +4,14 @@
 # Reads voice/satirlar.json (id, text, plan = planned start in s) and voice/ham/<id>.{mp3,wav} (one recording per line,
 # e.g. downloaded from the text-to-speech tool). For each line, in order:
 #   - trims the silence at both ends and saves voice/satir/<id>.wav (48 kHz mono);
-#   - its room is up to the next line's plan (minus .12 s): a line longer than its room is sped up, at most 1.18x
-#     (ffmpeg atempo, pitch kept);
+#   - lines keep their natural speed (MAX_TEMPO 1.0: a sped-up narrator sounded rushed, user feedback 2026-12): a line
+#     longer than its room pushes the next ones later (the drift is reported; lengthen the shots to match);
 #   - its start is max(plan, end of the line before + .08 s), so lines never overlap; the drift is reported.
 # Then replaces the `export const LINES = [...]` line in story.js with [[id, start], ...] (DUR is left as it is: if the
 # last line ends after DUR - .6 s the script says so, and the story's last shot has to be lengthened).
 import sys, json, re, subprocess, pathlib, wave
 
-MAX_TEMPO, GAP, PAD = 1.18, .08, .12
+MAX_TEMPO, GAP, PAD = 1.0, .08, .12
 story = pathlib.Path(sys.argv[1]).resolve()
 V = story / 'voice'; (V / 'satir').mkdir(exist_ok=True)
 lines = json.load(open(V / 'satirlar.json', encoding='utf-8'))
@@ -33,7 +33,7 @@ for i, L in enumerate(lines):
     d = length(dst)
     nxt = lines[i + 1]['plan'] if i + 1 < len(lines) else None
     room = (nxt - L['plan'] - PAD) if nxt is not None else None
-    if room and d > room:
+    if room and d > room and MAX_TEMPO > 1:
         k = min(MAX_TEMPO, d / room)
         ff(src, dst, trim + f',atempo={k:.3f}'); d = length(dst)
     t0 = max(L['plan'], prev_end + GAP)

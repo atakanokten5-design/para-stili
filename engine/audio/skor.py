@@ -25,6 +25,11 @@ ARP = [0, 1, 2, 1, 0, 2, 1, 2]
 def score(L, cfg, plan, motif=('D4', 'F4', 'A4', 'G4'), gain=1.0):
     N, SR, put, hz = L.N, L.SR, L.put, L.hz
     m = np.zeros(N)
+    Z = (cfg or {}).get('zaman') if isinstance(cfg, dict) else None
+    if Z:   # the plan is in drawn time (as the shots); cues.json's ZAMAN maps it to film time (audio/esnet.py)
+        zf, zd = [k[1] for k in Z], [k[0] for k in Z]
+        f = lambda t: float(np.interp(t, zf, zd, left=t - zf[0] + zd[0], right=t - zf[-1] + zd[-1])) if not (zf[0] <= t <= zf[-1]) else float(np.interp(t, zf, zd))
+        plan = [(round(f(a), 3), round(f(b), 3), k, o) for a, b, k, o in plan]
 
     def bars(t0, t1, bpm):
         beat = 60 / bpm; t = t0; i = 0

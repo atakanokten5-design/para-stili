@@ -7,11 +7,15 @@ import { card, lerp, clamp01, smoother, ramp, rng, mix } from '/engine/src/layer
 import { FONTS, glowTex, paperTex, nameLabel, hangTag, setCam } from '/engine/src/kit.js';
 import { kuklaCard, talk, blink, OUT } from '/engine/src/kukla.js';
 import { KADRO, gumPack, packPile, ink, holdCase } from './_kadro.js';
-import { LINES } from '../story.js';
+import { LINES, ZAMAN } from '../story.js';
 
 const COOL = '226,240,255', TOP = .7;
 const PLAN = { K01: [23.2, .92], K02: [25.0, 1.26], K03a: [28.4, .53], K03b: [29.4, 1.18] };   // voice/satir/*.wav lengths
-const span = id => { const l = LINES.find(x => x[0] === id); const [p, d] = PLAN[id]; const a = l ? l[1] : p; return [a, a + d]; };
+// LINES are in film time, this module draws in drawn time: map with ZAMAN (audio/esnet.py), the same as src/main.js
+const drawn = t => { const Z = ZAMAN || []; if (!Z.length || t <= Z[0][0]) return t - (Z[0]?.[0] ?? 0) + (Z[0]?.[1] ?? 0);
+  for (let i = 1; i < Z.length; i++) if (t <= Z[i][0]) { const p = Z[i - 1], q = Z[i]; return p[1] + (t - p[0]) / (q[0] - p[0] || 1) * (q[1] - p[1]); }
+  const L = Z[Z.length - 1]; return t - L[0] + L[1]; };
+const span = id => { const l = LINES.find(x => x[0] === id); const [p, d] = PLAN[id]; const a = l ? drawn(l[1]) : p; return [a, a + d]; };
 let S = null;
 const lg = (g, x0, y0, x1, y1, st) => { const gr = g.createLinearGradient(x0, y0, x1, y1); st.forEach(([k, c]) => gr.addColorStop(k, c)); return gr; };
 function pool(g, cx, cy, r, a, col = COOL) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(0, 0, g.canvas.width, g.canvas.height); }
