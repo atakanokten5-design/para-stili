@@ -328,5 +328,17 @@
    "yayin": null,
    "post_id": null
   }
- ]
+ ],
+ "tiktok": {
+  "musicUsageConfirmed": true,
+  "isAiGenerated": false,
+  "privacyLevel": "PUBLIC_TO_EVERYONE",
+  "allowComment": true
+ },
+ "onay": {
+  "tur": "haftalik",
+  "gun": "Pazar",
+  "not": "Yayınlama aracı her gönderi için kullanıcı onayı istiyor. Kullanıcı haftalık toplu onay seçti (14.12.2026)."
+ },
+ "stok_hedefi": 10
 }

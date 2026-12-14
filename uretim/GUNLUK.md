@@ -1,8 +1,17 @@
-# Günlük üretim: her gün bir film, ertesi gün 12:00'de yayında
+# Günlük üretim: her gün 12:00'de bir film, haftalık toplu onay
 
-Çizgi Evren hesapları (YouTube, Instagram, TikTok) için listelist.com'daki 35 bilgiden her gün bir film. Sıra, durum ve
-hesap kimlikleri `uretim/kuyruk.json` dosyasında. Zamanlanmış görev her gün öğleden sonra yeni bir oturum açar. O oturum
-bu dosyayı baştan sona uygular.
+Çizgi Evren hesapları (YouTube, Instagram, TikTok) için listelist.com'daki 35 bilgiden her gün bir film yayınlanır. Sıra,
+durum ve hesap kimlikleri `uretim/kuyruk.json` dosyasında.
+
+İki zamanlanmış görev var:
+
+- **Üretim** (günde iki kez): yeni bir oturum açar, bu dosyadaki 0–6. adımları uygular ve bir film üretir. Film taslak
+  olarak bekler (`durum: "hazir"`). Stokta `stok_hedefi` kadar gelecek tarihli film varsa yeni film başlatmaz.
+- **Haftalık onay** (Pazar): "Haftalık onay" bölümünü uygular. Bekleyen bütün taslakları kullanıcıya tek seferde gösterir,
+  onay alınca her birini kendi gününün 12:00'sine planlar.
+
+Yayınlama aracı her gönderi için kullanıcının taslağı görüp onaylamasını istiyor. Kullanıcı bunu haftada bir, toplu
+vermeyi seçti (`kuyruk.json` → `onay`).
 
 ## 0. Hazırlık
 
@@ -10,15 +19,15 @@ bu dosyayı baştan sona uygular.
   listesi, inanç-nötr setler ve karelere bakmadan plan bitirmemek.
 - `git checkout claude/festive-turing-ftkna3 && git pull`. Bu dal yoksa kullanıcının oturuma verdiği dalı kullan.
 - `cd engine && npm ci` (node_modules yoksa).
-- `uretim/kuyruk.json` içinden film seç:
-  - Önce `durum` değeri `hazir` olan film var mı bak (taslağı var, onay bekliyor). Varsa yeni taslak **açma**:
-    `vidiq_social_post_status` ile `post_id` taslağına bak. Hâlâ taslaksa videoyu ve metni yeniden göster, onayı yeniden
-    sor; yayın saati geçtiyse önce `vidiq_social_post_draft_update` ile `publishAt` değerini yarın 12:00 yap. Sonra bu
-    oturumda yeni filme de başlayabilirsin.
-  - Durumu `planlandi` olup yayın saati geçmiş filmleri `vidiq_social_post_status` ile kontrol et; yayınlandıysa
+- Kuyruğu güncel tut:
+  - Durumu `planlandi` olup yayın saati geçmiş filmleri `vidiq_social_post_status` ile kontrol et. Yayınlandıysa
     `durum: "yayinda"` yap, hata varsa kullanıcıya yaz.
-  - Yoksa `metin` ya da `hazirlaniyor` durumundaki ilk filmi seç.
-  - O da yoksa `bekliyor` durumundaki ilk filmi seç.
+  - Durumu `hazir` olup `yayin` saati geçmiş ya da 24 saatten az kalmış taslak varsa (onay yetişmedi): bu taslakları ve
+    sonrakileri `vidiq_social_post_draft_update` ile birer gün ileri kaydır, `kuyruk.json` içindeki `yayin` değerlerini
+    de güncelle.
+- Stok: `yayin` tarihi gelecekte olan `hazir` ve `planlandi` filmleri say. Sayı `stok_hedefi` veya üstündeyse yeni film
+  başlatma; kısa rapor yaz ve bitir.
+- Film seç: önce `metin` ya da `hazirlaniyor` durumundaki ilk film, yoksa `bekliyor` durumundaki ilk film.
 
 ## 1. Kaynaklar ve metin (bekliyor → metin)
 
@@ -64,7 +73,7 @@ Komutlar `engine/` içinde çalışır:
 ```
 node render.mjs <klasor> --cues
 python audio/mix.py ../stories/<klasor>
-node render.mjs <klasor> --name=<ad>                     # 1920x1080
+node render.mjs <klasor> --scale=0.75 --name=<ad>        # 1440x810, dikey video 1080 geniş; tam boyuttan 2 kat hızlı
 python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>.mp4 ../stories/<klasor>/out/<ad>_dikey.mp4 --baslik "<Kısa başlık>" --alt "<tarih · yer>"
 ```
 
@@ -74,10 +83,10 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>.mp4 ../stories/
 - Dikey videodan 4 kare çıkar ve hepsine bak.
 - Bir şey bozuksa yayına gönderme. Düzelt, düzeltemiyorsan kullanıcıya yaz.
 
-## 5. Yayın taslağı ve onay (12:00, Europe/Istanbul)
+## 5. Yayın taslağı (12:00, Europe/Istanbul)
 
-- Yayın zamanı: kuyruktaki son `yayin` tarihinden sonraki ilk boş gün, saat 12:00. O tarih geçmişse yarın 12:00. Format:
-  `YYYY-MM-DDT12:00:00+03:00`.
+- Yayın zamanı: kuyruktaki en son `yayin` tarihinden sonraki ilk gün, saat 12:00. O tarih yarından önceyse yarın 12:00.
+  Format: `YYYY-MM-DDT12:00:00+03:00`.
 - `vidiq_video_upload` aracına `localFile` ile dikey videoyu ver. Aracın verdiği komutu çalıştır, sonra aynı araca
   `uploadId` ver.
 - `vidiq_social_post_draft_create` ile tek taslak oluştur. Medya bu video, `publishAt` yukarıdaki saat. Hedefler:
@@ -89,17 +98,25 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>.mp4 ../stories/
   - **INSTAGRAM**: `text` = kısa açıklama ve 3–5 etiket.
   - **TIKTOK**:
     - `privacyLevel`: `PUBLIC_TO_EVERYONE`, `allowComment`: true.
-    - `musicUsageConfirmed`: `kuyruk.json` → `tiktok` içindeki değer.
-    - `isAiGenerated`: aynı yerdeki değer.
-- Yayınlama aracı (`vidiq_social_post_publish`) her gönderi için kullanıcının taslağı görüp onaylamasını istiyor. Bu
-  yüzden:
-  - `SendUserFile` ile dikey videoyu gönder: `status: "proactive"`, kısa başlık ve yayın saati.
-  - Taslağın metnini ve saatini yaz.
-  - Sor: "Yarın 12:00'de üç hesapta yayınlansın mı?"
-  - Kullanıcı bu oturumda onaylayınca `vidiq_social_post_publish` çağır, `postId` ve `revision` ile.
-- Kuyruğu güncelle:
-  - Onaydan önce: `durum: "hazir"` ve `post_id`.
-  - Onaydan sonra: `durum: "planlandi"` ve `yayin: "<tarih saat>"`.
+    - `privacyLevel`, `allowComment`, `musicUsageConfirmed`, `isAiGenerated`: `kuyruk.json` → `tiktok` içindeki değerler
+      (müzik onaylı, YZ etiketi kapalı; kullanıcının seçimi).
+- Kuyruğu güncelle: `durum: "hazir"`, `post_id`, `yayin: "<tarih saat>"`.
+- `SendUserFile` ile dikey videoyu gönder (`status: "proactive"`): kısa başlık, yayın günü ve "Pazar toplu onayına
+  eklendi" notu.
+- Yayın günü bir sonraki Pazar onayından önceyse (ya da o Pazar'ın kendisiyse) onayı beklemeden bu oturumda sor:
+  "<gün> 12:00'de üç hesapta yayınlansın mı?" Kullanıcı onaylarsa `vidiq_social_post_publish` çağır (`postId`,
+  `revision`) ve `durum: "planlandi"` yap.
+
+## Haftalık onay (Pazar görevi)
+
+- 0. adımdaki hazırlığı ve kuyruk güncellemesini yap; film üretme.
+- `durum: "hazir"` olan bütün filmler için `vidiq_social_post_draft_get` ile taslağı oku: başlık, açıklama, yayın saati.
+- Kullanıcıya tek mesajda listele: her film için gün ve saat, başlık, bir cümlelik özet ve düzeltilen iddia. Videolar
+  üretim oturumlarında gönderildi; istenirse taslaktaki medya bağlantısını ver.
+- Tek soru sor: "Bu <n> film, yazılı günlerde 12:00'de üç hesapta yayınlansın mı?" Kullanıcı bazılarını çıkarabilir.
+- Onaylananlar için `vidiq_social_post_publish` çağır (`postId`, `revision`) ve `durum: "planlandi"` yap. Çıkarılanlar
+  `hazir` kalır; yayın günleri sonraki filmlerle kaydırılır.
+- Commit'le, dala gönder ve kısa rapor yaz.
 
 ## 6. Kayıt
 
@@ -111,7 +128,7 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>.mp4 ../stories/
 
 ## Sınırlar
 
-- Bir oturum tek film yapar. Film bitmezse durumu `hazirlaniyor` kalır, ertesi gün kaldığı yerden devam edilir. O gün
-  yayın olmaz, bunu kullanıcıya söyle.
+- Bir oturum tek film yapar. Film bitmezse durumu `hazirlaniyor` kalır, sonraki üretim oturumu kaldığı yerden devam
+  eder. Stok biterse o gün yayın olmaz; bunu kullanıcıya söyle.
 - Kaynakla doğrulanamayan bir rakamı filme koyma. "Anlatılana göre" ancak iddia gerçekten yaygın anlatılıyorsa kullanılır.
 - Referans kanalın karakterleri, haritaları, grafikleri, adı ve sloganı kullanılmaz.
