@@ -29,7 +29,9 @@ Kullanıcı 14.12.2026'da "yayın için onay sorma" dedi (`kuyruk.json` → `ona
 
 Bütün filmlerin metni yazıldı (Aralık 2026): durumu `metin` olan filmin klasöründe `SCRIPT.md`, `KAYNAKLAR.md`,
 `voice/satirlar.json` ve `voice/ses.json` hazır; bu adımı atla, yalnız "kontrol" notlu olguları kaynağından bir kez daha
-doğrula. Metnin kaynağı `uretim/metin/filmler_*.py`; değiştirirsen `python uretim/metin/gen.py . ` klasörleri yeniden yazar
+doğrula. Ama süre ve kanca kuralı (aşağıda, "Süre ve kanca") hazır metinler için de geçerli: `voice/satirlar.json`
+135 kelimeden uzunsa ya da açılış kuralına uymuyorsa, sesi üretmeden önce metni kısalt ve açılışı düzelt; `SCRIPT.md`'yi de
+güncelle. Metnin kaynağı `uretim/metin/filmler_*.py`; değiştirirsen `python uretim/metin/gen.py . ` klasörleri yeniden yazar
 (`story.js` ve setlere dokunmaz).
 
 - Bilgiyi web'de en az iki kaynaktan kontrol et. Listelist'teki pek çok bilgi abartılı ya da yanlış. Yanlışsa film doğrusunu
@@ -37,10 +39,17 @@ doğrula. Metnin kaynağı `uretim/metin/filmler_*.py`; değiştirirsen `python 
 - Para açısı varsa onu bul: fiyat, maliyet, pazar, ceza ya da ticaret. Yoksa zorlama, hikâyeyi aynı üslupla anlat.
 - `stories/_sablon/` klasörünü `stories/<klasor>/` olarak kopyala ve şunları yaz:
   - `KAYNAKLAR.md`
-  - `voice/satirlar.json`: `plan` alanlı satırlar. Hedef 60–90 sn ve 150–200 kelime.
+  - `voice/satirlar.json`: `plan` alanlı satırlar. Hedef 50–60 sn ve 110–135 kelime.
     Sayılar `text` içinde okunuşla yazılır ("bin dokuz yüz on üç"). Böyle satırlara rakamlı `altyazi` alanı ekle
     ("1913"): dikey videonun altyazısı onu kullanır.
   - `SCRIPT.md`: plan tablosu.
+- **Süre ve kanca (kullanıcı, 15.12.2026: "izleyici kaydırmayıp videomuzu izlesin").**
+  - Film 50–60 sn. Bizim veride 63–77 sn'lik videolar neredeyse hiç sonuna kadar izlenmedi.
+  - İlk cümle (0–2 sn) iddiayı doğrudan söyler: "Bunu biliyor muydun?", "Hiç düşündün mü?" gibi girişler yok. Örnek:
+    "Frizbinin mucidinin külleri frizbi oldu."
+  - Hemen ardından (2–3 sn) ekranda "YANLIŞ" ya da "DOĞRU AMA…" kartı. Düzeltme kancası bu kanalın en güçlü yanı.
+  - İlk 3 sn'de görüntü hareketli olur; boş set, yavaş açılış ya da logo yok.
+  - Giriş, arka plan ya da tekrar eden cümle kes. Her cümle yeni bilgi ya da yeni görüntü getirir.
 - İskelet `STIL_KITABI.md` "Kurgu" bölümünden gelir: 0–2 sn sahne, ilk 8 sn'de kart, skeç ve bölüm kartı.
 - Son plan açılış planına bağlanır: döngü. Örnek: `stories/postayla-bebek/shots/kapi.js`.
 - Sağlık, fobi ya da ruh sağlığı konularında alay etme, saygılı anlat.
