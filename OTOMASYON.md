@@ -37,6 +37,8 @@ bash tools/kurulum.sh
 
 ## 4. Sesler (ElevenLabs, model `eleven_v4`, `generations_count` 1)
 
+- **Kuklanın cinsiyeti sesine uyar** (kullanıcı, 15.12.2026: bir filmde erkek kukla kadın sesiyle konuştu). Ses üretmeden
+  önce her karakterin kuklasıyla sesini karşılaştır: erkek kuklaya erkek ses, kadın kuklaya kadın ses.
 - Önce `creative_create_flow` ile bir akış aç (adı profilde) ve bütün üretimleri o akışa koy.
 - Her karakterin replikleri için bir üretim yap; anlatıcı cümlelerini tek üretimde birleştir.
 - Duygu etiketlerini az kullan (`[shocked]`, `[calmly]`). Etiket okunuşu bozuyorsa kullanma; etiketli bir replik bir kez yanlış okunup
@@ -99,6 +101,8 @@ cd .. && python3 tools/shorts.py stories/<ad> stories/<ad>/out/<ad>.mp4 stories/
 
 - `render.mjs` çıktısı `out/<ad>.mp4` değilse, `out/` içindeki en yeni mp4'ü kullan.
 - Tam boy render yaklaşık 1,7 sn/kare sürer (30 sn film ≈ 26 dk). Uzun komutu arka planda çalıştır ve bitmesini bekle.
+- **Siyah yazı kartında ve bölüm kartında altyazı yok** (kullanıcı, 15.12.2026): `tools/shorts.py` bu planlarda altyazıyı
+  kendisi atlar. Videoda kartları ve her konuşan karakterin sesini kontrol et; biri bozuksa paylaşma.
 - Shorts videosundan 3 kare alıp bak. `ffprobe` ile süre ve ses akışını kontrol et.
 
 ## 8. Yükleme

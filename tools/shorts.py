@@ -44,8 +44,14 @@ f = ['[0:v]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.32:saturat
      '[0:v]scale=1080:-2[fg]', '[bg][fg]overlay=0:(H-h)/2-60[v0]']
 d = [f"drawtext=fontfile='{F('BarlowCondensed-Bold.ttf')}':textfile='{txtfile('kanal.txt', a.kanal)}':fontsize=58:fontcolor=0xffb648:x=(w-tw)/2:y=250",
      f"drawtext=fontfile='{F('Kalam-Bold.ttf')}':textfile='{txtfile('baslik.txt', a.baslik)}':fontsize=96:fontcolor=0xf3ead8:x=(w-tw)/2:y=330"]
+# Siyah yazı kartı ve bölüm kartı üstünde altyazı yok (kullanıcı, 15.12.2026): kartın kendi yazısı ekranda.
+# Kartta başlayan satır yazılmaz; karta taşan satır kart başlayınca biter.
+kartlar = [(float(x), float(y)) for x, y in re.findall(r"mod:\s*'(?:kart|bolum)'\s*,\s*t0:\s*([\d.]+)\s*,\s*t1:\s*([\d.]+)", src)]
 for i, (lid, t0) in enumerate(lines):
     t0 = float(t0); t1 = t0 + dur(story / 'voice' / 'satir' / f'{lid}.wav') + .15
+    if any(k0 - .05 <= t0 < k1 for k0, k1 in kartlar): continue
+    for k0, k1 in kartlar:
+        if t0 < k0 < t1: t1 = k0 - .02
     L = satir[lid]; kim = L.get('kim', 'anlatici')
     wrapped = '\n'.join(denk(L['text'], 36))   # wide, balanced rows (user: lines side by side, not stacked)
     en = f"enable='between(t,{t0:.2f},{t1:.2f})'"
