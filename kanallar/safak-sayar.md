@@ -2,10 +2,11 @@
 
 Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız Şafak Sayar'a özgü olanları söyler.
 
-- Her gün bir zamanlanmış görev ("Şafak Sayar günlük bölüm", 16:41 Europe/Istanbul) bir bölüm yapar ve Şafak Sayar
+- Her gün bir zamanlanmış görev ("Şafak Sayar günlük bölüm", 15:11 Europe/Istanbul) bir bölüm yapar, 17:00'de ve Şafak Sayar
   hesaplarında **sormadan** paylaşır: kullanıcı 14.12.2026'da bunu açıkça istedi. Şafak Sayar videoları Çizgi Evren
   hesaplarına asla gitmez.
-- Süre 50–70 sn (dikey Shorts). Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6).
+- Süre 45–55 sn (dikey Shorts), metin ~110–135 kelime. Kullanıcı 15.12.2026: "izleyici kaydırmayıp videomuzu izlesin";
+  63–77 sn'lik bölümler neredeyse hiç sonuna kadar izlenmedi. Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6).
 - `shorts.py --kanal "ŞAFAK SAYAR" --baslik "<Başlık>"`.
 - Gerçek kişi, mekân veya başka içerik üreticisinin esprisi kullanılmaz; referans videodan yalnız fikir alınır.
 
@@ -45,7 +46,9 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
 
 ## Kemal formülü (Yetenek'ten öğrenilen)
 
-- Anlatıcı ilk cümlede herkesin bildiği bir askerlik kuralını ya da korkusunu söyler (kanca, 0–3 sn).
+- Kanca (0–2 sn): bölüm bir soruyla açılır, ekranda da yazılı ("Askerde en tehlikeli kelime hangisi?"). Veride en iyi
+  açılış "Yetenek" bölümünün soru açılışı. İlk 3 sn'de karakter hareket eder; boş set ya da yavaş giriş yok.
+- Anlatıcı soruyu herkesin bildiği bir askerlik kuralı ya da korkusuyla bağlar.
 - Murat kendinden emin, Kemal sakin. Murat'ın akıllılığı başına iş açar; Kemal'in suskunluğu kazanır. Son replik ya da
   son anlatıcı cümlesi sürpriz olur, ders verilmez.
 - Çavuş kısa ve gür konuşur. Sahne çoğunlukla koğuşta ya da içtima alanında; yeni set gerekirse `stories/yetenek/shots/`

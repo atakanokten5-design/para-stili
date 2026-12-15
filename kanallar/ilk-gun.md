@@ -19,7 +19,9 @@ Son cümle en büyük sürpriz olur, ders verilmez. Final planının üstünde �
 Meslek seçimi, senaryo dokümanı ve yapılan bölümlerin kaydı zamanlanmış görevin kendi isteminde anlatılır. Senaryoyu
 para-stili filmine çevirirken:
 
-- Kanca (0–3 sn) → anlatıcı + 1. yazı kartı.
+- Kanca (0–2 sn): ilk saniyede Ferhat'ın "Bu çocuk bir haftaya kovulur" cümlesi (ya da mesleğe uyan benzeri) ve ekranda
+  "1. GÜN" sayacı. Sonra anlatıcı + 1. yazı kartı. Kullanıcı 15.12.2026: "izleyici kaydırmayıp videomuzu izlesin". İlk 3 sn'de
+  hareket olur; boş set ya da yavaş giriş yok. Giriş ve tekrar eden cümle kesilir.
 - Kurulum, Dalga geçen, Kahraman, Tırmanış → Atakan ve Ferhat'ın replikleri, anlatıcı aralarda.
 - "Bak şimdi" ile başlayan Açıklama → anlatıcı; ekranda mantığı gösteren tek bir kahraman nesne.
 - Final → son vurucu replik + yorum çağrısı yazısı, ardından döngü planı (ilk planın setinde `loop: true`).
