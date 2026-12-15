@@ -20,7 +20,9 @@ def ses_sec(kimler, perde):
         p = perde.get(k, PERDELER[i % 4])
         havuz = SESLER['acik' if p > 1.05 else 'kalin' if p < .95 else 'orta']
         ad, vid = next(((a, v) for a, v in havuz if v not in used), havuz[0])
-        used.add(vid); out[k] = {'voice_id': vid, 'ad': ad}
+        used.add(vid)
+        # the puppet follows this field (user, 2026-12-15: a male puppet spoke with a woman's voice)
+        out[k] = {'voice_id': vid, 'ad': ad, 'cinsiyet': 'kadin' if ad in ('Deniz', 'Bade', 'Ayse') else 'erkek'}
     return out
 
 def yukle():

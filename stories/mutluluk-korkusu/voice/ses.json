@@ -3,12 +3,14 @@
  "sesler": {
   "arkadas": {
    "voice_id": "2w5twzryiFg9VNnXphRP",
-   "ad": "Deniz"
+   "ad": "Deniz",
+   "cinsiyet": "kadin"
   },
   "misafir": {
    "voice_id": "XGmF8ef40uAmGiSNFK6y",
-   "ad": "Cem"
+   "ad": "Cem",
+   "cinsiyet": "erkek"
   }
  },
- "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz."
+ "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz. Kukla, sesin 'cinsiyet' alanına uyar: kadın sesi kadın kukla, erkek sesi erkek kukla (kullanıcı, 15.12.2026)."
 }

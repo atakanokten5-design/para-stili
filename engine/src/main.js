@@ -68,7 +68,9 @@ window.render = (t) => {
   if (story.overlay) { g.save(); g.translate(ov.x, ov.y); g.scale(ov.s, ov.sy); story.overlay(g, t, ctx, look); g.restore(); }
 };
 window.__meta = { DIKEY, DUR: story.DUR, FPS: story.FPS || 30, NAME: story.NAME || STORY, W, H, CUES: (story.CUES || []).map(c => ({ ...c, t: +zmap(c.t, 1, 0).toFixed(3) })), LINES: story.LINES || [], SHOTS: story.SHOTS || [],
-  QUIET: (story.QUIET || []).map(([a, b, ...r]) => [+zmap(a, 1, 0).toFixed(3), +zmap(b, 1, 0).toFixed(3), ...r]), ZAMAN: ZK };
+  QUIET: (story.QUIET || []).map(([a, b, ...r]) => [+zmap(a, 1, 0).toFixed(3), +zmap(b, 1, 0).toFixed(3), ...r]), ZAMAN: ZK,
+  // black typed cards and chapter cards: the vertical video shows no subtitle over them (user, 2026-12-15)
+  KARTLAR: (story.SHOTS || []).filter(s => s.mod === 'kart' || s.mod === 'bolum').map(s => [+zmap(s.t0, 1, 0).toFixed(3), +zmap(s.t1, 1, 0).toFixed(3)]) };
 window.__ready = true;
 if (q.has('t')) window.render(+q.get('t'));
 else if (!q.has('capture')) { const t0 = performance.now(); const loop = () => { window.render(((performance.now() - t0) / 1000) % story.DUR); requestAnimationFrame(loop); }; loop(); }

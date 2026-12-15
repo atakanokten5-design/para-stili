@@ -61,6 +61,16 @@ def main():
         if lid not in satir or not p.exists(): continue
         ev.append((t0, t0 + wav_len(p) + .15, satir[lid].get('altyazi', satir[lid]['text']), satir[lid].get('kim', 'anlatici')))
     ev.sort()
+    # no subtitle over a black typed card or a chapter card (user, 2026-12-15): the card's own text is on screen.
+    # A line that starts on a card is dropped; one that runs into a card ends where the card starts.
+    kartlar = cues.get('kartlar', [])
+    temiz = []
+    for t0, t1, text, kim in ev:
+        if any(k0 - .05 <= t0 < k1 for k0, k1 in kartlar): continue
+        for k0, k1 in kartlar:
+            if t0 < k0 < t1: t1 = k0 - .02
+        temiz.append((t0, t1, text, kim))
+    ev = temiz
     # a line never overlaps the next one on screen
     for i in range(len(ev) - 1):
         if ev[i][1] > ev[i + 1][0]: ev[i] = (ev[i][0], ev[i + 1][0] - .02, ev[i][2], ev[i][3])

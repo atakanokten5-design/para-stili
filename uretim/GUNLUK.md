@@ -64,6 +64,11 @@ güncelle. Metnin kaynağı `uretim/metin/filmler_*.py`; değiştirirsen `python
   - `pan`: pencerenin merkezini 1920'nin `pan` katı kaydırır (özne x=1300'deyse pan ≈ (1300-960)/1920 = .18).
   - `k`: iki kişi uzak duruyorsa 1,8–2,0 (genişliğin %57–63'ü). 2,0'ı geçme: setin üstü ve altı biter, siyah şerit çıkar.
   - Önce yatay temas sayfası al (`--stills`, `--dikey` olmadan), öznenin yerini oradan ölç.
+- **Kuklanın cinsiyeti sesine uyar** (kullanıcı, 15.12.2026: frizbide erkek kukla kadın sesiyle konuştu). `voice/ses.json`
+  her karaktere `cinsiyet` yazar (`kadin` ya da `erkek`). `kadin` olan karakteri kadın kukla çiz (uzun saç, etek ya da
+  elbise); `erkek` olanı erkek kukla. Rol açıkça erkekse (usta, kaptan, Morrison gibi gerçek bir adam) ve sesi `kadin`
+  ise, sesi bir erkek sesiyle değiştir (Cem, Efe, Murat, Mustafa); tersi de geçerli. Kukla ile sesi ses üretmeden önce
+  karşılaştır.
 - İsim etiketleri, yazı kartları ve bölüm kartları dikeyde kendiliğinden yerleşir (kit.js). Sahneye elle yazdığın yazıları
   pencerenin içinde tut.
 
@@ -106,6 +111,10 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 .
   sağdaki butonların dışında, koyu yarı saydam kutu üstünde. Başlık yok.
 - Yayından önce deneme karesi: `node render.mjs <klasor> --dikey --stills=<t>` ve
   `python dikey.py ../stories/<klasor> ../stories/<klasor>/out/stills/s_<t>.png <cikis>.png --yerel --kare=<t>`.
+- **Siyah yazı kartında ve bölüm kartında altyazı yok** (kullanıcı, 15.12.2026). `dikey.py` bu planlardaki altyazıyı
+  kendisi atlar (`cues.json` → `kartlar`); `node render.mjs <klasor> --cues` güncel olmalı. Videoda kartları kontrol et.
+- Yayından önce videoyu baştan sona kontrol et: her karakter konuşurken kuklası ile sesi aynı cinsiyette mi, kartlarda
+  altyazı var mı, süre 60 sn'yi geçiyor mu. Biri bozuksa yayına gönderme.
 - `ffprobe` ile süreye, sese ve çözünürlüğe bak.
 - Dikey videodan 4 kare çıkar ve hepsine bak.
 - Bir şey bozuksa yayına gönderme. Düzelt, düzeltemiyorsan kullanıcıya yaz.

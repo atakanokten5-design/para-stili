@@ -3,12 +3,14 @@
  "sesler": {
   "diplomat_a": {
    "voice_id": "exRx32NL158PW5v9XGp1",
-   "ad": "Murat"
+   "ad": "Murat",
+   "cinsiyet": "erkek"
   },
   "diplomat_b": {
    "voice_id": "2w5twzryiFg9VNnXphRP",
-   "ad": "Deniz"
+   "ad": "Deniz",
+   "cinsiyet": "kadin"
   }
  },
- "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz."
+ "not": "Her karakter kendi kütüphane sesiyle üretilir (creative_generate_speech, voice_id); perde kaydırılmaz. Kukla, sesin 'cinsiyet' alanına uyar: kadın sesi kadın kukla, erkek sesi erkek kukla (kullanıcı, 15.12.2026)."
 }
