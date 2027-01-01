@@ -1,12 +1,44 @@
-# Günlük skeç filmleri (cizgi-hikaye stili)
+# Günlük skeç filmleri (cartoon-shorts + gerçekçi dünya)
 
-Kullanıcının skeç videoları bu depodaki para-stili motoruyla, kâğıt kukla stilinde yapılır. İki seri var, her biri
+Kullanıcının skeç videoları cartoon-shorts skill'i ve `kutuphane/` ile yapılır. İki seri var, her biri
 zamanlanmış görevlerle önceden stoğa bölüm çeker (7c): Çizgi Evren'in "İlk Gün" serisi (`kanallar/ilk-gun.md`, yayın 13:00) ve Şafak
 Sayar (`kanallar/safak-sayar.md`, yayın 11:00). Profilde sesler, karakterler, setler ve teslim yazar. Profil bu dosyayla çelişirse profil geçerlidir.
 
-Önce `SKILL.md` ve `STIL_KITABI.md` dosyalarını oku. Örnek film: `stories/laleden-yapay-zekaya/`; yeni hikâye `stories/_sablon/` kopyalanarak başlar.
+Önce aşağıdaki "Video stili" bölümünü oku.
 
-## Video stili: cizgi-hikaye (kullanıcı, 2027-01-01: "bu skill artık para stili yerine, bütün otomasyonlara")
+## Video stili: cartoon-shorts + gerçekçi dünya (kullanıcı, 2027-01-01: "tüm görevleri bu skille göre uygula, saatler aynı kalsın")
+
+Bütün yeni bölümler ve filmler bu stille yapılır. Aşağıdaki "cizgi-hikaye" bölümü ve 5, 6, 7'nin araç notları yalnız eski
+videoları düzeltmek içindir. Konu, metin, süre, ses bütçesi, lisanslı sesler, stok, saat ve yükleme kuralları aynen geçerlidir.
+
+- **Skill.** `cartoon-shorts` kullanıcının hesabında özel bir eklentidir. Lisansı paylaşmaya izin vermez: dosyaları bu depoya
+  (herkese açık) ya da başka yere **asla** konmaz. Oturumda yoksa dur: kredi harcama, eski stille film yapma, kullanıcıya
+  "cartoon-shorts eklentisini hesabına kaydet" de.
+- **Önce oku.** Skill'in `SKILL.md`, `reference/directing.md`, `reference/names.md` dosyaları; bu depoda `STYLE.md` (kurallar
+  ve sondaki kontrol listesi) ve `kutuphane/KATALOG.md`. Örnek sahne: `kutuphane/ornek/onlar.cpp`.
+- **Görünüm.** Karakterler çizgi (skill'in kişileri: gus, ivy, leo, max); karakter dışındaki her şey Blender'da modellenmiş,
+  gerçek malzemeli, gerçek gölgeli. Eksik eşya ya da mekân kutu ve silindirle geçiştirilmez: `esyalar.py` / `mekanlar.py` ve
+  `gercek.py` (`T`) içinde ayrıntılı modellenir, KATALOG.md'ye yazılır, `otomasyon` dalına gönderilir.
+- **Kadro.** Şafak Sayar: Kemal = leo, Murat = max, Çavuş = gus, üniforma `ortak.h` `dress()`. Diğer serilerde `ortak.h`
+  kopyalanmaz: sahne dosyası `kutuphane.h`'yi alır ve kendi kıyafet işlevini yazar (Atakan kırmızı kep ve meslek kıyafeti,
+  Ferhat kalın bıyık; dönem filminde dönem kıyafeti). Karakterin cinsiyeti sesine uyar.
+- **Dosyalar.** `stories/<ad>/<film>.cpp` (`#include "../../kutuphane/ortak.h"`) ve `<film>_timing.txt`. Her plan
+  `kutuphane::basla(ad)` ile başlar (örnekteki `C(...)`). `hold` varsayılan olarak 3,1 sn tutar: uzun planda `to` değerini ver.
+- **Ses.** Anlatıcı ve replikler ElevenLabs'ten (bütçe ve sesler profilde), sırayla dizilir, hızlandırılmaz. Plan süreleri sese
+  göre yazılır. Müzik ve efekt: `kutuphane/ses/`. Sonuç tek `mix.wav`, -14,5 LUFS.
+- **Altyazı.** Var: en çok 2 kelime, STYLE.md 22, 23 ve 42. Rozet ve kartlar tabela ya da 2B yazı olarak.
+- **Yapım sırası** (`kutuphane/film.sh`, uzun komutlar arka planda):
+  1. `film.sh kur`
+  2. `film.sh plaka <film.cpp> --hizli`, sonra `film.sh kare <film.cpp> plan:0,plan:orta,plan:son`. Kareler tek tek incelenir,
+     düzeltilir. Kompozisyon oturmadan tam kaliteye geçilmez.
+  3. `film.sh plaka <film.cpp>` (tam kalite; iki kuyrukta toplam ~3 dk/plan), `film.sh video <film.cpp>` (~1,5 kare/sn).
+  4. `film.sh bitir <film.cpp> <mix.wav> "out/<Başlık>.mp4"`. Çıkan `kontrol/` sayfalarının **hepsine** bakılır (STYLE.md 40).
+     Hata varsa yalnız o planın 3. adımı yinelenir. Kontrolden geçmeyen film yayınlanmaz.
+- Aynı mekânda geçen planlar az sayıda set kullanır; 55 sn'lik film yaklaşık 2-3 saat sürer. Bir çalışmada en fazla 2 film;
+  ikincisine yalnız ilki planlandıysa ve oturumda zaman varsa başlanır.
+- Git'e girmez: `plaka/`, `plan/`, `out/`, `kontrol/`, mp4, skill dosyaları.
+
+## ESKİ stil: cizgi-hikaye (yeni videoda kullanılmaz)
 
 Yeni bölümler ve filmler artık para-stili motoruyla (`engine/`) değil, `cizgi-hikaye` skill'iyle yapılır:
 `.claude/skills/cizgi-hikaye/SKILL.md` dosyasını oku ve onun 4. bölümündeki yapım adımlarını uygula. Örnek film:

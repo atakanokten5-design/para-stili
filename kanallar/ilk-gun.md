@@ -2,7 +2,7 @@
 
 Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız "İlk Gün" serisine özgü olanları söyler.
 
-- **Stil (kullanıcı, 2027-01-01): cizgi-hikaye.** Yeni bölümler `.claude/skills/cizgi-hikaye/` skill'iyle yapılır (OTOMASYON.md "Video stili"). Aşağıdaki `spec`, `hangTag`, `paralel.sh` ve set dosyası notları eski para-stili bölümleri içindir. Yeni bölümde Atakan kırmızı kepli (`cap`), Ferhat kalın bıyıklı ve geniş gövdeli (`stout`, `moustache`) kart olarak `web/roman.js` `OUTFITS`'e yazılır; mekân 3B dünyada kurulur; "İLK GÜN: <MESLEK>" rozeti gerekirse `fxAt` içinde 2B kart. Sesler ve karakter tablosu aynı.
+- **Stil (kullanıcı, 2027-01-01): cartoon-shorts + gerçekçi dünya.** OTOMASYON.md "Video stili" bölümü uygulanır. Bu dosyadaki `spec`, `hangTag`, `paralel.sh`, `dikey.py`, `web/roman.js` ve eski set notları yalnız eski bölümler içindir.
 
 - Stok modu (kullanıcı, 2027-01-01; OTOMASYON.md 7c): bölümler önceden üretilir, her biri kendi gününe Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile **13:00**'e zamanlanır. Biçim OTOMASYON.md 7: tam ekran dikey, merak kesiti, hızlı akış; örnek `stories/ilk-gun-asci-hizli`.
   Kullanıcı otomatik yayını onayladı. Meslek izleyici yorumlarından seçilir (zamanlanmış görevin istemi).

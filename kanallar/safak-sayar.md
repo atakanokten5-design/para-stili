@@ -2,7 +2,7 @@
 
 Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız Şafak Sayar'a özgü olanları söyler.
 
-- **Stil (kullanıcı, 2027-01-01): cizgi-hikaye.** Yeni bölümler `.claude/skills/cizgi-hikaye/` skill'iyle yapılır (OTOMASYON.md "Video stili"). Koğuş seti 3B dünyada kurulur (zeytin yeşili duvar, ranzalar, şafak takvimi, sarkan ampul); Kemal, Murat ve Çavuş `web/roman.js` `OUTFITS`'e zeytin yeşili üniforma ve kep ile yazılır. `paralel.sh` ve `kogus.js` yalnız eski bölümler için. Sesler aynı.
+- **Stil (kullanıcı, 2027-01-01): cartoon-shorts + gerçekçi dünya.** OTOMASYON.md "Video stili" bölümü uygulanır. Bu dosyadaki `spec`, `hangTag`, `paralel.sh`, `dikey.py`, `web/roman.js` ve eski set notları yalnız eski bölümler içindir.
 
 - Stok modu (kullanıcı, 2027-01-01; OTOMASYON.md 7c): zamanlanmış görev ("Şafak Sayar günlük bölüm") bölümleri önceden
   üretir, her birini kendi gününün **11:00**'ine Şafak Sayar hesaplarında **sormadan** planlar (kullanıcı 14.12.2026'da

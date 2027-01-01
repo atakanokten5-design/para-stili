@@ -128,6 +128,20 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 38. **Karakterler dışındaki her model ekstra detaylı ve Blender'da yapılır.** Bu, küçük eşya kadar bina, zemin, duvar ve mobilya için de geçerlidir. Önce `kutuphane/KATALOG.md`'ye bakılır, varsa `esya("ad")` ile çağrılır. Yoksa Blender'da modellenir, kütüphaneye eklenir, sonra sahnede kullanılır. Kutu ve silindirle geçiştirilmez.
 39. Dünya gerçekçi, karakterler çizgi: karakter dışındaki her şey Blender Cycles ile gerçek malzeme (aşınmış boya, ahşap damarı, sıva, deri, metal), gerçek ışık ve gerçek gölgeyle çizilir; karakterlerin ve ellerindeki eşyaların gölgesi de aynı ışıkta yere düşer. Çizgi film boyası ve kontur yalnız karakterlerde kalır.
 
+40. **Teslimden önce klip baştan sona izlenir.** İlk 10 klip, plan başındaki karelere bakılarak gönderildi; kusurlar plan sonundaydı.
+    - `kutuphane/kontrol.sh` her klip için saniyede 4 kare ve son kareyi tam boy çıkarır. Bütün kareler görülmeden video gönderilmez.
+    - Kamera hareketinin sonunda ince kenarlara (dal, lamba, çatı, parmaklık) tam boyda bakılır.
+
+41. **Kamera yaklaşınca arka plan tırtıklanmaz.** Çam dalları ve lambalar testere gibi olmuştu. Sebep: derinlik ızgarasındaki sert basamaklar. `sahne.py` artık derinliği yumuşatır (`yumusat`), bu adım atlanmaz.
+
+42. **Altyazı espriyi kapatmaz.** "boş!" yazısı kovadan çıkan kelebeğin üstüne binmişti. Şaka nesnesi göründüğü anda üstünde altyazı olmaz: yazı daha önce biter ya da nesne başka yere konur.
+
+43. **Bir şeyin içinden çıkan nesne ağzından çıkar.** Kelebek kovanın ön yüzünün önünde belirmişti. Nesne önce küçük ve kabın ağzının içinde görünür, sonra büyüyerek yükselir.
+
+44. **Tabelalar okunur.** Kepler ve ağaç tabelaları kapatıyordu. Tabelanın alt kenarı, en yakın planda bile en uzun kepin üstünde kalır, kadrajdan taşmaz.
+
+45. **Ses sonu yumuşak biter, parlaklık ölçülür.** Son 0,15 saniyede ses kısılır. Her klibin ortalama parlaklığı 0,40–0,55 arasında mı diye ölçülür, akşam sahneleri de buna dahildir.
+
 ---
 
 ## Bir sonraki film için kontrol listesi
@@ -142,6 +156,10 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 - [ ] Hiçbir eşya karakterle iç içe değil, yakından bakıldı (36)
 - [ ] Tutulan her eşya elde, havada duran yok (37)
 - [ ] Karakter dışında çizgi film görünen eşya yok, gölgeler ışığın yönünde (39)
+- [ ] Klip saniyede 4 kareyle baştan sona görüldü, son kare tam boy incelendi (40, 41)
+- [ ] Altyazı şaka nesnesini, kep tabelayı kapatmıyor (42, 44)
+- [ ] Kaptan çıkan nesne ağzından çıkıyor (43)
+- [ ] Ses sonu kısılıyor, parlaklık ölçüldü (45)
 - [ ] Arka planda en az 3 küçük şaka yazısı
 
 Hedefler ölçülerden çıkardığım öneriler, kanalın kuralları değil. Tarzın ritmini ve ölçüsünü alıyoruz; karakterleri, hikâyeleri ve metinleri kopyalamıyoruz.

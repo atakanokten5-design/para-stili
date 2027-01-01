@@ -24,7 +24,7 @@ std::shared_ptr<World> kova2() { Stage s = kovaSet(-0.45, -0.45); auto &m = s.pe
   c->key({.t = 0.02, .dur = 0.16, .ease = "back", .face = "surprised", .pitch = 0.25, .lean = -11, .pop = 0.7}).key({.t = 0.8, .dur = 0.08, .talk = "off"}).key({.t = 1.0, .dur = 0.14, .face = "deadpan", .pitch = 0., .lean = -3});
   m->key({.t = 0.45, .dur = 0.1, .face = "nervous", .pitch = 0.2}).key({.t = 1.05, .dur = 0.12, .ease = "back", .face = "grin", .pitch = 0., .pop = 0.6}); kovaVer(s);
   for (int q = 0; q < 5; q++) { N moth = group(), l = esya("kelebek_kanat"), r = esya("kelebek_kanat"); const double f = -0.5 + q * 0.35; l->scl = {-1, 1, 1}; l->rot = euler(0, 0, -f); r->rot = euler(0, 0, f); moth->add(l); moth->add(r); moth->add(esya("kelebek_govde")); moth->scl = {1.35, 1.35, 1.35};   // kanat çırpma: beş duruş sırayla görünür
-    moth->pos = {0.06, 1.35, 0.12}; moth->rot = euler(0.7, 0, 0); kutuphane::elde(*s.w, moth); s.w->tick([=](double t, World&) { double u = clamp((t - 0.55) / 1.2); moth->visible = t > 0.55 && int(std::lround(2 + 2 * std::sin(t * 50))) == q; moth->pos = {0.06 + 0.1 * std::sin(u * 9), 0.62 + 1.45 * u, 0.12}; moth->rot = euler(0.7, 0, 0.3 * std::sin(u * 7)); }); }
+    moth->pos = {0.06, 1.35, 0.12}; moth->rot = euler(0.7, 0, 0); kutuphane::elde(*s.w, moth); s.w->tick([=](double t, World&) { double u = clamp((t - 0.55) / 1.2); moth->visible = t > 0.55 && int(std::lround(2 + 2 * std::sin(t * 50))) == q; moth->pos = {0.02 + 0.1 * std::sin(u * 9), 0.7 + 1.37 * u, 0.12}; const double b = 1.35 * clamp(0.3 + 3.2 * u); moth->scl = {b, b, b}; moth->rot = euler(0.7, 0, 0.3 * std::sin(u * 7)); }); }
   return s.go(near(0.12, 2.9)); }
 
 // 2 ---------------------------------------------------------------- Bir Şey Soracağım
@@ -32,7 +32,7 @@ Stage danismaSet() {
   Stage s = room("#e8a24a", "#3f7f6a", "#a8683a"); N g = group();
   hang(g, board("DANIŞMA", "", "#d8352a", "#fff4d8"), 1.3, 0.6, {-0.05, 2.72, -2.12}); for (double x : {-0.35, -0.05, 0.25}) g->add(mesh(coneGeo(0.09, 0.16, 3), surf("#d8352a"), {x, 2.27, -2.1}, euler(PI, 0, 0)));
   for (double y : {1.55, 2.05}) { g->add(esya("raf", {1.85, y, -2.02}, 1, {}, true)); for (int i = 0; i < 6; i++) g->add(esya("kavanoz", {1.2 + i * 0.26, y + 0.03, -1.98}, 1.05, euler(0, i, 0), true, {{"#e0503a", i % 3 == 0 ? "#3f8fc0" : i % 3 == 1 ? "#7fae3a" : "#e0503a"}})); }
-  hang(g, board("ÇAY 1 SORU", "TOST 2 SORU", "#2f4a3a", "#f7efcf"), 1.0, 0.6, {-1.7, 2.1, -2.12}); s.w->add(kutuphane::kur(g));
+  hang(g, board("ÇAY 1 SORU", "TOST 2 SORU", "#2f4a3a", "#f7efcf"), 0.95, 0.58, {-1.27, 2.78, -2.12}); s.w->add(kutuphane::kur(g));
   A m = s.who("max", {-0.05, 0, 0}), c = s.who("gus", {0.88, 0, 0.05}), k = s.who("leo", {-0.82, 0, -0.1}), i = s.who("ivy", {-1.74, 0, -0.25});
   m->key({.t = 0, .dur = 0, .face = "nervous", .pose = "stand", .yaw = -0.3, .sweat = 1}); k->key({.t = 0, .dur = 0, .face = "talk", .pose = "stand", .yaw = 0.6}); i->key({.t = 0, .dur = 0, .face = "glance", .pose = "stand", .yaw = 0.6}); c->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed", .yaw = -0.5, .talk = "shout"});
   hold(*s.w, i, esya("cay", {}, 1.6), false, [](double) { return vec3{0.36, 1.0, -0.25}; }, {-0.03, -0.0, 0});
@@ -95,7 +95,7 @@ std::shared_ptr<World> mintika2() { Stage s = mintikaSet(); s.people[1]->key({.t
 N sparkle(double r) { N g = group(); for (int i = 0; i < 2; i++) { g->add(mesh(coneGeo(r * 0.16, r, 4), surf("#ffffff", {.emit = 1.6, .local = true}), {i ? r * 0.5 : 0, i ? 0 : r * 0.5, 0}, euler(0, 0, i ? -PI / 2 : 0))); g->add(mesh(coneGeo(r * 0.16, r, 4), surf("#ffffff", {.emit = 1.6, .local = true}), {i ? -r * 0.5 : 0, i ? 0 : -r * 0.5, 0}, euler(0, 0, i ? PI / 2 : PI))); } return g; }
 N bot() { return esya("bot", {}, 1.2); }
 Stage botSet() {
-  Stage s = room("#a8c4e0", "#d8804a", "#c08850", "roomNight"); bunk(s, 1.40, -1.5, "#3f8f5a"); N g = group(); hang(g, board("BOT AYNA GİBİ", "AYNA NEREDE?", "#f4ecd6", "#2f4a8a"), 1.15, 0.64, {-0.55, 2.5, -2.12}); s.w->add(kutuphane::kur(g));
+  Stage s = room("#a8c4e0", "#d8804a", "#c08850", "roomNight"); bunk(s, 1.40, -1.5, "#3f8f5a"); N g = group(); hang(g, board("BOT AYNA GİBİ", "AYNA NEREDE?", "#f4ecd6", "#2f4a8a"), 1.15, 0.64, {-0.55, 2.76, -2.12}); s.w->add(kutuphane::kur(g));
   A k = s.who("leo", {-0.1, 0, 0}), m = s.who("max", {0.85, 0, -0.05}); face(s, 3); s.w->lamps = {{{0.2, 2.9, 1.6}, hex("#ffd8a0"), 2.2, 8}, {{-1.4, 2.6, 1.2}, hex("#ffd090"), 1.6, 6}};
   k->key({.t = 0, .dur = 0, .face = "smug", .pose = "stand", .yaw = -0.5, .talk = "calm"}); m->key({.t = 0, .dur = 0, .face = "glance", .pose = "stand", .yaw = -0.5}); return s;
 }

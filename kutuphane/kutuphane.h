@@ -30,7 +30,7 @@ inline N esya(const std::string& ad, vec3 yer = {}, double olcek = 1, quat donus
 // ------------------------------------------------------------------ GERÇEKÇİ KİP (ortam değişkeni GERCEK=1)
 // 1. geçiş: sahnedeki eşyaların yeri <PLAKA>/<çekim>.json dosyasına yazılır. 2. geçiş: sahne.py'nin Blender Cycles ile çizdiği arka plan ve eldeki eşyalar yüklenir.
 inline const bool GERCEK = std::getenv("GERCEK") != nullptr; inline const std::string PLAKA = std::getenv("PLAKA") ? std::getenv("PLAKA") : "plaka"; inline std::string CEKIM;
-struct Elde { N dugum; vec3 yer; quat donus; std::string json; }; inline std::vector<std::string> DURAN; inline std::vector<Elde> ELDE; inline int HAM = 0;
+struct Elde { N dugum; vec3 yer; quat donus; std::string json; double olcek = 1; }; inline std::vector<std::string> DURAN; inline std::vector<Elde> ELDE; inline int HAM = 0;
 inline void basla(const std::string& cekim) { CEKIM = cekim; DURAN.clear(); ELDE.clear(); HAM = 0; if (GERCEK) std::filesystem::create_directories(PLAKA); }
 inline std::string jm(const mat4& m) { std::ostringstream o; o.precision(9); o << "["; for (int i = 0; i < 16; i++) o << (i ? "," : "") << m.m[i]; o << "]"; return o.str(); }
 inline std::string jv(vec3 v) { std::ostringstream o; o.precision(9); o << "[" << v.x << "," << v.y << "," << v.z << "]"; return o.str(); }
@@ -43,7 +43,7 @@ inline void topla(const N& n, const mat4& ust, std::vector<std::string>& L) {
 /** Durağan takımı sahneye koyar: normal kipte bake, gerçekçi kipte listeye yazar. */
 inline N kur(const N& g) { if (!GERCEK) return bake(g); topla(g, mat4(), DURAN); return group(); }
 /** Hareketli ya da elde tutulan eşya: gerçekçi kipte yerini Blender'ın çizdiği resim alır, hareketi aynen izler. */
-inline void elde(World& w, const N& n) { if (!GERCEK) { w.add(n); return; } std::vector<std::string> L; topla(n, mat4(), L); std::string j = "["; for (size_t i = 0; i < L.size(); i++) j += (i ? "," : "") + L[i]; ELDE.push_back({n, n->pos, n->rot, j + "]"}); }
+inline void elde(World& w, const N& n) { if (!GERCEK) { w.add(n); return; } std::vector<std::string> L; topla(n, mat4(), L); std::string j = "["; for (size_t i = 0; i < L.size(); i++) j += (i ? "," : "") + L[i]; ELDE.push_back({n, n->pos, n->rot, j + "]", n->scl.x}); }
 inline std::vector<char> ikili(const std::string& f) { std::ifstream s(f, std::ios::binary); return {std::istreambuf_iterator<char>(s), {}}; }
 inline N kart(const std::string& kok, int sira) {   // kok.bin: int32 doku eni, boyu, ızgara eni, boyu; float xyz...; RGBA (önceden çarpılmış)
   auto B = ikili(kok + ".bin"); if (B.size() < 16) throw std::runtime_error("plaka yok: " + kok); const int* h = (const int*)B.data(); const int w = h[0], H = h[1], gx = h[2], gy = h[3]; const float* p = (const float*)(B.data() + 16); auto t = std::make_shared<Texture>(w, H); std::memcpy(t->c.px.data(), B.data() + 16 + size_t(gx) * gy * 12, size_t(w) * H * 4);
@@ -56,7 +56,7 @@ inline void bitir(World& w, const Camera& c, const std::vector<std::pair<std::st
   if (!GERCEK) return; std::ofstream o(PLAKA + "/" + CEKIM + ".json"); o.precision(9); auto q = c.rot; mat4 K = mat4::compose(c.pos, q, {1, 1, 1}); o << "{\"kamera\":" << jm(K) << ",\"fov\":" << c.fov << ",\"gunes\":" << jv(w.sunDir) << ",\"isik\":\"" << w.look.name << "\",\"lambalar\":["; for (size_t i = 0; i < w.lamps.size(); i++) { auto& l = w.lamps[i]; o << (i ? "," : "") << "{\"yer\":" << jv(l.at) << ",\"renk\":[" << l.col.r << "," << l.col.g << "," << l.col.b << "],\"k\":" << l.k << "}"; }
   o << "],\"kisiler\":["; for (size_t i = 0; i < kisiler.size(); i++) o << (i ? "," : "") << "{\"ad\":\"" << kisiler[i].first << "\",\"yer\":" << jv(kisiler[i].second) << "}"; o << "],\"duran\":["; for (size_t i = 0; i < DURAN.size(); i++) o << (i ? ",\n" : "") << DURAN[i]; o << "],\"elde\":["; for (size_t i = 0; i < ELDE.size(); i++) o << (i ? ",\n" : "") << ELDE[i].json; o << "]}"; o.close();
   w.look.ink = 0; w.look.lift = 0; w.look.haze = 0; w.look.mist = 0; w.look.bloom = 0.1; if (!std::filesystem::exists(PLAKA + "/" + CEKIM + ".bin")) return;
-  w.add(kart(PLAKA + "/" + CEKIM, -50)); for (size_t i = 0; i < ELDE.size(); i++) { N k = kart(PLAKA + "/" + CEKIM + "_e" + std::to_string(i), -20 + int(i)); w.add(k); Elde e = ELDE[i]; w.tick([=](double, World&) { k->visible = e.dugum->visible; k->local = mat4::compose(e.dugum->pos, e.dugum->rot * conj(e.donus), {1, 1, 1}) * mat4::compose(e.yer * -1.0, {}, {1, 1, 1}); }); }
+  w.add(kart(PLAKA + "/" + CEKIM, -50)); for (size_t i = 0; i < ELDE.size(); i++) { N k = kart(PLAKA + "/" + CEKIM + "_e" + std::to_string(i), -20 + int(i)); w.add(k); Elde e = ELDE[i]; w.tick([=](double, World&) { k->visible = e.dugum->visible; k->local = mat4::compose(e.dugum->pos, e.dugum->rot * conj(e.donus), vec3{1, 1, 1} * (e.dugum->scl.x / e.olcek)) * mat4::compose(e.yer * -1.0, {}, {1, 1, 1}); }); }
 }
 /** Rengi k kadar açar (k > 1) ya da koyultur (k < 1). */
 inline std::string ton(const std::string& h, double k) { char b[8]; int v[3]; for (int i = 0; i < 3; i++) v[i] = std::clamp((int)std::lround(std::stoi(h.substr(1 + i * 2, 2), nullptr, 16) * k), 0, 255); std::snprintf(b, 8, "#%02x%02x%02x", v[0], v[1], v[2]); return b; }

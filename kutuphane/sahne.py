@@ -8,7 +8,7 @@ CV = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))); CI = CV.
 mm = lambda a: Matrix([[a[c * 4 + r] for c in range(4)] for r in range(4)]); pt = lambda p: V((p[0], -p[2], p[1]))
 # ışık: güneş (rengi, gücü, motor yönü), gök (üst, ufuk, güç), pozlama
 ISIK = {"cityDay": ((1, .9, .76), 4.2, (.55, .75, .6), (.16, .36, .78), (.62, .74, .88), .95, .85), "country": ((1, .9, .74), 4.2, (-.5, .8, .75), (.15, .36, .8), (.6, .75, .9), .95, .8), "avenueDay": ((1, .92, .8), 4., (-.7, .85, .5), (.16, .38, .8), (.66, .76, .88), 1., .75),
-        "taxiDay": ((1, .68, .38), 4.6, (-.75, .42, .62), (.24, .4, .7), (.95, .72, .5), .8, .8), "dawn": ((1, .66, .42), 2.8, (.85, .32, .55), (.3, .42, .66), (.95, .72, .58), .8, 1.2), "dusk": ((1, .5, .3), 1.9, (-.9, .28, .5), (.16, .2, .46), (.9, .5, .42), .6, 1.1),
+        "taxiDay": ((1, .68, .38), 4.6, (-.75, .42, .62), (.24, .4, .7), (.95, .72, .5), .8, .8), "dawn": ((1, .66, .42), 2.8, (.85, .32, .55), (.3, .42, .66), (.95, .72, .58), .8, 1.2), "dusk": ((1, .5, .3), 1.9, (-.9, .28, .5), (.16, .2, .46), (.9, .5, .42), .6, 1.65),
         "office": ((1, .93, .84), 0, (.3, .8, .6), (.75, .82, .95), (.95, .93, .9), .42, .42), "roomNight": ((1, .8, .6), 0, (.3, .8, .6), (.25, .33, .6), (.4, .42, .6), .22, .9), "gece": ((.55, .68, 1), .5, (-.6, .7, .5), (.01, .018, .05), (.05, .06, .12), .9, .9)}
 def gok(w, c1, c2, k, bulut):
     w.use_nodes = True; t = w.node_tree; t.nodes.clear(); n = Nd.__new__(Nd); n.t = t; o = n.n("OutputWorld"); b = n.n("Background"); n.l(b.outputs[0], o.inputs[0]); tc = n.n("TexCoord").outputs["Generated"]; sx = n.n("SeparateXYZ"); n.l(tc, sx.inputs[0]); z = sx.outputs[2]; col = n.mix(n.rng(z, -.02, .55), (*c2, 1), (*c1, 1))
@@ -41,6 +41,11 @@ def golge_kisi(k, C):
 def yaz(f, img, grid, gx, gy):
     a = np.asarray(img.convert("RGBA"), np.uint16).copy(); a[..., :3] = (a[..., :3] * a[..., 3:] + 127) // 255; a = a.astype(np.uint8); (P / f).write_bytes(struct.pack("<4i", a.shape[1], a.shape[0], gx, gy) + np.asarray(grid, np.float32).tobytes() + a.tobytes())
 def motora(p): return (p.x, p.z, -p.y)
+def yumusat(GR, K_, gx, gy, s=6):
+    """Derinlik ızgarasını yumuşatır: kamera ilerlerken eşya kenarları (lamba, dal) tırtıklanmaz. 1/derinlik üzerinden yapılır, düz zemin ve duvar bozulmaz."""
+    from mathutils import Matrix as M_; a = np.array(GR, np.float64); p = np.stack([a[:, 0], -a[:, 2], a[:, 1]], 1); e = np.array(K_.translation); f = -np.array(K_.to_3x3())[:, 2]; v = p - e; z = v @ f; q = (1 / z).reshape(gy, gx); k = np.exp(-.5 * (np.arange(-3 * s, 3 * s + 1) / s) ** 2); k /= k.sum(); w = 3 * s
+    for ax in (0, 1): d = np.pad(q, [(w, w) if i == ax else (0, 0) for i in (0, 1)], mode="reflect", reflect_type="odd"); q = np.apply_along_axis(lambda r: np.convolve(r, k, "valid"), ax, d)
+    q = np.maximum(q, 1 / 60.).reshape(-1); n = e + v / z[:, None] / q[:, None]; return [(x, zz, -y) for x, y, zz in n.tolist()]
 BV = {}
 def bvh(me):
     from mathutils.bvhtree import BVHTree
@@ -79,6 +84,7 @@ def cek(ad):
                 h = b_.ray_cast(mi @ eye, mi.to_3x3() @ d)[0]
                 if h and (l := ((w_ := m_ @ h) - eye).length) < en: en, yer = l, w_
             GR.append(motora(yer))
+    GR = yumusat(GR, K_, gx, gy)
     tk('derinlik'); EL = []
     for e in J["elde"]: EL.append([koy(d, 900 + i) for i, d in enumerate(e)])
     for L in EL: [gizle(o) for o in L]

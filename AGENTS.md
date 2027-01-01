@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Yeni bölüm ve filmlerin stili artık cartoon-shorts skill'i + `kutuphane/` (kullanıcı, 2027-01-01: "tüm görevleri bu skille göre uygula").** `OTOMASYON.md` "Video stili" bölümünü uygula. Skill'in dosyaları bu depoya konmaz (lisans). Aşağıdaki stil notu ve `cizgi-hikaye` yalnız eski videoları düzeltmek içindir.
+
 **Varsayılan video stili artık `cizgi-hikaye` (kullanıcı, 2027-01-01: "bu skilli para stili yerine kur").** Yeni bir çizgi
 film / animasyonlu kısa video isteğinde `.claude/skills/cizgi-hikaye/SKILL.md` dosyasını oku ve onu uygula: dikey
 1080x1920, düz 2B fasulye kafalı karakter kartları, boyalı ve mürekkep çizgili 3B dünya, kullanıcının seslendirmesine
