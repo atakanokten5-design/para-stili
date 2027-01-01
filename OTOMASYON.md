@@ -1,8 +1,8 @@
 # Günlük skeç filmleri (cartoon-shorts + gerçekçi dünya)
 
 Kullanıcının skeç videoları cartoon-shorts skill'i ve `kutuphane/` ile yapılır. İki seri var, her biri
-zamanlanmış görevlerle önceden stoğa bölüm çeker (7c): Çizgi Evren'in "İlk Gün" serisi (`kanallar/ilk-gun.md`, yayın 13:00) ve Şafak
-Sayar (`kanallar/safak-sayar.md`, yayın 11:00). Profilde sesler, karakterler, setler ve teslim yazar. Profil bu dosyayla çelişirse profil geçerlidir.
+zamanlanmış görevlerle önceden stoğa bölüm çeker (7c): Çizgi Evren'in "İlk Gün" serisi (`kanallar/ilk-gun.md`, yayın 19:00) ve Şafak
+Sayar (`kanallar/safak-sayar.md`, yayın 13:00). Profilde sesler, karakterler, setler ve teslim yazar. Profil bu dosyayla çelişirse profil geçerlidir.
 
 Önce aşağıdaki "Video stili" bölümünü oku.
 
@@ -216,8 +216,8 @@ verisi henüz yetmiyor, hepsi aynı saatte paylaşıldı):
 | seri | hesaplar | saat |
 |---|---|---|
 | Para filmleri | Çizgi Evren (YouTube, Instagram, TikTok) | 09:00 |
-| İlk Gün | Çizgi Evren (YouTube, Instagram, TikTok) | 13:00 |
-| Şafak Sayar | Şafak Sayar (YouTube, Instagram, TikTok) | 11:00 |
+| İlk Gün | Çizgi Evren (YouTube, Instagram, TikTok) | 19:00 |
+| Şafak Sayar | Şafak Sayar (YouTube, Instagram, TikTok) | 13:00 |
 
 Aynı hesapta iki paylaşım arası en az 4 saat. vidIQ'nun ücretsiz planı YouTube'a günde 3 yükleme izin verir; TikTok'ta da
 bir limit var. Bir hedef limit yüzünden reddedilirse başka araca geçme, raporla.

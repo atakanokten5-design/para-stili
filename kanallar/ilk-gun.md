@@ -4,7 +4,7 @@ Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız "İlk Gün" serisine öz
 
 - **Stil (kullanıcı, 2027-01-01): cartoon-shorts + gerçekçi dünya.** OTOMASYON.md "Video stili" bölümü uygulanır. Bu dosyadaki `spec`, `hangTag`, `paralel.sh`, `dikey.py`, `web/roman.js` ve eski set notları yalnız eski bölümler içindir.
 
-- Stok modu (kullanıcı, 2027-01-01; OTOMASYON.md 7c): bölümler önceden üretilir, her biri kendi gününe Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile **13:00**'e zamanlanır. Biçim OTOMASYON.md 7: tam ekran dikey, merak kesiti, hızlı akış; örnek `stories/ilk-gun-asci-hizli`.
+- Stok modu (kullanıcı, 2027-01-01; OTOMASYON.md 7c): bölümler önceden üretilir, her biri kendi gününe Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile **19:00**'e zamanlanır. Biçim OTOMASYON.md 7: tam ekran dikey, merak kesiti, hızlı akış; örnek `stories/ilk-gun-asci-hizli`.
   Kullanıcı otomatik yayını onayladı. Meslek izleyici yorumlarından seçilir (zamanlanmış görevin istemi).
 - Süre 45–55 sn (dikey Shorts), metin ~110–135 kelime. Kullanıcı 14.12.2026: uzun bölümler sonuna kadar izlenmiyor (Kurye 63 sn, sonuna kadar izleyen %0,5). Render'ı 4 parçaya bölüp paralel çalıştır. Fon müziği zorunlu (OTOMASYON.md 6), döngülü son yapılabiliyorsa (OTOMASYON.md 7).
 - Ses bütçesi günde en fazla 500 kredi.
@@ -54,10 +54,10 @@ bir kahraman nesne (Atakan'ın tuhaf hareketinin nesnesi). Sette mesleği anlata
 - `vidiq_social_post_draft_create` ile tek taslak. Ortak metin: bölümü anlatan tek kısa cümle ve alt satırda
   "Atakan'ın sıradaki ilk günü hangi meslek olsun?" (yorumdan meslek seçimi buna bağlı). Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi. Konuşma dilinde 1 kısa cümle. Hashtag yok
   (#shorts, #reels dahil), YouTube etiketi (tags) yok, emoji yok. Yapay zekâ kokan kalıp yok: "inanılmaz", "işte",
-  "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama. Üç hedef de **aynı saatte, bölümün günü 13:00** (Europe/Istanbul, +03:00; gün: OTOMASYON.md 7c):
-  - INSTAGRAM: <gün> 13:00
-  - TIKTOK: <gün> 13:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
-  - YOUTUBE: <gün> 13:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek>` (≤100 karakter),
+  "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama. Üç hedef de **aynı saatte, bölümün günü 19:00** (Europe/Istanbul, +03:00; gün: OTOMASYON.md 7c):
+  - INSTAGRAM: <gün> 19:00
+  - TIKTOK: <gün> 19:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
+  - YOUTUBE: <gün> 19:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek>` (≤100 karakter),
     tags verme
 - Taslak hazırsa `vidiq_social_post_publish`. O gün için Çizgi Evren'de zaten bir İlk Gün varsa sonraki boş güne koy. Bir hedef reddedilirse sebebini
   düzeltmeyi dene; düzelmezse kalanları yayınla ve raporla.

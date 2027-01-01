@@ -5,7 +5,7 @@ Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız Şafak Sayar'a özgü ol
 - **Stil (kullanıcı, 2027-01-01): cartoon-shorts + gerçekçi dünya.** OTOMASYON.md "Video stili" bölümü uygulanır. Bu dosyadaki `spec`, `hangTag`, `paralel.sh`, `dikey.py`, `web/roman.js` ve eski set notları yalnız eski bölümler içindir.
 
 - Stok modu (kullanıcı, 2027-01-01; OTOMASYON.md 7c): zamanlanmış görev ("Şafak Sayar günlük bölüm") bölümleri önceden
-  üretir, her birini kendi gününün **11:00**'ine Şafak Sayar hesaplarında **sormadan** planlar (kullanıcı 14.12.2026'da
+  üretir, her birini kendi gününün **13:00**'üne Şafak Sayar hesaplarında **sormadan** planlar (kullanıcı 14.12.2026'da
   sormadan paylaşımı istedi). Biçim OTOMASYON.md 7: tam ekran dikey, merak kesiti, hızlı akış. Şafak Sayar videoları Çizgi Evren
   hesaplarına asla gitmez.
 - Süre 45–55 sn (dikey Shorts), metin ~110–135 kelime. Kullanıcı 15.12.2026: "izleyici kaydırmayıp videomuzu izlesin";
@@ -97,15 +97,15 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
   barındırmadır: vidIQ'da taslak açma, vidIQ ile paylaşma (vidIQ'daki hesaplar Çizgi Evren'in).
 - Windsor `get_connectors` ile hesapları doğrula. Beklenen: Instagram `17841457690325708` (safaksayar5), YouTube `201484`
   (safaksayar055), TikTok `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`. Başka hesap kullanma.
-- Bölümün günü OTOMASYON.md 7c'ye göre: planlı son Şafak Sayar bölümünden sonraki ilk gün, saat 11:00 (+03:00). Planlı
+- Bölümün günü OTOMASYON.md 7c'ye göre: planlı son Şafak Sayar bölümünden sonraki ilk gün, saat 13:00 (+03:00). Planlı
   bölümlerin listesi bu dosyanın "Yapılan bölümler" tablosunda (paylaşım sütunu).
 - Ortak metin: bölümün durumunu anlatan tek kısa cümle. Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi. Konuşma dilinde 1 kısa cümle. Hashtag yok
   (#shorts, #reels dahil), YouTube etiketi (tags) yok, emoji yok. Yapay zekâ kokan kalıp yok: "inanılmaz", "işte",
   "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama.
   - YOUTUBE: hemen `youtube_upload_video` (account 201484, video_url, title `Şafak Sayar: <Bölüm>` ≤100 karakter,
     description = ortak metin, tags verme, category_id "23", made_for_kids false, privacy_status "private",
-    publish_at `<gün>T11:00:00+03:00`). YouTube o saatte herkese açar.
-  - INSTAGRAM ve TIKTOK Windsor'da ileri tarihe planlanamaz: `mcp__claude-code-remote__send_later` ile `<gün>T11:00:00[Europe/Istanbul]`
+    publish_at `<gün>T13:00:00+03:00`). YouTube o saatte herkese açar.
+  - INSTAGRAM ve TIKTOK Windsor'da ileri tarihe planlanamaz: `mcp__claude-code-remote__send_later` ile `<gün>T13:00:00[Europe/Istanbul]`
     için bir hatırlatma kur. Mesajı kendi başına yeterli yaz: videoUrl, ortak metin, hesap id'leri ve şu adımlar:
     Instagram `instagram_create_video_post` (account 17841457690325708, video_url, caption, share_to_feed true); TikTok bir kez
     `tiktok_organic_create_video_post` (account `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`, caption, video_url), reddederse
