@@ -1,0 +1,107 @@
+# Gerçekçi sahne: motorun yazdığı <plaka>/<çekim>.json dosyasını Cycles ile çizer.
+#   python sahne.py <plaka klasörü> <çekim> [<çekim>...] [--hizli]
+# Çıktı: <çekim>.png/.bin (arka plan + derinlik ızgarası) ve <çekim>_e0.bin ... (eldeki eşyalar, saydam zeminli)
+import sys, json, time, pathlib, struct; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from gercek import *
+import numpy as np; from PIL import Image
+P = pathlib.Path(sys.argv[1]); HIZLI = "--hizli" in sys.argv; SHOTS = [a for a in sys.argv[2:] if a[0] != "-"]; W, H = (480, 853) if HIZLI else (1120, 1991); SPP = 14 if HIZLI else 28; PAY = 3.
+CV = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))); CI = CV.inverted()     # motor (y yukarı) -> Blender (z yukarı)
+mm = lambda a: Matrix([[a[c * 4 + r] for c in range(4)] for r in range(4)]); pt = lambda p: V((p[0], -p[2], p[1]))
+# ışık: güneş (rengi, gücü, motor yönü), gök (üst, ufuk, güç), pozlama
+ISIK = {"cityDay": ((1, .9, .76), 4.2, (.55, .75, .6), (.16, .36, .78), (.62, .74, .88), .95, .85), "country": ((1, .9, .74), 4.2, (-.5, .8, .75), (.15, .36, .8), (.6, .75, .9), .95, .8), "avenueDay": ((1, .92, .8), 4., (-.7, .85, .5), (.16, .38, .8), (.66, .76, .88), 1., .75),
+        "taxiDay": ((1, .68, .38), 4.6, (-.75, .42, .62), (.24, .4, .7), (.95, .72, .5), .8, .8), "dawn": ((1, .66, .42), 2.8, (.85, .32, .55), (.3, .42, .66), (.95, .72, .58), .8, 1.2), "dusk": ((1, .5, .3), 1.9, (-.9, .28, .5), (.16, .2, .46), (.9, .5, .42), .6, 1.1),
+        "office": ((1, .93, .84), 0, (.3, .8, .6), (.75, .82, .95), (.95, .93, .9), .42, .42), "roomNight": ((1, .8, .6), 0, (.3, .8, .6), (.25, .33, .6), (.4, .42, .6), .22, .9), "gece": ((.55, .68, 1), .5, (-.6, .7, .5), (.01, .018, .05), (.05, .06, .12), .9, .9)}
+def gok(w, c1, c2, k, bulut):
+    w.use_nodes = True; t = w.node_tree; t.nodes.clear(); n = Nd.__new__(Nd); n.t = t; o = n.n("OutputWorld"); b = n.n("Background"); n.l(b.outputs[0], o.inputs[0]); tc = n.n("TexCoord").outputs["Generated"]; sx = n.n("SeparateXYZ"); n.l(tc, sx.inputs[0]); z = sx.outputs[2]; col = n.mix(n.rng(z, -.02, .55), (*c2, 1), (*c1, 1))
+    mp = n.n("Mapping"); n.l(tc, mp.inputs[0]); mp.inputs["Scale"].default_value = (1, 1, 2.6); f = n.noise(mp.outputs[0], 3.1, 9, .58, .35); cl = n.m("MULTIPLY", n.rng(f, .5, .72), n.rng(z, .03, .25)); sh = n.rng(n.noise(mp.outputs[0], 6, 6), .3, .7, .8, 1.08); wh = n.mix(.35, (1, 1, 1, 1), (*c2, 1)); n.l(n.mix(n.m("MULTIPLY", cl, bulut), col, wh), b.inputs[0]); b.inputs[1].default_value = k
+def light(ty, name, loc, e, col, **p): L = bpy.data.lights.new(name, ty); L.energy = e; L.color = col; [setattr(L, a, v) for a, v in p.items()]; o = bpy.data.objects.new(name, L); o.location = loc; bpy.context.scene.collection.objects.link(o); return o
+def aim(o, at): o.rotation_euler = (V(at) - o.location).to_track_quat("-Z", "Y").to_euler()
+def resim_mat(f):
+    k = "r" + f
+    if k not in MC:
+        m = bpy.data.materials.new(k); n = Nd(m); t = n.n("TexImage", image=bpy.data.images.load(str(P / f)), interpolation="Cubic"); n.l(n.n("TexCoord").outputs["UV"], t.inputs[0]); v = n.co(False); a, b = n.noise(v, 9, 8, .68), n.noise(n.co(False, (4, 1, 1)), 14, 7, .7); hs = n.n("HueSaturation"); n.l(t.outputs[0], hs.inputs["Color"]); hs.inputs["Saturation"].default_value = 1.18; hs.inputs["Value"].default_value = .74
+        col = n.mix(n.rng(a, .56, .78, 0, .4), hs.outputs[0], (.16, .12, .08, 1)); col = n.mix(n.rng(n.m("ADD", n.m("MULTIPLY", a, .5), n.m("MULTIPLY", b, .5)), .635, .65), col, (.3, .23, .16, 1)); n.set(col=n.mix(n.ao(.05, .2, .8), (.05, .035, .025, 1), col), rough=n.rng(a, .3, .7, .42, .68), normal=n.bump(b, .25, .002)); hafif(m, (.5, .42, .34, 1)); MC[k] = m
+    return MC[k]
+def ham(d, i):
+    a = np.array(d["v"], np.float32).reshape(-1, 5); me = bpy.data.meshes.new(f"ham{i}"); me.from_pydata([(p[0], -p[2], p[1]) for p in a], [], [tuple(d["i"][k:k + 3]) for k in range(0, len(d["i"]), 3)]); u = me.uv_layers.new(); [setattr(u.data[l.index], "uv", (a[l.vertex_index][3], a[l.vertex_index][4])) for l in me.loops]
+    for nm, ty in (("tane", "FLOAT_VECTOR"), ("rast", "FLOAT")): me.attributes.new(nm, ty, "POINT")
+    if "resim" in d: me.materials.append(resim_mat(d["resim"]))
+    else: h = "#" + "".join("%02x" % int(round(255 * (1.055 * max(c, 0) ** (1 / 2.4) - .055 if c > .0031 else c * 12.92))) for c in d["renk"]); c = d["renk"]; sari = c[0] > .7 and c[1] > .4 and c[2] < .1; me.materials.append(special(("taze" if len(a) < 30 else "plastik") if sari else "kumas", "#e0a818" if sari else h))
+    return bpy.data.objects.new(me.name, me)
+def koy(d, i, ust=None):
+    M_ = CV @ mm(d["M"]) @ CI
+    if "ham" in d: o = ham(d, i); o.matrix_world = M_; bpy.context.scene.collection.objects.link(o); return o
+    return yerlestir(kur(d["esya"], d["boya"]), M_)
+def gizle(o, goster=False): o.visible_camera = goster; return o
+def golge_kisi(k, C):
+    """Karakterin gölgesini ve yansıyan rengini veren, kameraya görünmeyen beden."""
+    at = pt(k["yer"]); s = .94 if k["ad"] == "gus" else 1.; cl, sk, dk = special("kumas", "#5f6a38"), special("duvarboya", "#e8e2d8"), special("lastik", "#2a2624"); L = []
+    for (r, z, sc, m) in ((.17, .88, (1, .62, 1.72), cl), (.285, 1.42, (1, .85, .98), sk), (.30, 1.62, (1, .9, .42), cl)): PARTS.clear(); G["ball"](r * s, at + V((0, 0, z * s)), m, sc); L += PARTS
+    for q in (-1, 1): PARTS.clear(); G["tube"]([at + V((q * .07, 0, 0)), at + V((q * .075, 0, .68 * s))], .02, dk, 8, smooth=False); G["ball"](.026, at + V((q * .085, -.02, .03)), dk, (1.5, 1.6, .4)); L += PARTS
+    PARTS.clear(); [gizle(o) for o in L]; return L
+def yaz(f, img, grid, gx, gy):
+    a = np.asarray(img.convert("RGBA"), np.uint16).copy(); a[..., :3] = (a[..., :3] * a[..., 3:] + 127) // 255; a = a.astype(np.uint8); (P / f).write_bytes(struct.pack("<4i", a.shape[1], a.shape[0], gx, gy) + np.asarray(grid, np.float32).tobytes() + a.tobytes())
+def motora(p): return (p.x, p.z, -p.y)
+BV = {}
+def bvh(me):
+    from mathutils.bvhtree import BVHTree
+    if me.name not in BV: n = len(me.vertices); a = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", a); me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", t); BV[me.name] = BVHTree.FromPolygons(a.reshape(-1, 3).tolist(), t.reshape(-1, 3).tolist(), all_triangles=True)
+    return BV[me.name]
+def cek(ad):
+    t0 = time.time(); tk = lambda a: print('   ', ad, a, round(time.time() - t0, 1), flush=True); J = json.loads((P / f"{ad}.json").read_text()); s = bpy.context.scene
+    for o in list(s.collection.objects): bpy.data.objects.remove(o)
+    s = motor(W, H, SPP, .04); s.render.use_persistent_data = True; dis = any(d.get("esya") == "kisla" for d in J["duran"]); gece = J["isik"] in ("night", "street") and dis; sun, se, sd, c1, c2, sk, ex = ISIK["gece" if gece else J["isik"]]; s.view_settings.exposure = ex
+    w = s.world or bpy.data.worlds.new("w"); s.world = w; gok(w, c1, c2, sk, .85 if dis and not gece else 0)
+    KO = [(d, koy(d, i)) for i, d in enumerate(J["duran"])]
+    if dis:
+        r = random.Random(3); PARTS.clear(); G["rbox"]((120, 90, .1), (0, 20, -.16), special("toprak", "#5a4a30"), 0); L = list(PARTS); PARTS.clear(); lf = [dusen(i) for i in range(4)]
+        for i in range(70): x, y = r.uniform(-6, 6), r.uniform(.6, 7); o = bpy.data.objects.new("yaprak", r.choice(lf)); o.matrix_world = Matrix.Translation((x, y, .006)) @ Euler((r.uniform(-.25, .25), r.uniform(-.25, .25), r.uniform(0, 6))).to_matrix().to_4x4() @ Matrix.Scale(r.uniform(.7, 1.2), 4); s.collection.objects.link(o)
+    if se: o = light("SUN", "gunes", (0, 0, 9), se, sun, angle=.018); o.rotation_euler = pt(sd).to_track_quat("Z", "Y").to_euler()
+    if not dis:
+        g = J["isik"] == "roomNight"; o = light("AREA", "pencere", (-3.4, -3.4, 4.2), 60 if g else 420, (.55, .66, 1) if g else (1, .95, .88), size=.7); aim(o, (.2, .6, .9)); o = light("AREA", "dolgu", (3.2, -4.6, 2.6), 60 if g else 90, (1, .78, .55) if g else (.8, .88, 1), size=3.); aim(o, (0, .8, 1)); light("POINT", "ampul", (.35, 1.3, 3.4), 150 if g else 50, (1, .74, .45), shadow_soft_size=.1)
+    if J["isik"] == "dusk" or gece:
+        for x in (-5.6, 3.55): light("POINT", "sokak", (x, 6.2, 3.27), 130, (1, .68, .36), shadow_soft_size=.12)
+        light("POINT", "kapi", (1.04, 6.9, 2.5), 60, (1, .68, .36), shadow_soft_size=.1)
+    if gece:
+        for l in J["lambalar"]: light("POINT", "lamba", pt(l["yer"]), 38 * l["k"], l["renk"][:3], shadow_soft_size=.07)
+    if gece: o = light("AREA", "projektor", (-2.5, -5, 4.2), 340, (1, .84, .62), size=1.2); aim(o, (0, .5, .9))
+    K_ = CV @ mm(J["kamera"]); kd = bpy.data.cameras.new("k"); kd.sensor_fit = "VERTICAL"; kd.angle_y = math.radians(J["fov"] + PAY); kd.clip_end = 400; kd.clip_start = .05; kam = bpy.data.objects.new("k", kd); kam.matrix_world = K_; s.collection.objects.link(kam); s.camera = kam; kd.dof.use_dof = True; kd.dof.focus_distance = -K_.translation.y + .1; kd.dof.aperture_fstop = 1.6
+    tk('kuruldu')
+    # derinlik ızgarası (gölge bedenleri ve eldeki eşyalar yokken)
+    bpy.context.view_layer.update(); gx, gy = 181, 321; ty = math.tan(kd.angle_y / 2); tx = ty * W / H; R3 = K_.to_3x3(); eye = K_.translation; GR = []; T_ = []
+    for d, o in KO:
+        if d.get("esya") in ("agac", "cimen", "kenar_tasi"): continue
+        q = o.instance_collection.objects[-1] if o.type == "EMPTY" else o; T_.append((bvh(q.data), o.matrix_world.copy(), o.matrix_world.inverted()))
+    for j in range(gy):
+        for i in range(gx):
+            d = (R3 @ V(((2 * i / (gx - 1) - 1) * tx, (1 - 2 * j / (gy - 1)) * ty, -1))).normalized(); en, yer = 60., eye + d * 60
+            if d.z < -1e-4 and (zd := -eye.z / d.z) < en: en, yer = zd, eye + d * zd
+            for b_, m_, mi in T_:
+                h = b_.ray_cast(mi @ eye, mi.to_3x3() @ d)[0]
+                if h and (l := ((w_ := m_ @ h) - eye).length) < en: en, yer = l, w_
+            GR.append(motora(yer))
+    tk('derinlik'); EL = []
+    for e in J["elde"]: EL.append([koy(d, 900 + i) for i, d in enumerate(e)])
+    for L in EL: [gizle(o) for o in L]
+    if len(EL) > 2:     # kelebeğin beş duruşundan biri gölge atsın, kalanı atmasın
+        for L in EL[-4:]: [setattr(o, "visible_shadow", False) for o in L]
+    for k in J["kisiler"]: golge_kisi(k, s)
+    s.render.film_transparent = False; f = P / f"{ad}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); yaz(f"{ad}.bin", Image.open(f), GR, gx, gy); t1 = time.time()
+    # eldeki eşyalar tek tek, aynı ışıkta
+    hep = [o for o in s.collection.objects if o.type in ("MESH", "EMPTY")]; [gizle(o) for o in hep]; s.render.film_transparent = True; iv = K_.inverted(); s.cycles.samples = SPP * 2
+    for n, L in enumerate(EL):
+        bpy.context.view_layer.update(); pts = []
+        for o in L:
+            for q in (o.instance_collection.objects if o.type == "EMPTY" else [o]): mw = o.matrix_world @ (q.matrix_world if o.type == "EMPTY" else Matrix()); pts += [iv @ (mw @ V(c)) for c in q.bound_box]
+        u = [(-p.x / p.z / tx + 1) / 2 for p in pts]; v = [(-p.y / p.z / ty + 1) / 2 for p in pts]; m_ = .012; u0, u1, v0, v1 = max(0, min(u) - m_), min(1, max(u) + m_), max(0, min(v) - m_), min(1, max(v) + m_)
+        if u1 - u0 < .01 or v1 - v0 < .01: u0, u1, v0, v1 = .4, .6, .4, .6
+        [gizle(o, True) for o in L]; s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = u0, u1, v0, v1; s.render.resolution_percentage = 100 if HIZLI else 140; f = P / f"{ad}_e{n}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); [gizle(o) for o in L]; im = Image.open(f)
+        pw, ph = round(W * s.render.resolution_percentage / 100), round(H * s.render.resolution_percentage / 100); a0, b0 = int(u0 * pw) / pw, int(v0 * ph) / ph; a1, b1 = a0 + im.width / pw, b0 + im.height / ph; z = -(iv @ (CV @ V(json.loads(json.dumps(J["elde"][n][0]["M"]))[12:15]).to_4d()).to_3d()).z
+        yaz(f"{ad}_e{n}.bin", im, [motora(K_ @ V(((2 * a - 1) * tx * z, (2 * b - 1) * ty * z, -z))) for b in (b1, b0) for a in (a0, a1)], 2, 2)
+    s.render.use_border = s.render.use_crop_to_border = False; s.render.resolution_percentage = 100; print("PLAKA", ad, "plan", round(t1 - t0), "sn, toplam", round(time.time() - t0), "sn", flush=True)
+def dusen(i):
+    r = random.Random(i); vs, fs, ra = [], [], []; leaf(vs, fs, ra, V((0, 0, .004)), V((0, 1, .05)).normalized(), V((.2, 0, 1)).normalized(), .09, .05, r); return raw(f"dusen{i}", vs, fs, special("yaprak", ("#a8742c", "#8a5a24", "#b8902f", "#6f6a2c")[i]), ra)
+temiz(); bpy.context.scene.world = None
+for a in SHOTS:      # önce bütün eşyalar boş sahnede kurulur (dolu sahnede kurmak çok yavaş)
+    J = json.loads((P / f"{a}.json").read_text()); [kur(d["esya"], d["boya"]) for d in J["duran"] + [d for e in J["elde"] for d in e] if "esya" in d]
+print("KURULUM", flush=True)
+for a in SHOTS: cek(a)

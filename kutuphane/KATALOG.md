@@ -1,0 +1,73 @@
+# Eşya ve sahne kütüphanesi
+
+Her şey bir kez yapılır, sonra buradan çağrılır. Eşyalar Blender 4.0 ile modellendi.
+
+## Gerçekçi görünüm (bütün yeni videolarda bu kullanılır)
+Eşyalar `gercek.py` içinde gerçek malzeme ve ayrıntı alır, `sahne.py` her çekimi Blender Cycles ile çizer. Karakterler çizgi kalır, gölgeleri gerçek ışıkla yere düşer.
+1. Sahnede `bake(...)` yerine `kutuphane::kur(...)`, hareketli eşyada `w.add(...)` yerine `kutuphane::elde(w, eşya)` kullan; `hold` bunu kendi yapar. Çekimleri `joinShots` içine `kutuphane::basla(ad)` ile ekle (örnek: `ornek/onlar.cpp`).
+2. `GERCEK=1 PLAKA=<klasör>` ile bir kez `stills` al: her çekimin eşya listesi `<klasör>/<çekim>.json` olur.
+3. `python sahne.py <klasör> <çekim>... [--hizli]` arka planı ve eldeki eşyaları çizer (`--hizli` taslak).
+4. Aynı değişkenlerle videoyu çiz. Kamera, eşya ya da yer değişirse 2 ve 3 yinelenir.
+
+Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyanın malzemeleri `gercek.py` içindeki `T` tablosuna yazılır. Gerçekçi Blender dosyaları `blend_gercek/`, önizlemeler `onizleme/gercek/` içinde.
+
+## Yeni sahnede kullanım
+1. Sahne dosyasının başına: `#include "../kutuphane/ortak.h"` (üniformalar, avlu, oda, tabela, `hold`, çakışma denetimi hepsi içinde)
+2. Durağan eşya: `g->add(esya("kazan", {x, y, z}, 0.95, {}, true));`
+3. Elde tutulan eşya: `hold(*s.w, kisi, esya("kova"), false, [](double) { return vec3{0.5, 0.5, -0.25}; }, {0, 0.34, 0});` Sondaki değer tutma noktası.
+4. Renk değiştirme: `esya("ranza", yer, 1, {}, true, {{"#cc3426", "#3f8f5a"}})`
+
+## Eşyalar
+| Ad | Nedir | Köken ve ölçü | Tutma noktası |
+|---|---|---|---|
+| kova | metal kova, ahşap saplı | ortası, 39 cm çap | {0, 0.34, 0} |
+| cam | çam ağacı, 4,9 m | dibi | gövde yarıçapı 10 cm |
+| agac | yapraklı ağaç, 4,2 m | dibi | |
+| kozalak | çam kozalağı | ortası | |
+| bot | bağcıklı asker botu, burnu +z | tabanın üstü | {0.06, -0.03, 0} |
+| valiz | deri kayışlı valiz | ortası | {0, 0.26, 0} |
+| takvim | yaprakları koparılmış takvim, yazısı ayrıca `decal` | ortası | {0.14, -0.2, 0.03} |
+| pano | kıskaçlı yazı altlığı, kalemli | ortası | {0.08, -0.16, 0.03} |
+| cetvel | 62 cm cetvel | ortası | {0.08, -0.2, 0} |
+| tabak | pilav ve kuru fasulye | ortası | {0.08, -0.01, 0} |
+| saat | çalar saat, 05.30 | ortası | {0.15, -0.03, 0} |
+| ranza | iki katlı, yataklı ve merdivenli, 2 m | dibi | |
+| fener | el feneri, ışık -x yönünde | ortası | {0.03, 0, 0} |
+| supurge | sap ve kıl süpürge | dibi | {0.03, 0.86, 0} |
+| kazan | çorbalı karavana kazanı, kepçeli | dibi | |
+| kelebek_kanat, kelebek_govde | kanat tek taraf; öbürü `scl = {-1, 1, 1}` | gövde | |
+| tabela | ahşap çerçeve, `hang(...)` kullanır | ortası | |
+| direk, direk_dip | tabela direği, dibinde taş ve çim | dibi | |
+| cay | ince belli çay, tabağı ve kaşığıyla | dibi | {-0.03, 0, 0} |
+| kavanoz | etiketli kavanoz | dibi | |
+| cuval | patates çuvalı, ağzı açık | dibi | |
+| rulo | boya rulosu, sapı aşağıda | rulo ortası | sapın alt yarısı |
+| saksi | yapraklı saksı bitkisi | dibi | |
+
+### Mekân parçaları (`mekanlar.py`)
+| Ad | Nedir | Köken ve not |
+|---|---|---|
+| kisla | iki katlı kışla: kiremit çatı, panjur, perde, çiçeklik, kapı, tente | ön duvar z = 0, kapı x = 1.04; `{"#3f74b0", "#ffc45a!"}` ile pencereler yanar |
+| zemin_tas | avlu taşı, 21.6 x 14.4 m, çatlak ve otlarla | üstü y = 0 |
+| zemin_tahta | ahşap döşeme | `room()` rengini kendisi verir |
+| oda_duvar | lambrili iç duvar, priz ve silmeler | `room()` rengini kendisi verir |
+| pencere | perdeli iç pencere | cam ortası; `window()` radyatörle birlikte koyar |
+| radyator, tavan_lambasi | oda eşyaları | dibi / abajurun altı |
+| tezgah, raf | yemekhane tezgâhı, duvar rafı | dibi / üst yüzey +3 cm |
+| duvar | harpuştalı blok duvar, 4.6 x 2.9 m | dip ortası |
+| ilan_panosu, sokak_lambasi, bank, cop_kovasi, kenar_tasi, cimen | avlu eşyaları | dibi |
+
+Hazır avlunun tamamı tek satır: `kutuphane::avlu(s, gece)` ya da `yard(...)`. Hazır oda: `room(...)`, `window(...)`, `bunk(...)`.
+
+Önizleme: `onizleme/katalog1.png`, `katalog2.png`, `katalog3.png`
+
+## Yeni eşya ekleme
+`esyalar.py` (mekân ise `mekanlar.py`) içine bir fonksiyon yaz, `ALL` listesine ekle, sonra:
+`blender -b -P esyalar.py -- yeni_ad` ve `./katalog.sh yeni_ad:0` ile bak.
+Blender yoksa: `apt-get install -y --no-install-recommends blender python3-numpy`
+
+## Dosyalar
+- `esyalar.py`, `mekanlar.py`: bütün modellerin tarifi, `blend/`: Blender dosyaları, `model/`: motorun okuduğu dosyalar
+- `kutuphane.h`: model okuyucu, `ortak.h`: karakter kıyafetleri, mekânlar, tutma ve çakışma kuralları
+- `ses/`: müzik ve ses karışımı, `ornek/`: 10 sahnenin kodu, `STYLE.md`: ölçüler ve kurallar
+- Sahneleri render etmek için ayrıca `cartoon-shorts` skill'i gerekir, bu pakette yok.

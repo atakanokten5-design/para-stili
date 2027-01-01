@@ -1,0 +1,240 @@
+# GERÇEKÇİ KÜTÜPHANE: aynı eşyalar, Cycles için gerçek malzeme ve ek ayrıntıyla (Blender 5.2, `bpy` paketi).
+#   blender5/v/bin/python gercek.py            -> bütün eşyaları blend_gercek/ içine kaydeder
+#   from gercek import *; kur("kova")          -> eşyayı koleksiyon olarak döndürür (sahne.py böyle kullanır)
+import bpy, bmesh, math, random, pathlib, sys, zlib
+from mathutils import Vector as V, Matrix, Euler, noise
+HERE = pathlib.Path(__file__).resolve().parent
+_src = (HERE / "esyalar.py").read_text(encoding="utf-8").split("# ------------------------------------------------------------------ dışa aktarım")[0]
+_src = _src.replace("me.use_auto_smooth = True; me.auto_smooth_angle = math.radians(crease); return o", "me.set_sharp_from_angle(angle=math.radians(crease)); return o")
+G = {"__file__": str(HERE / "esyalar.py"), "__name__": "esyalar"}; exec(compile(_src, "esyalar.py", "exec"), G)
+CUR, BOYA = "", {}
+PI = math.pi
+# ------------------------------------------------------------------ renk
+def lin(h): return [((int(h[i:i+2], 16) / 255 + .055) / 1.055) ** 2.4 if int(h[i:i+2], 16) > 10 else int(h[i:i+2], 16) / 255 / 12.92 for i in (1, 3, 5)]
+def nat(h, s=.78, v=.86):
+    """Çizgi film rengini gerçek boya rengine indirir."""
+    c = lin(h); y = .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; return tuple(max(.004, (y + (q - y) * s) * v) for q in c) + (1,)
+mul = lambda c, k: tuple(min(1, q * k) for q in c[:3]) + (1,)
+# ------------------------------------------------------------------ düğüm yardımcısı
+class Nd:
+    def __init__(s, m): m.use_nodes = True; s.t = m.node_tree; s.t.nodes.clear(); s.o = s.n("OutputMaterial"); s.b = s.n("BsdfPrincipled"); s.l(s.b.outputs[0], s.o.inputs[0])
+    def n(s, ty, **p): q = s.t.nodes.new("ShaderNode" + ty); [setattr(q, k, v) for k, v in p.items()]; return q
+    def l(s, a, b): s.t.links.new(a, b)
+    def put(s, sock, v): s.l(v, sock) if isinstance(v, bpy.types.NodeSocket) else setattr(sock, "default_value", v)
+    def set(s, **k):
+        N = dict(col="Base Color", rough="Roughness", metal="Metallic", normal="Normal", coat="Coat Weight", coatr="Coat Roughness", trans="Transmission Weight", ior="IOR", sss="Subsurface Weight", sheen="Sheen Weight", spec="Specular IOR Level", alpha="Alpha", ecol="Emission Color", emit="Emission Strength")
+        for a, v in k.items(): s.put(s.b.inputs[N[a]], v)
+    def co(s, own=True, sc=(1, 1, 1)):
+        a = s.n("Attribute", attribute_name="tane").outputs["Vector"] if own else s.n("TexCoord").outputs["Object"]
+        if sc == (1, 1, 1): return a
+        m = s.n("Mapping"); s.l(a, m.inputs[0]); m.inputs["Scale"].default_value = sc; return m.outputs[0]
+    def rnd(s): return s.n("Attribute", attribute_name="rast").outputs["Fac"]
+    def noise(s, v, sc, det=5, r=.55, dist=0): q = s.n("TexNoise"); s.l(v, q.inputs["Vector"]); q.inputs["Scale"].default_value = sc; q.inputs["Detail"].default_value = det; q.inputs["Roughness"].default_value = r; q.inputs["Distortion"].default_value = dist; return q.outputs[0]
+    def voro(s, v, sc, f="F1"): q = s.n("TexVoronoi", feature=f); s.l(v, q.inputs["Vector"]); q.inputs["Scale"].default_value = sc; return q.outputs["Distance"]
+    def wave(s, v, sc, d="X", dist=0): q = s.n("TexWave", bands_direction=d); s.l(v, q.inputs["Vector"]); q.inputs["Scale"].default_value = sc; q.inputs["Distortion"].default_value = dist; return q.outputs["Fac"]
+    def rng(s, f, a, b, c=0, d=1): q = s.n("MapRange"); s.l(f, q.inputs[0]); [setattr(q.inputs[i + 1], "default_value", x) for i, x in enumerate((a, b, c, d))]; return q.outputs[0]
+    def m(s, op, a, b=0): q = s.n("Math", operation=op); s.put(q.inputs[0], a); s.put(q.inputs[1], b); return q.outputs[0]
+    def mix(s, f, a, b, bl="MIX"): q = s.n("Mix", data_type="RGBA", blend_type=bl); s.put(q.inputs[0], f); s.put(q.inputs[6], a); s.put(q.inputs[7], b); return q.outputs[2]
+    def bump(s, h, k=.3, d=.002, nrm=None): q = s.n("Bump"); q.inputs["Strength"].default_value = k; q.inputs["Distance"].default_value = d; s.l(h, q.inputs["Height"]); nrm and s.l(nrm, q.inputs["Normal"]); return q.outputs[0]
+    def ao(s, d=.08, a=.35, b=.9): q = s.n("AmbientOcclusion", samples=2); q.inputs["Distance"].default_value = d; return s.rng(q.outputs["AO"], a, b)            # kuytular 0, açık yüzey 1
+    def edge(s, r=.004):       # kenar aşınması maskesi
+        b = s.n("Bevel", samples=2); b.inputs[0].default_value = r; g = s.n("NewGeometry"); d = s.n("VectorMath", operation="DOT_PRODUCT"); s.l(b.outputs[0], d.inputs[0]); s.l(g.outputs["Normal"], d.inputs[1]); return s.rng(d.outputs["Value"], .995, .93)
+# ------------------------------------------------------------------ gerçek malzemeler
+def k_boyalimetal(n, c, wear=.5, rough=.34):
+    v = n.co(); big, fine = n.noise(v, 7, 6, .6), n.noise(v, 55, 4); e = n.m("MULTIPLY", n.edge(.0045), n.rng(big, .42, .6)); chip = n.m("MAXIMUM", e, n.rng(n.noise(v, 21, 7, .65), .70 - .05 * wear, .715 - .05 * wear)); dirt = n.ao(.05)
+    col = n.mix(n.rng(big, .3, .7), mul(c, .82), mul(c, 1.12)); col = n.mix(n.m("SUBTRACT", 1, dirt), col, n.mix(.5, mul(c, .25), (.05, .035, .025, 1))); rust = n.mix(n.rng(n.noise(v, 40), .4, .6), (.32, .30, .28, 1), (.19, .075, .03, 1)); col = n.mix(chip, col, rust)
+    scr = n.noise(n.co(sc=(3, 60, 60)), 6, 3); n.set(col=col, metal=n.m("MULTIPLY", chip, .6), rough=n.m("ADD", n.rng(fine, .3, .7, rough - .08, rough + .14), n.m("MULTIPLY", chip, .25)), coat=.25, coatr=.2, normal=n.bump(n.m("SUBTRACT", n.m("ADD", n.m("MULTIPLY", fine, .12), n.m("MULTIPLY", scr, .1)), n.m("MULTIPLY", chip, .8)), .35, .0016))
+def k_celik(n, c, rough=.3):
+    v = n.co(); br = n.noise(n.co(sc=(2, 90, 2)), 5, 4); sm = n.noise(v, 9, 6); d = n.ao(.04); col = n.mix(n.rng(sm, .3, .7), mul(c, .8), mul(c, 1.05)); n.set(col=n.mix(d, mul(c, .25), col), metal=1., rough=n.m("ADD", n.rng(sm, .3, .7, rough - .1, rough + .14), n.m("MULTIPLY", br, .08)), normal=n.bump(br, .12, .0008))
+def k_pirinc(n, c): v = n.co(); sm = n.noise(v, 14, 6); n.set(col=n.mix(n.m("MULTIPLY", n.ao(.03), n.rng(sm, .3, .55)), (.16, .09, .03, 1), (.78, .52, .2, 1)), metal=1., rough=n.rng(sm, .3, .7, .2, .42), normal=n.bump(n.noise(v, 60), .08, .0008))
+def k_ahsap(n, c, rough=.5, old=.4, floor=False):
+    v = n.co(sc=(1, 11, 11)); w = n.noise(n.co(sc=(.35, 2.2, 2.2)), 3, 3, .5, .6); ring = n.m("FRACT", n.m("MULTIPLY", w, 9)); ring = n.m("PINGPONG", ring, .5); gr = n.noise(v, 9, 8, .68, .4); pore = n.rng(n.noise(n.co(sc=(1, 45, 45)), 5, 3), .36, .46)
+    col = n.mix(n.rng(ring, .0, .5), mul(c, .62), mul(c, 1.18)); col = n.mix(n.rng(gr, .25, .75, .0, .75), col, mul(c, .5)); col = n.mix(pore, mul(c, .3), col); r = n.rng(n.rnd(), 0, 1, .62, 1.25); hs = n.n("HueSaturation"); n.l(col, hs.inputs["Color"]); n.l(r, hs.inputs["Value"]); hs.inputs["Saturation"].default_value = .95
+    col = hs.outputs[0]; dirt = n.ao(.06); col = n.mix(dirt, mul(c, .18), col); e = n.m("MULTIPLY", n.edge(.004), n.rng(gr, .4, .6)); col = n.mix(n.m("MULTIPLY", e, old), col, mul(c, 1.7)); sm = n.noise(n.co(False), 2.5, 5)
+    n.set(col=col, rough=n.m("ADD", n.rng(sm, .3, .7, rough - .1, rough + .14), n.m("MULTIPLY", gr, .1)), coat=.3 if floor else 0., coatr=.28, normal=n.bump(n.m("ADD", n.m("MULTIPLY", gr, .6), n.m("ADD", n.m("MULTIPLY", ring, .3), pore)), .4, .0018))
+def k_boyaliahsap(n, c, wear=.5):
+    v = n.co(sc=(1, 9, 9)); gr = n.noise(v, 9, 7, .65); big = n.noise(n.co(), 6, 7, .62); chip = n.m("MAXIMUM", n.m("MULTIPLY", n.edge(.006), n.rng(big, .45, .6)), n.rng(n.m("ADD", n.m("MULTIPLY", big, .7), n.m("MULTIPLY", gr, .3)), .665 - .04 * wear, .68 - .04 * wear)); col = n.mix(n.rng(big, .3, .7), mul(c, .84), mul(c, 1.08)); col = n.mix(chip, col, n.mix(gr, (.30, .2, .12, 1), (.13, .08, .045, 1))); col = n.mix(n.ao(.07, .3, .85), mul(c, .22), col)
+    n.set(col=col, rough=n.m("ADD", n.rng(big, .3, .7, .42, .6), n.m("MULTIPLY", chip, .25)), normal=n.bump(n.m("SUBTRACT", n.m("MULTIPLY", gr, .45), n.m("MULTIPLY", chip, .6)), .42, .002))
+def k_siva(n, c, k=1.):
+    v = n.co(False); big, mid, fine = n.noise(v, .9, 7, .62), n.noise(v, 7, 6, .6), n.noise(v, 90, 4, .7); st = n.noise(n.co(False, (5, 5, .35)), 2.2, 6, .6); col = n.mix(n.rng(big, .3, .7), mul(c, .78), mul(c, 1.1)); col = n.mix(n.rng(st, .5, .78, 0, .5 * k), col, mul(c, .42)); col = n.mix(n.rng(n.noise(v, 2.3, 8, .7), .62, .72, 0, .5 * k), col, mul(c, 1.35)); col = n.mix(n.ao(.3, .2, .85), mul(c, .32), col)
+    cr = n.voro(n.co(False, (1, 1, .8)), 1.1, "DISTANCE_TO_EDGE"); crk = n.m("MULTIPLY", n.rng(cr, .006, .0), n.rng(big, .5, .56)); col = n.mix(n.m("MULTIPLY", crk, .7 * k), col, mul(c, .2)); n.set(col=col, rough=.92, normal=n.bump(n.m("SUBTRACT", n.m("ADD", n.m("MULTIPLY", mid, .8), n.m("MULTIPLY", fine, .35)), n.m("MULTIPLY", crk, 1.2 * k)), .5, .005))
+def k_duvarboya(n, c): v = n.co(False); rol = n.noise(v, 150, 3, .6); big = n.noise(v, 1.1, 6, .6); col = n.mix(n.rng(big, .3, .7), mul(c, .88), mul(c, 1.05)); col = n.mix(n.rng(n.noise(n.co(False, (3, 3, .5)), 3, 7, .65), .62, .8, 0, .3), col, mul(c, .5)); n.set(col=n.mix(n.ao(.25, .2, .8), mul(c, .4), col), rough=n.rng(big, .3, .7, .62, .8), normal=n.bump(n.m("ADD", n.m("MULTIPLY", rol, .5), n.noise(v, 9, 5)), .22, .003))
+def k_tas(n, c, own=True, paint=None):
+    v = n.co(own); a, b, f = n.noise(v, 4, 8, .65), n.noise(v, 24, 6, .7), n.noise(v, 140, 3, .7); pit = n.rng(n.voro(v, 48), .05, .2); col = n.mix(n.rng(a, .3, .7), mul(c, .66), mul(c, 1.2)); col = n.mix(n.rng(b, .55, .7, 0, .6), col, mul(c, .55)); col = n.mix(n.rng(f, .6, .72, 0, .6), col, mul(c, 1.7)); hs = n.n("HueSaturation"); n.l(col, hs.inputs["Color"]); n.l(n.rng(n.rnd(), 0, 1, .74, 1.2), hs.inputs["Value"]); col = hs.outputs[0]
+    if paint: chip = n.rng(n.noise(v, 13, 8, .68), .5, .54); col = n.mix(chip, paint, col)
+    n.set(col=n.mix(n.ao(.1, .25, .85), mul(c, .2), col), rough=n.rng(b, .3, .7, .74, .95), normal=n.bump(n.m("ADD", n.m("ADD", n.m("MULTIPLY", a, 1.2), n.m("MULTIPLY", b, .6)), n.m("ADD", n.m("MULTIPLY", f, .25), n.m("MULTIPLY", pit, .5))), .6, .005))
+def k_kiremit(n, c):
+    v = n.co(False); a, b = n.noise(v, 3, 7, .65), n.noise(v, 30, 6, .7); col = n.mix(n.rng(a, .3, .7), mul(c, .6), mul(c, 1.25)); hs = n.n("HueSaturation"); n.l(col, hs.inputs["Color"]); n.l(n.rng(n.rnd(), 0, 1, .55, 1.3), hs.inputs["Value"]); hs.inputs["Saturation"].default_value = .9; col = n.mix(n.rng(n.noise(v, 9, 8, .7), .57, .66, 0, .75), hs.outputs[0], (.085, .095, .045, 1)); n.set(col=n.mix(n.ao(.12, .2, .8), (.03, .018, .012, 1), col), rough=.9, normal=n.bump(b, .5, .004))
+def k_deri(n, c, rough=.36, coat=.15):
+    v = n.co(); cell = n.voro(v, 170, "DISTANCE_TO_EDGE"); cr = n.rng(cell, 0, .16); wr = n.noise(v, 16, 8, .68, .8); big = n.noise(v, 6, 6); col = n.mix(n.rng(big, .3, .7), mul(c, .66), mul(c, 1.15)); col = n.mix(n.m("MULTIPLY", n.edge(.006), n.rng(wr, .4, .6)), col, n.mix(.45, mul(c, 1.9), (.4, .28, .18, 1))); col = n.mix(n.ao(.05), mul(c, .22), col); n.set(col=col, rough=n.rng(wr, .3, .7, rough - .08, rough + .16), coat=coat, coatr=.18, normal=n.bump(n.m("ADD", n.m("MULTIPLY", cr, .35), n.m("MULTIPLY", wr, .9)), .32, .0016))
+def k_kumas(n, c, sc=420, fold=.8, dens=1.):
+    v = n.co(False); wv = n.m("MAXIMUM", n.wave(v, sc / 20, "X"), n.wave(v, sc / 20, "Z")); wy = n.m("MAXIMUM", wv, n.wave(v, sc / 20, "Y")); wr = n.noise(v, 5, 7, .6, .6); fz = n.noise(v, 190, 3, .7); col = n.mix(n.rng(wr, .3, .7), mul(c, .8), mul(c, 1.1)); col = n.mix(n.m("MULTIPLY", n.rng(fz, .35, .7), .35), col, mul(c, .6)); col = n.mix(n.ao(.1, .2, .85), mul(c, .32), col); n.set(col=col, rough=.95, sheen=.25, spec=.2, normal=n.bump(wr, fold * .5, .014, n.bump(n.m("ADD", n.m("MULTIPLY", wy, .6), fz), .45 * dens, .0012)))
+def k_cuval(n, c): v = n.co(False); k_kumas(n, c, 700, .9, 2.2)
+def k_kagit(n, c): v = n.co(); f = n.noise(v, 120, 4, .7); a = n.noise(v, 7, 6); n.set(col=n.mix(n.ao(.02), mul(c, .5), n.mix(n.rng(a, .35, .7), mul(c, .88), c)), rough=.88, normal=n.bump(n.m("ADD", n.m("MULTIPLY", f, .3), a), .18, .0015))
+def k_seramik(n, c): v = n.co(); n.set(col=n.mix(n.rng(n.noise(v, 300, 2), .7, .74, 0, .5), n.mix(n.ao(.03, .2, .8), mul(c, .55), c), (.2, .15, .1, 1)), rough=.12, coat=.6, coatr=.05, normal=n.bump(n.noise(v, 18, 3), .05, .002))
+def k_plastik(n, c, rough=.34): v = n.co(); n.set(col=n.mix(n.ao(.03), mul(c, .3), c), rough=n.rng(n.noise(v, 30, 6), .3, .7, rough - .08, rough + .12), normal=n.bump(n.noise(v, 240, 3), .1, .0006))
+def k_lastik(n, c): v = n.co(); n.set(col=n.mix(n.rng(n.noise(v, 20, 6), .4, .7), c, mul(c, 1.9)), rough=.78, normal=n.bump(n.noise(v, 160, 4), .25, .001))
+def k_yaprak(n, c):
+    r = n.rnd(); v = n.co(); col = n.mix(r, mul(c, .6), mul(c, 1.5)); col = n.mix(n.rng(n.noise(v, 20, 4), .4, .7, 0, .5), col, (c[0] * 1.9, c[1] * 1.15, c[2] * .6, 1)); t = n.n("BsdfTranslucent"); n.l(n.mix(.5, col, (c[0] * 1.6, c[1] * 1.8, c[2] * .4, 1)), t.inputs[0]); mx = n.n("MixShader"); mx.inputs[0].default_value = .32; n.set(col=col, rough=.42, spec=.35); n.l(n.b.outputs[0], mx.inputs[1]); n.l(t.outputs[0], mx.inputs[2]); n.l(mx.outputs[0], n.o.inputs[0])
+def k_kabuk(n, c): v = n.co(False, (1, 1, .22)); a = n.voro(v, 26, "DISTANCE_TO_EDGE"); b = n.noise(v, 30, 8, .7); pl = n.rng(a, 0, .2); col = n.mix(pl, mul(c, .16), n.mix(n.rng(b, .3, .7), mul(c, .6), mul(c, 1.35))); n.set(col=n.mix(n.rng(n.noise(n.co(False), 3, 6), .58, .7, 0, .6), col, (.12, .14, .07, 1)), rough=.95, normal=n.bump(n.m("ADD", pl, n.m("MULTIPLY", b, .6)), .9, .012))
+def k_cam(n, c): n.set(col=(.9, .95, .96, 1), rough=.02, trans=1., ior=1.45)
+def k_camlik(n, c):      # dış pencere: koyu, yansıtan cam
+    v = n.co(False); n.set(col=(.012, .016, .02, 1), rough=.04, spec=.9, alpha=.42, normal=n.bump(n.noise(v, 1.6, 2), .06, .02))
+def k_cayli(n, c): n.set(col=(.62, .11, .015, 1), rough=.03, trans=.85, ior=1.34, coat=1., coatr=.02)
+def k_sulu(n, c, sc=14): v = n.co(False); a = n.noise(v, sc, 7, .65); n.set(col=n.mix(n.rng(a, .3, .7), mul(c, .6), mul(c, 1.25)), rough=n.rng(a, .3, .7, .1, .32), sss=.1, coat=.5, coatr=.08, normal=n.bump(a, .3, .004))
+def k_pirinc_tane(n, c): n.set(col=n.mix(n.rnd(), (.8, .74, .6, 1), (.9, .87, .78, 1)), rough=.38, sss=.25, spec=.5)
+def k_yiyecek(n, c): v = n.co(); a = n.noise(v, 30, 6); col = n.mix(n.rng(a, .3, .7), mul(c, .7), mul(c, 1.15)); n.set(col=n.mix(n.ao(.02), mul(c, .35), col), rough=.4, sss=.15, normal=n.bump(a, .25, .002))
+def k_patates(n, c): v = n.co(); a, b = n.noise(v, 14, 8, .7), n.voro(v, 26); col = n.mix(n.rng(a, .35, .68), (.30, .19, .085, 1), (.52, .37, .2, 1)); n.set(col=n.mix(n.rng(b, .08, .0), n.mix(n.ao(.1), (.06, .035, .018, 1), col), (.1, .06, .03, 1)), rough=.8, normal=n.bump(n.m("ADD", a, n.rng(b, 0, .12)), .4, .004))
+def k_taze(n, c):        # duvara yeni sürülmüş ıslak boya: düzensiz kenar, parlak yüzey
+    v = n.co(False); uv = n.n("SeparateXYZ"); n.l(n.n("TexCoord").outputs["UV"], uv.inputs[0]); k = lambda q: n.m("SUBTRACT", .5, n.m("ABSOLUTE", n.m("SUBTRACT", q, .5))); d = n.m("MINIMUM", k(uv.outputs[0]), k(uv.outputs[1])); a = n.noise(n.co(False, (6, 6, 1)), 5, 6, .7); f = n.noise(n.co(False, (30, 30, .8)), 2, 5)
+    n.set(col=n.mix(n.rng(f, .3, .7), mul(c, .78), mul(c, 1.05)), rough=.22, coat=.7, coatr=.1, alpha=n.rng(n.m("SUBTRACT", d, n.m("MULTIPLY", a, .11)), -.006, .006), normal=n.bump(f, .35, .004))
+def k_toprak(n, c): v = n.co(False); a = n.noise(v, 40, 8, .75); n.set(col=n.mix(a, (.02, .012, .008, 1), (.1, .06, .035, 1)), rough=.97, normal=n.bump(a, 1., .012))
+def k_saman(n, c): v = n.co(); n.set(col=n.mix(n.rnd(), mul(c, .55), mul(c, 1.25)), rough=.6, normal=n.bump(n.noise(n.co(sc=(1, 30, 30)), 30, 3), .3, .001))
+def k_ip(n, c): v = n.co(sc=(1, 1, 1)); w = n.wave(v, 60, "DIAGONAL", 1.5); n.set(col=n.mix(w, mul(c, .5), c), rough=.95, normal=n.bump(w, .5, .0016))
+def k_isik(n, c, e=6): n.set(col=(0, 0, 0, 1), ecol=c, emit=float(e))
+def k_kozalak(n, c): v = n.co(); a = n.noise(v, 50, 6, .7); n.set(col=n.mix(n.ao(.03, .2, .85), (.02, .011, .007, 1), n.mix(a, (.09, .045, .022, 1), (.36, .22, .12, 1))), rough=.8, normal=n.bump(a, .5, .002))
+def k_yolcizgi(n, c): v = n.co(False); a = n.noise(v, 16, 9, .72); n.set(col=n.mix(n.noise(v, 50), (.5, .48, .42, 1), (.74, .72, .66, 1)), rough=.85, alpha=n.rng(a, .41, .47), normal=n.bump(a, .3, .002))
+def k_catlak(n, c): n.set(col=(.016, .011, .008, 1), rough=1.)
+def k_kanat(n, c): v = n.co(False); n.set(col=n.mix(n.rng(n.noise(v, 90, 4), .35, .65), mul(c, .6), mul(c, 1.3)), rough=.45, sheen=.5)
+def k_zar(n, c): k_kumas(n, c, 500, .5, .6)
+K = {k[2:]: v for k, v in globals().items() if k.startswith("k_")}
+ahsap = "ahsap"; T = {     # eşya -> renk -> (malzeme, seçenekler) ; "*" eşyanın geri kalanı
+ "kova": {"#e0382b": "boyalimetal", "#a81f18": "boyalimetal", "#f2c4ae": ("celik", "#aeb2b2", dict(rough=.42)), "#c98a4a": ahsap}, "kozalak": {"*": "kozalak"},
+ "bot": {"#262a34": ("deri", "#17181b", dict(rough=.2, coat=.7)), "#343a48": ("deri", "#1d1f24", dict(rough=.3)), "#7a4a2a": ("lastik", "#2a211b", {}), "#c98f5a": ("deri", "#8f5f38", {}), "#f0d9a0": ("ip", "#b89d6c", {}), "#ffffff": None, "#5a3a2a": ("kumas", "#4a3526", {})},
+ "valiz": {"#d23a2a": ("deri", "#8e2c20", dict(rough=.4)), "#a3241b": ("deri", "#5f1c15", {}), "#7a4526": ("deri", "#6a3f22", {}), "#f4e6c0": "kagit", "*": "kagit"}, "takvim": {"*": "kagit", "#8a5a34": "ip"},
+ "pano": {"#b8763a": ("ahsap", "#9a6738", dict(rough=.42)), "#9a5f2c": ahsap, "#d8352a": "plastik", "#2f5fb0": "plastik", "#55606a": "kagit", "*": "kagit"}, "cetvel": {"#f2c43a": ("ahsap", "#c99a50", dict(rough=.35)), "#4a3424": ("kagit", "#1d1512", {})},
+ "tabak": {"#f4f0e6": "seramik", "#3f6fb0": "seramik", "#fff6dc": "pirinc_tane", "#f0dcb0": ("yiyecek", "#d9c08c", {}), "#d8502a": ("sulu", "#b8421a", {}), "#4f9a3a": "yaprak"}, "saat": {"#c42a1e": ("boyalimetal", "#a8281e", dict(wear=.1, rough=.2)), "#8f1a12": ("boyalimetal", "#7a1a14", dict(wear=.1, rough=.25)), "#eadfbe": "kagit", "#33261f": ("plastik", "#151210", {}), "#4a7a3a": "plastik"},
+ "ranza": {"#3f7088": ("boyalimetal", "#4a6a78", dict(wear=.6)), "#2f5568": ("boyalimetal", "#3a525e", dict(wear=.6)), "#f7efdc": ("kumas", "#dcd6c8", {}), "#fffaf0": ("kumas", "#e6e1d6", dict(fold=1.1)), "#cc3426": ("kumas", "#8e3024", dict(sc=240, fold=1.3, dens=2.)), "#e8cfa0": ("kumas", "#c9b48a", {}), "#b8743f": ahsap}, "fener": {"#d8352a": ("plastik", "#a82a20", {}), "#2f3338": "lastik"},
+ "supurge": {"#d08a44": ahsap, "#b8342f": ("ip", "#8a2c28", {}), "#e8c34a": ("saman", "#c9a860", {}), "#cfa030": ("saman", "#a8843f", {})}, "kazan": {"#e2702a": ("sulu", "#c2561c", dict(sc=9)), "#f2d06a": ("yiyecek", "#d8b458", {}), "#5f9a3a": "yaprak"}, "kelebek_kanat": {"*": "kanat"}, "kelebek_govde": {"*": "kumas"},
+ "tabela": {"*": ("ahsap", None, dict(rough=.62, old=.7))}, "direk": {"*": ("ahsap", None, dict(rough=.7, old=.7))}, "direk_dip": {"#5f9a2e": "yaprak", "*": "tas"}, "cay": {"#dfeef2": "cam", "#b8401a": "cayli", "#f4f0e6": "seramik", "#d8352a": "seramik", "#ffffff": "pirinc_tane"}, "kavanoz": {"#e0503a": "sulu", "#f7efd6": "kagit", "#5a3a2a": "kagit", "#e8b93a": ("boyalimetal", "#c9a04a", {})},
+ "kisla": {"#d9a866": ("siva", "#cfa778", {}), "#4f7f34": ("boyaliahsap", "#4a6a3a", {}), "#416b2b": ("boyaliahsap", "#3a5630", dict(wear=.8)), "#f6f0e0": ("siva", "#d9d0bc", dict(k=.7)), "#d8ccb0": ("siva", "#b8ab90", {}), "#3f74b0": "camlik", "#4a3a2c": ("boyaliahsap", "#3a2c20", dict(wear=.3)), "#5f4a36": ("ahsap", "#5a4028", {}), "#e9dfc8": ("tas", "#b8ac96", {}), "#b0603c": ("kiremit", "#9a5638", {}), "#b8432a": ("kiremit", "#9c4c30", {}), "#c85033": ("kiremit", "#ae5a3a", {}), "#a33a24": ("kiremit", "#84402a", {}), "#7f8a90": ("celik", "#8a8f90", dict(rough=.55)), "#f4e2b8": ("zar", "#d8cdb2", {}), "#b8623a": "kiremit", "#4f8f34": "yaprak", "#6aa83e": "yaprak", "#ffe2a0": ("isik", "#ffd9a0", dict(e=2)), "*": "yaprak"},
+ "zemin_tas": {"#5f9a2e": "yaprak", "#4f8426": "yaprak", "#5c4c40": "catlak", "#f3eee2": "yolcizgi", "#7d6a5a": ("tas", "#8f8476", {}), "#87735f": ("tas", "#9a8c7a", {}), "#735f51": ("tas", "#80766a", {})}, "zemin_tahta": {"#222222": ("catlak", None, {}), "*": ("ahsap", None, dict(rough=.4, old=.3, floor=True))},
+ "oda_duvar": {"#aaaaaa": "duvarboya", "#efe6cf": "plastik", "*": "boyaliahsap"}, "pencere": {"#a8d8f0": ("isik", None, dict(e=3.2)), "#e0604a": ("kumas", "#a84a38", dict(fold=.5)), "#f2c43a": ("ip", "#c9a04a", {}), "#8a5a34": ahsap, "*": ("boyaliahsap", None, dict(wear=.3))},
+ "tezgah": {"#4f8f8a": "boyalimetal", "#3f7672": "boyalimetal", "#3a4448": "boyalimetal"}, "raf": {"#3a3a40": "boyalimetal", "*": "ahsap"}, "ilan_panosu": {"#a89a88": "tas", "#4f7f34": "boyalimetal", "#3f682a": "boyalimetal", "#d8352a": "plastik", "*": ("ahsap", None, dict(rough=.7, old=.7))}, "kenar_tasi": {"#f3eee2": "boyalitas", "#5f9a2e": "yaprak", "#8f8272": "catlak"}, "sokak_lambasi": {"#ffe6a8": ("isik", "#ffe0a8", dict(e=1.2)), "*": ("boyalimetal", "#26302c", dict(wear=.2, rough=.42))},
+ "bank": {"#2f4038": ("boyalimetal", "#26302c", {}), "*": ("ahsap", None, dict(rough=.55, old=.8))}, "cop_kovasi": {"#2f3338": "lastik", "*": ("boyalimetal", None, dict(wear=.8, rough=.42))}, "cuval": {"#b98a4e": ("cuval", "#9c7c50", {}), "#9a703a": "ip", "#e0c890": "ip", "*": "patates"}, "rulo": {"#ffd83a": ("kumas", "#d9b040", dict(sc=300, dens=3.)), "*": "plastik"},
+ "duvar": {"#a5764a": ("siva", "#8f7a62", {}), "#5d8a3a": ("tas", "#7a8468", {}), "*": ("tas", None, {})}, "radyator": {"*": ("boyalimetal", "#cfc8b8", dict(wear=.35, rough=.36))}, "tavan_lambasi": {"#4f7f34": ("boyalimetal", "#3f5f34", dict(wear=.1, rough=.22)), "#fff8e0": ("boyalimetal", "#e0d8c4", dict(wear=0., rough=.3)), "#fff1b8": ("isik", "#ffd9a0", dict(e=30)), "#2f3338": "lastik"}, "saksi": {"#c8623a": ("kiremit", "#a8603e", {}), "#a84e2c": "kiremit", "#4a3424": "toprak", "*": "yaprak"}, "cam": {"*": "kabuk"}, "agac": {"*": "kabuk"}}
+MC = {}
+def hafif(m, c):
+    """Ayrıntılı yüzey yalnız kameranın gördüğü ışında hesaplanır; sekme ışınları sade renk görür (4-5 kat hız)."""
+    t = m.node_tree; o = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL"); a = o.inputs[0].links[0].from_socket; lp = t.nodes.new("ShaderNodeLightPath"); d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = c; x = t.nodes.new("ShaderNodeMixShader"); t.links.new(lp.outputs["Is Camera Ray"], x.inputs[0]); t.links.new(d.outputs[0], x.inputs[1]); t.links.new(a, x.inputs[2]); t.links.new(x.outputs[0], o.inputs[0])
+AGIR = {"taze", "isik", "cam", "camlik", "cayli", "yolcizgi"}
+def gmat(col, rough=.92, metal=0, env=0, emit=0, two=0):
+    """esyalar.py içindeki mat() yerine geçer: renk + eşya adı -> gerçek malzeme."""
+    src = col; col = BOYA.get(col, col); glow = col.endswith("!"); col = col.rstrip("!"); t = T.get(CUR, {}); r = t.get(src, 0)
+    if r == 0:
+        if src == "#e8b93a" and (env or metal): r = "pirinc"
+        elif env and rough < .6 and src in ("#c9ced2", "#b9c0c6", "#8b949c", "#aeb7bd", "#87929a", "#d5dbde", "#d8dde0", "#9aa4aa"): r = ("celik", "#b4b6b6", dict(rough=max(.22, rough - .1)))
+        elif src in ("#c9ced2", "#8b949c", "#9aa4aa"): r = ("celik", "#b4b6b6", {})
+        elif emit > .5: r = ("isik", None, dict(e=4))
+        else: r = t.get("*", "plastik")
+    if r is None: return None
+    if isinstance(r, str): r = (r, None, {})
+    kind, c2, opt = r; c2 = None if src != col else c2
+    if glow: kind, opt = "isik", dict(e=3.)
+    if kind == "boyalitas": kind, opt, c2 = "tas", dict(paint=nat(col, .8, .8)), "#a89c8c"
+    key = f"{kind}|{c2 or col}|{sorted((a, str(b)) for a, b in opt.items())}"
+    if key not in MC: m = bpy.data.materials.new(key[:60]); K[kind](Nd(m), nat(c2 or col), **opt); kind in AGIR or hafif(m, mul(nat(c2 or col), .85)); m["k"] = src; MC[key] = m
+    return MC[key]
+_ob = G["ob"]; PARTS = []
+def gob(me, m, loc=(0, 0, 0), rot=(0, 0, 0), crease=38):
+    if m is None: return bpy.data.objects.new("yok", bpy.data.meshes.new("yok")) if 0 else _bos(me)
+    o = _ob(me, m, loc, rot, crease); PARTS.append(o); return o
+def _bos(me): o = bpy.data.objects.new("yok", me); me.materials.clear(); me.materials.append(None); return o
+G["mat"], G["ob"] = gmat, gob
+_rb = G["rbox"]
+def join(name):
+    """Parçaları tek ağda birleştirir; her parçaya kendi damar yönü (tane) ve rastgele tonu (rast) yazılır."""
+    import numpy as np
+    verts, loops, lt, mats, mi, sh, tane, rast, smooth = [], [], [], [], [], [], [], [], []; off = 0; R = random.Random(zlib.crc32(name.encode())); eoff = 0; SE = []
+    for o in PARTS:
+        me = o.data; n = len(me.vertices)
+        if n == 0 or len(me.polygons) == 0: continue
+        co = np.empty(n * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3); M_ = np.array(o.matrix_basis); d = co.max(0) - co.min(0); ax = int(d.argmax()); tc = np.roll(co, -ax, 1) + [R.uniform(0, 40), R.uniform(0, 40), R.uniform(0, 40)]
+        verts.append(co @ M_[:3, :3].T + M_[:3, 3]); tane.append(tc); rast.append(np.full(n, R.random(), np.float32)); nl = len(me.loops); q = np.empty(nl, np.int32); me.loops.foreach_get("vertex_index", q); loops.append(q + off); t = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get("loop_total", t); lt.append(t)
+        m = me.materials[0]
+        if m not in mats: mats.append(m)
+        mi.append(np.full(len(t), mats.index(m), np.int32)); ev = np.empty(len(me.edges) * 2, np.int32); me.edges.foreach_get("vertices", ev); at = me.attributes.get("sharp_edge"); s = np.zeros(len(me.edges), bool)
+        if at: at.data.foreach_get("value", s)
+        SE.append(ev.reshape(-1, 2)[s] + off); off += n
+    for o in PARTS: bpy.data.objects.remove(o)
+    PARTS.clear(); v = np.concatenate(verts); lp = np.concatenate(loops); t = np.concatenate(lt); me = bpy.data.meshes.new(name); me.vertices.add(len(v)); me.vertices.foreach_set("co", v.astype(np.float32).ravel()); me.loops.add(len(lp)); me.loops.foreach_set("vertex_index", lp); me.polygons.add(len(t)); me.polygons.foreach_set("loop_start", np.concatenate([[0], np.cumsum(t)[:-1]]).astype(np.int32)); me.polygons.foreach_set("material_index", np.concatenate(mi)); [me.materials.append(m) for m in mats]; me.update(calc_edges=True); me.polygons.foreach_set("use_smooth", [True] * len(t))
+    se = np.concatenate(SE)
+    if len(se):
+        E = np.empty(len(me.edges) * 2, np.int32); me.edges.foreach_get("vertices", E); E = np.sort(E.reshape(-1, 2), 1).astype(np.int64); key = E[:, 0] * off + E[:, 1]; se = np.sort(se, 1).astype(np.int64); a = me.attributes.new("sharp_edge", "BOOLEAN", "EDGE"); a.data.foreach_set("value", np.isin(key, se[:, 0] * off + se[:, 1]))
+    a = me.attributes.new("tane", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", np.concatenate(tane).astype(np.float32).ravel()); a = me.attributes.new("rast", "FLOAT", "POINT"); a.data.foreach_set("value", np.concatenate(rast)); return bpy.data.objects.new(name, me)
+# ------------------------------------------------------------------ bitkiler: gerçek yaprak ve iğne
+def raw(name, vs, fs, m, rast=None):
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.materials.append(m); a = me.attributes.new("rast", "FLOAT", "POINT"); a.data.foreach_set("value", rast or [.5] * len(vs)); b = me.attributes.new("tane", "FLOAT_VECTOR", "POINT"); b.data.foreach_set("vector", [q for v in vs for q in v]); me.polygons.foreach_set("use_smooth", [True] * len(fs)); return me
+def special(kind, col, **o): k = "x" + kind + col; MC.setdefault(k, None); MC[k] = MC[k] or (lambda m: (K[kind](Nd(m), nat(col, 1, 1), **o), kind in AGIR or hafif(m, mul(nat(col, 1, 1), .85)), m)[-1])(bpy.data.materials.new(k)); return MC[k]
+def frame(d, up=V((0, 0, 1))): d = d.normalized(); s = d.cross(up); s = s.normalized() if s.length > 1e-3 else V((1, 0, 0)); return Matrix((s, s.cross(d) * -1, d)).transposed() if 0 else Matrix((s, d, s.cross(d))).transposed()
+def igne(seed):
+    r = random.Random(seed); vs, fs, ra = [], [], []; L = .2
+    for i in range(130):
+        u = r.random(); a = r.uniform(0, 2 * PI); p = V((0, u * L, 0)); d = V((math.cos(a) * .8, .75 + u * .5, math.sin(a) * .8)).normalized(); ln = r.uniform(.035, .058) * (1.05 - .35 * u); s = d.cross(V((math.sin(a), 0, -math.cos(a)))).normalized() * .0011; b = len(vs); g = V((0, 0, -.004)); vs += [p - s, p + s, p + d * ln * .6 + s * .9, p + d * ln + g, p + d * ln * .6 - s * .9]; fs.append((b, b + 1, b + 2, b + 3, b + 4)); ra += [r.random()] * 5
+    b = len(vs); vs += [(-.003, 0, 0), (.003, 0, 0), (0, L, 0), (0, 0, .004)]; fs += [(b, b + 1, b + 2), (b, b + 3, b + 2), (b + 1, b + 3, b + 2)]; ra += [0] * 4; return raw(f"igne{seed}", vs, fs, special("yaprak", "#527a42"), ra)
+def leaf(vs, fs, ra, p, d, n, L, W, r):
+    s = d.cross(n).normalized(); q = r.random(); b = len(vs); prof = [(0, .08), (.25, .8), (.5, 1), (.78, .62), (1, 0)]
+    for u, w in prof: c = p + d * L * u + n * L * (.16 * math.sin(u * PI)) - V((0, 0, L * .2 * u * u)); vs += [c - s * W * w / 2 + n * W * .12 * w, c, c + s * W * w / 2 + n * W * .12 * w]; ra += [q] * 3
+    for i in range(4): k = b + i * 3; fs += [(k, k + 1, k + 4, k + 3), (k + 1, k + 2, k + 5, k + 4)]
+def dalcik(seed, col="#4f7f34"):
+    r = random.Random(seed); vs, fs, ra = [], [], []
+    for i in range(26): u = r.random(); a = r.uniform(0, 2 * PI); leaf(vs, fs, ra, V((math.cos(a) * .02, u * .2, math.sin(a) * .02)), V((math.cos(a), .5, math.sin(a) * .8)).normalized(), V((-math.sin(a) * .2, .2, 1)).normalized(), r.uniform(.055, .085), r.uniform(.034, .046), r)
+    return raw(f"dalcik{seed}", vs, fs, special("yaprak", col), ra)
+def tutam(seed, h=.12):
+    r = random.Random(seed); vs, fs, ra = [], [], []
+    for i in range(46):
+        a = r.uniform(0, 2 * PI); q = .055 * math.sqrt(r.random()); p = V((q * math.cos(a), q * math.sin(a), 0)); b = r.uniform(0, 2 * PI); H = h * r.uniform(.5, 1.25); bend = H * r.uniform(.2, .75); d = V((math.cos(b), math.sin(b), 0)); s = V((-d.y, d.x, 0)) * .0022; k = len(vs)
+        for u in (0, .4, .75): c = p + d * bend * u * u + V((0, 0, H * (u - .12 * u * u))); vs += [c - s * (1 - u * .6), c + s * (1 - u * .6)]
+        vs.append(p + d * bend + V((0, 0, H * .88))); fs += [(k, k + 1, k + 3, k + 2), (k + 2, k + 3, k + 5, k + 4), (k + 4, k + 5, k + 6)]; ra += [r.random()] * 7
+    return raw(f"tutam{seed}", vs, fs, special("yaprak", "#5a7a30"), ra)
+def inst(C, me, M_): o = bpy.data.objects.new(me.name, me); o.matrix_world = M_; C.objects.link(o)
+def tf(p, d, s=1, roll=0): return Matrix.Translation(p) @ frame(V(d)).to_4x4() @ Matrix.Rotation(roll, 4, "Y") @ Matrix.Scale(s, 4)
+def trunk(H, r0, r1, z0=0, seed=1, flare=.5):
+    f = lambda a, r, z: r * (1 + flare * max(0, .22 - z) / .22 * (.5 + .5 * math.cos(5 * a + 1)) + .07 * noise.noise(V((math.cos(a) * 1.6, math.sin(a) * 1.6, z * 1.1 + seed))) + .03 * noise.noise(V((math.cos(a) * 7, math.sin(a) * 7, z * 2)))); n = 70; return G["lathe"]([(r0 + (r1 - r0) * (i / n) ** .9, z0 + H * i / n) for i in range(n + 1)], gmat("#8a5230" if CUR == "cam" else "#7a5f48"), (0, 0, 0), (0, 0, 0), 72, f, 60)
+def cam_gercek(C):
+    r = random.Random(4); S = [igne(i) for i in range(5)]; trunk(4.85, .105, .012); tb = G["tube"]; bark = gmat("#8a5230"); z = 2.32
+    for a, h in ((2.6, 1.62), (5.4, 1.9), (.9, .95)): d = V((math.cos(a), math.sin(a), .25)); tb([d * .05 + V((0, 0, h)), d * .12 + V((0, 0, h)), d * .2 + V((0, 0, h + .01))], .016, bark, 8)
+    while z < 4.78:
+        R = (4.98 - z) * .43 + .1; n = r.randint(7, 9); ph = r.uniform(0, 6)
+        for i in range(n):
+            a = ph + 2 * PI * i / n + r.uniform(-.2, .2); L = R * r.uniform(.8, 1.12); up = .18 + (z - 2.3) * .16; d = V((math.cos(a), math.sin(a), 0)); P = [V((0, 0, z)) + d * L * u + V((0, 0, L * (up * u - .48 * u * u + .1 * u ** 3))) for u in (0, .25, .5, .75, 1)]; tb(P, .0075 + .004 * R, bark, 6)
+            k = max(4, int(L / .052))
+            for j in range(k):
+                u = .12 + .88 * (j + .5) / k; q = u * 4; f = min(3, int(q)); p = P[f].lerp(P[f + 1], q - f); dd = (P[f + 1] - P[f]).normalized(); sd = V((-d.y, d.x, 0)); w = (1 - u * .7) * L * .42
+                for s in (-1, 1):
+                    m = max(1, int(w / .13)); e = (dd * .75 + sd * s + V((0, 0, -.12))).normalized()
+                    for t in range(m): inst(C, r.choice(S), tf(p + e * .13 * t, e + V((0, 0, r.uniform(-.12, .1))), r.uniform(.85, 1.2), r.uniform(0, 6)))
+                inst(C, r.choice(S), tf(p, dd + V((r.uniform(-.2, .2), r.uniform(-.2, .2), .25)), r.uniform(.8, 1.1), r.uniform(0, 6)))
+        z += .135 + .02 * r.random()
+    for i in range(5): inst(C, S[0], tf(V((0, 0, 4.72 + i * .03)), (r.uniform(-.3, .3), r.uniform(-.3, .3), 1), .9, i))
+def agac_gercek(C):
+    r = random.Random(8); S = [dalcik(i, c) for i, c in enumerate(("#4f7f34", "#5a8a38", "#456f30", "#6a9440"))]; trunk(2.3, .17, .085, seed=3); tb = G["tube"]; bark = gmat("#7a5f48")
+    Cn = [(0, 0, 3.15, 1.0)] + [(.78 * math.cos(a), .78 * math.sin(a), 2.65 + .2 * (i % 2), .66) for i, a in enumerate([2 * PI * i / 7 for i in range(7)])] + [(.5 * math.cos(a), .5 * math.sin(a), 3.6, .6) for a in (0, 2.1, 4.2)]; core = special("yaprak", "#22361a")
+    for x, y, z, q in Cn:
+        tb([(0, 0, 1.5), (x * .35, y * .35, 1.5 + (z - 1.5) * .5), (x * .8, y * .8, z)], .032, bark, 8); G["ball"](q * .72, (x, y, z), core, (1, 1, .85), 3, .4, 2.4)
+        for i in range(int(330 * q * q)): n = V((r.gauss(0, 1), r.gauss(0, 1), r.gauss(.1, 1))).normalized(); k = r.uniform(.72, 1.05); p = V((x, y, z)) + V((n.x, n.y, n.z * .88)) * q * k; inst(C, r.choice(S), tf(p, n + V((r.uniform(-.6, .6), r.uniform(-.6, .6), r.uniform(-.2, .7))), r.uniform(.8, 1.35), r.uniform(0, 6)))
+def cimen_gercek(C, w=24, d=1.1, n=2600):
+    r = random.Random(17); S = [tutam(i) for i in range(6)]; G["rbox"]((w, d, .05), (0, 0, -.02), special("toprak", "#4a3a24"), .01); pet, yel, red, st = special("kagit", "#f4f0e6"), special("kagit", "#e0b030"), special("kagit", "#c8301e"), special("yaprak", "#4c7030")
+    for i in range(n): inst(C, r.choice(S), Matrix.Translation((r.uniform(-w / 2, w / 2), r.uniform(-d / 2, d / 2), 0)) @ Matrix.Rotation(r.uniform(0, 6), 4, "Z") @ Matrix.Scale(r.uniform(.7, 1.5), 4))
+    for i in range(110):
+        x, q, h = r.uniform(-w / 2, w / 2), r.uniform(-d / 2, d / 3), r.uniform(.14, .24); G["tube"]([(x, q, 0), (x + .01, q, h)], .0022, st, 4, smooth=False); t0 = r.uniform(0, 1)
+        vs, fs, ra = [], [], []; [leaf(vs, fs, ra, V((x + .01, q, h)), V((math.cos(t), -.35, math.sin(t))).normalized(), V((0, -1, .2)).normalized(), .024 if i % 3 else .032, .009 if i % 3 else .034, r) for t in [t0 + 2 * PI * k / (13 if i % 3 else 5) for k in range(13 if i % 3 else 5)]]; C.objects.link(bpy.data.objects.new("cicek", raw("cicek", vs, fs, pet if i % 3 else red, ra))); G["ball"](.007, (x + .01, q - .004, h), yel if i % 3 else special("plastik", "#1a1414"), sub=1)
+OZEL = {"cam": cam_gercek, "agac": agac_gercek, "cimen": cimen_gercek}; HAZIR = {}
+def kur(name, boya=None):
+    """Eşyayı gerçek malzemeyle kurar, koleksiyon döndürür (bir kez kurulur, sonra hazırı verilir)."""
+    global CUR, BOYA
+    key = name + str(sorted((boya or {}).items()))
+    if key in HAZIR: return HAZIR[key]
+    CUR, BOYA = name, dict(boya or {}); PARTS.clear(); C = bpy.data.collections.new(key[:50])
+    if name in OZEL: OZEL[name](C)
+    else: G[name]()
+    for o in list(bpy.data.objects):
+        if o.name.startswith("yok") and not o.users_collection: bpy.data.objects.remove(o)
+    C.objects.link(join(name)); HAZIR[key] = C; return C
+def yerlestir(C, M_=None): e = bpy.data.objects.new(C.name, None); e.instance_type = "COLLECTION"; e.instance_collection = C; e.matrix_world = M_ or Matrix(); bpy.context.scene.collection.objects.link(e); return e
+def temiz(): bpy.ops.wm.read_factory_settings(use_empty=True); MC.clear(); HAZIR.clear(); PARTS.clear()
+ADLAR = ["kova", "cam", "kozalak", "bot", "valiz", "takvim", "pano", "cetvel", "tabak", "saat", "ranza", "fener", "supurge", "kazan", "kelebek_kanat", "kelebek_govde", "tabela", "direk", "direk_dip", "cay", "kavanoz", "agac", "kisla", "zemin_tas", "zemin_tahta", "oda_duvar", "pencere", "tezgah", "raf", "ilan_panosu", "kenar_tasi", "sokak_lambasi", "bank", "cop_kovasi", "cuval", "rulo", "duvar", "radyator", "tavan_lambasi", "saksi", "cimen"]
+def motor(w, h, samples=64, thr=.03):
+    s = bpy.context.scene; s.render.engine = "CYCLES"; c = s.cycles; c.device = "CPU"; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = thr; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 12; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"; s.render.use_persistent_data = False; return s
+if __name__ == "__main__":
+    for n in (sys.argv[1:] or ADLAR): temiz(); C = kur(n); yerlestir(C); (HERE / "blend_gercek").mkdir(exist_ok=True); bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "blend_gercek" / f"{n}.blend"), compress=True); print("OK", n, flush=True)
