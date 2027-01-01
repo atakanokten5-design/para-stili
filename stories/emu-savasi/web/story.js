@@ -196,8 +196,8 @@ export const actorsAt = (f, T) => {
     }
     case 'emus': {
       for (let i = 0; i < 9; i++) {
-        const t0 = 175 + i * 8, p0 = [-4 + i * 1.3, DECK, 1.5 + (i % 3) * 1.2], p1 = [-3.5 + i * 0.9, DECK, -12.5 - (i % 4) * 1.4];
-        const pos = walk(f, t0, t0 + 120, p0, p1), eating = f > t0 + 120 && f > 336;
+        const t0 = 175 + i * 4, p0 = [-9 + i * 2.2, DECK, -5.8 - (i % 3) * 1.0], p1 = [-3.5 + i * 0.9, DECK, -12.5 - (i % 4) * 1.4];
+        const pos = walk(f, t0, t0 + 160, p0, p1), eating = f > t0 + 160;
         out.push(E(T, { step: eating ? 0 : run(f, i), facing: i % 2 ? 1 : -1, peck: eating ? q(0.5 + 0.5 * Math.sin(f * 0.25 + i), 1) : 0, seed: 40 + i, blink: blinkAt(f, 40 + i) }, pos));
       }
       break;
