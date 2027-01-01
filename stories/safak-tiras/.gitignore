@@ -1,0 +1,11 @@
+frames/
+stills/
+node_modules
+web/lib/
+*.wav
+out/
+frames_canli/
+work/*.jpg
+work/*.log
+work/t/
+voice/ham/
