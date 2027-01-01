@@ -15,6 +15,126 @@
  },
  "filmler": [
   {
+   "madde": null,
+   "baslik": "Avustralya ordusu emulara savaşta yenildi",
+   "klasor": "emu-savasi",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Emu_War",
+   "not": "1932: makineli tüfekli askerler emuları durduramadı. Kanca: 'Bir ordu kuşlara savaşı kaybetti.'",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Bir kasabada insanlar haftalarca durmadan dans etti",
+   "klasor": "dans-vebasi-1518",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+   "not": "1518 Strazburg. Sayılar kaynağa göre değişir, kesin sayı verme.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Şehri pekmez seli bastı",
+   "klasor": "pekmez-seli",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+   "not": "Boston 1919: patlayan tanktan cadde boyu pekmez dalgası. Saygılı anlat, kayıplar var.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Bir domuz yüzünden iki ülke savaşın eşiğine geldi",
+   "klasor": "domuz-savasi",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Pig_War_(1859)",
+   "not": "1859 San Juan Adası; tek kayıp domuzdu.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "CIA kediyi casus yapmaya çalıştı",
+   "klasor": "akustik-kedi",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Acoustic_Kitty",
+   "not": "1960'lar; kediyi canlı kahraman yapma, hayvana zarar sahnesi yok.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Başı olmadan 18 ay yaşayan tavuk",
+   "klasor": "bassiz-tavuk-mike",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Mike_the_Headless_Chicken",
+   "not": "1945 Colorado; turneye çıktı, sahibi para kazandı.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Tarihin en kısa savaşı bir çaydan kısa sürdü",
+   "klasor": "en-kisa-savas",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+   "not": "1896; 38–45 dakika. Şiddet gösterme, saat ve bayrak üzerinden anlat.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Tek bir öğrenci için açık kalan tren istasyonu",
+   "klasor": "tek-ogrenci-istasyonu",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Kami-Shirataki_Station",
+   "not": "Japonya, Hokkaido; öğrenci mezun olunca kapandı (2016). Öğrencinin adını verme.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Yakıtı bitip planör gibi süzülen yolcu uçağı",
+   "klasor": "gimli-planoru",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Gimli_Glider",
+   "not": "1983; litre/pound birim hatası. Pilot adları yok, karakterler kurgu.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Hiçbir şey yapmama yarışması",
+   "klasor": "bos-durma-yarismasi",
+   "durum": "fikir",
+   "kaynak": "https://listelist.com/guney-kore-hicbir-sey-yapmama-sporu/",
+   "not": "Seul; kalp atışıyla ölçülüyor. Kazananın adı yok.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Londra'yı kokusu yüzünden meclis kaçtı",
+   "klasor": "buyuk-koku",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Great_Stink",
+   "not": "1858; kanalizasyon sistemi bu yüzden kuruldu.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
+   "madde": null,
+   "baslik": "Bir lale soğanı bir ev fiyatına satıldı",
+   "klasor": "lale-cilginligi",
+   "durum": "fikir",
+   "kaynak": "https://en.wikipedia.org/wiki/Tulip_mania",
+   "not": "1637 Hollanda; abartılı rakamları kaynakla kontrol et, tartışmalı kısmı söyle.",
+   "yayin": null,
+   "post_id": null
+  },
+  {
    "madde": 21,
    "baslik": "Bebeklerin postayla gönderilmesi",
    "klasor": "postayla-bebek",
@@ -340,5 +460,6 @@
   "tur": "yok",
   "not": "14.12.2026: kullanıcı 'yayın için onay sorma' dedi. Üretim oturumu taslağı açınca hemen vidiq_social_post_publish ile planlar. Önceki: haftalık toplu onay (Pazar)."
  },
- "stok_hedefi": 14
+ "stok_hedefi": 14,
+ "fikir_kurali": "2027-01-01 kullanıcı: 'video fikirlerini tekrar araştır, daha ilgi çekici fikirler olsun'. Önce durum 'fikir' olanlardan seç. İyi fikir: gerçek ve kaynaklı, tek cümlede şaşırtan, içinde bir olay ve karakter olan hikâye (Eyfel'i satan adam gibi). YouTube'da en iyi tutma: Kargalar kin (%76), Eyfel basamak (%59). Kuru bilgi (en sık harf, fobi adları) en sona."
 }
