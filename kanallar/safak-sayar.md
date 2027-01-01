@@ -33,6 +33,24 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
 |---|---|---|---|
 | 1 | Veresiye Defteri | (depoda değil) | Instagram Reel: https://www.instagram.com/reel/Dg5ir7nhiNm/ |
 | 2 | Yetenek | `stories/yetenek` | 14.12.2026: YouTube https://www.youtube.com/watch?v=tl_GPK-Zm3I, Instagram (safaksayar5); TikTok elle |
+| 3 | Sayım | (zamanlanmış görev) | YouTube 2026-12-15 17:00 (Windsor geçmişi) |
+| 4 | Telefon Sırası | (zamanlanmış görev) | YouTube 2026-12-16 17:00 (Windsor geçmişi) |
+| 5 | Bot | (zamanlanmış görev) | YouTube 2026-12-17 17:00 (Windsor geçmişi) |
+| 6 | Koş Bekle | (zamanlanmış görev) | YouTube 2026-12-18 17:00 (Windsor geçmişi) |
+| 7 | Koli Günü | (zamanlanmış görev) | YouTube 2026-12-19 17:00 (Windsor geçmişi) |
+| 8 | Nöbet Listesi | (zamanlanmış görev) | YouTube 2026-12-20 17:00 (Windsor geçmişi) |
+| 9 | Yatak Teftişi | (zamanlanmış görev) | YouTube 2026-12-21 17:00 (Windsor geçmişi) |
+| 10 | Mıntıka | (zamanlanmış görev) | YouTube 2026-12-22 17:00 (Windsor geçmişi) |
+| 11 | Çarşı İzni | (zamanlanmış görev) | YouTube 2026-12-23 17:00 (Windsor geçmişi) |
+| 12 | Horlama | (zamanlanmış görev) | YouTube 2026-12-24 17:00 (Windsor geçmişi) |
+| 13 | Şafak Hesabı | (zamanlanmış görev) | YouTube 2026-12-25 17:00 (Windsor geçmişi) |
+| 14 | İkinci Tabak | (zamanlanmış görev) | YouTube 2026-12-26 17:00 (Windsor geçmişi) |
+| 15 | Denetleme | (zamanlanmış görev) | YouTube 2026-12-27 17:00 (Windsor geçmişi) |
+| 16 | Kaç Beden | (zamanlanmış görev) | YouTube 2026-12-28 17:00 (Windsor geçmişi) |
+| 17 | Boş Kova | (zamanlanmış görev) | YouTube 2026-12-29 17:00 (Windsor geçmişi) |
+| 18 | Sağa Dön | (zamanlanmış görev) | YouTube 2026-12-30 17:00 (Windsor geçmişi) |
+| 19 | Bir Şey Soracağım | (zamanlanmış görev) | YouTube 2026-12-31 17:00 (Windsor geçmişi) |
+| 20 | Tıraş | `stories/safak-tiras` (festive dalı, cizgi-hikaye) | planlı 2027-01-02 11:00: YouTube https://www.youtube.com/watch?v=sgEQPRW69Wo; Instagram/TikTok send_later trig_013Y2ktwLBzPuVmSLdpmQUhX |
 
 ## Konu (her gün yeni)
 
