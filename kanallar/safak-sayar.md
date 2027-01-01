@@ -50,7 +50,7 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
 | 17 | Boş Kova | (zamanlanmış görev) | YouTube 2026-12-29 17:00 (Windsor geçmişi) |
 | 18 | Sağa Dön | (zamanlanmış görev) | YouTube 2026-12-30 17:00 (Windsor geçmişi) |
 | 19 | Bir Şey Soracağım | (zamanlanmış görev) | YouTube 2026-12-31 17:00 (Windsor geçmişi) |
-| 20 | Tıraş | `stories/safak-tiras` (festive dalı, cizgi-hikaye) | planlı 2027-01-02 11:00: YouTube https://www.youtube.com/watch?v=sgEQPRW69Wo; Instagram/TikTok send_later trig_013Y2ktwLBzPuVmSLdpmQUhX |
+| – | Tıraş (yayınlanmadı) | `stories/safak-tiras` (festive dalı) | iptal 2027-01-01: kullanıcı diğer oturumdaki videoyu seçti; YouTube sgEQPRW69Wo özel, planı 2028'e atıldı, Studio'dan silinmeli |
 
 ## Konu (her gün yeni)
 
