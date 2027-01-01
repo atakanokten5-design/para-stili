@@ -2,12 +2,13 @@
 
 Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız Şafak Sayar'a özgü olanları söyler.
 
-- Her gün bir zamanlanmış görev ("Şafak Sayar günlük bölüm", 15:11 Europe/Istanbul) bir bölüm yapar, 17:00'de ve Şafak Sayar
-  hesaplarında **sormadan** paylaşır: kullanıcı 14.12.2026'da bunu açıkça istedi. Şafak Sayar videoları Çizgi Evren
+- Stok modu (kullanıcı, 2027-01-01; OTOMASYON.md 7c): zamanlanmış görev ("Şafak Sayar günlük bölüm") bölümleri önceden
+  üretir, her birini kendi gününün **11:00**'ine Şafak Sayar hesaplarında **sormadan** planlar (kullanıcı 14.12.2026'da
+  sormadan paylaşımı istedi). Biçim OTOMASYON.md 7: tam ekran dikey, merak kesiti, hızlı akış. Şafak Sayar videoları Çizgi Evren
   hesaplarına asla gitmez.
 - Süre 45–55 sn (dikey Shorts), metin ~110–135 kelime. Kullanıcı 15.12.2026: "izleyici kaydırmayıp videomuzu izlesin";
-  63–77 sn'lik bölümler neredeyse hiç sonuna kadar izlenmedi. Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6).
-- `shorts.py --kanal "ŞAFAK SAYAR" --baslik "<Başlık>"`.
+  63–77 sn'lik bölümler neredeyse hiç sonuna kadar izlenmedi. Fon müziği zorunlu (OTOMASYON.md 6).
+- Dikey video: `bash engine/paralel.sh <ad> 4` (OTOMASYON.md 7b). Merak kesitinde üstte "ŞAFAK SAYAR" rozeti. Soru kancası kesitten hemen sonra.
 - Gerçek kişi, mekân veya başka içerik üreticisinin esprisi kullanılmaz; referans videodan yalnız fikir alınır.
 
 ## Karakterler ve sesler
@@ -56,13 +57,13 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
 
 ## Başka filmlerden öğrenilenler (uygula)
 
-- Hep dikey Shorts (1080×1920). Altyazı kutusuz, kenarlıklı; satırlar geniş ve dengeli (`tools/shorts.py`, en çok 36 harf, 56 punto):
+- Tam ekran dikey (1080×1920, OTOMASYON.md 7). Altyazı kutusuz, kenarlıklı, geniş ve dengeli satırlar (`engine/dikey.py --yerel`):
   kullanıcı alt alta dizilen dar satırların ekranı kapattığını söyledi.
 - Her karakterin kendi kütüphane sesi var (tablo aşağıda); perde kaydırma yok. Sesler **doğal hızında**: satırı
   hızlandırma (atempo yok); satır uzunsa planı uzat.
 - Duygu etiketi az; yanlış okunan satırı bir kez yeniden üret, fazlasını değil.
-- Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6). Son kare ilk karenin aynısı olmalı: ikisini karşılaştır.
-- Render'ı paralel yap: `bash tools/paralel.sh <ad> 4 0.75` (4 parça, aynı anda), sonra `tools/shorts.py`.
+- Fon müziği zorunlu (OTOMASYON.md 6). Döngülü son yapılabiliyorsa yap (OTOMASYON.md 7).
+- Render'ı paralel yap: `bash engine/paralel.sh <ad> 4` (OTOMASYON.md 7b).
 - Her planın karesine bak (`--stills`): eller, yazılar, etiketler. Bakmadan bitti deme.
 
 ## Bütçe
@@ -72,22 +73,25 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
 
 ## Yükleme (Şafak Sayar hesapları, Windsor.ai; sormadan)
 
-- `_shorts.mp4` dosyasını vidIQ ile barındır (OTOMASYON.md 8: `vidiq_video_upload` localFile) ve `videoUrl` al. Bu yalnız
+- `<ad>_dikey.mp4` dosyasını vidIQ ile barındır (OTOMASYON.md 8: `vidiq_video_upload` localFile) ve `videoUrl` al. Bu yalnız
   barındırmadır: vidIQ'da taslak açma, vidIQ ile paylaşma (vidIQ'daki hesaplar Çizgi Evren'in).
 - Windsor `get_connectors` ile hesapları doğrula. Beklenen: Instagram `17841457690325708` (safaksayar5), YouTube `201484`
   (safaksayar055), TikTok `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`. Başka hesap kullanma.
+- Bölümün günü OTOMASYON.md 7c'ye göre: planlı son Şafak Sayar bölümünden sonraki ilk gün, saat 11:00 (+03:00). Planlı
+  bölümlerin listesi bu dosyanın "Yapılan bölümler" tablosunda (paylaşım sütunu).
 - Ortak metin: bölümün durumunu anlatan tek kısa cümle. Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi. Konuşma dilinde 1 kısa cümle. Hashtag yok
   (#shorts, #reels dahil), YouTube etiketi (tags) yok, emoji yok. Yapay zekâ kokan kalıp yok: "inanılmaz", "işte",
   "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama.
-  - INSTAGRAM: `instagram_create_video_post` (account 17841457690325708, video_url, caption = ortak metin, share_to_feed true).
-    Hemen yayınlar.
-  - YOUTUBE: `youtube_upload_video` (account 201484, video_url, title `Şafak Sayar: <Bölüm>` ≤100 karakter,
-    description = ortak metin, tags verme, category_id "23", made_for_kids false, privacy_status public).
-  - TIKTOK: Windsor yalnız TikTok'un doğruladığı alan adlarından video çeker; vidIQ bağlantısını reddetti (14.12.2026).
-    Bir kez `tiktok_organic_create_video_post` dene (account `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`, caption = ortak metin, video_url).
-    Reddederse yeniden deneme: `_shorts.mp4` dosyasını kullanıcıya gönder ve raporda "TikTok'a elle yükle" de.
-- Bir platform reddederse sebebini yaz, ötekilerle devam et. Aynı videoyu bir hesaba iki kez paylaşma: önce Windsor
-  `get_action_history` ile bugün paylaşılmış mı bak.
+  - YOUTUBE: hemen `youtube_upload_video` (account 201484, video_url, title `Şafak Sayar: <Bölüm>` ≤100 karakter,
+    description = ortak metin, tags verme, category_id "23", made_for_kids false, privacy_status "private",
+    publish_at `<gün>T11:00:00+03:00`). YouTube o saatte herkese açar.
+  - INSTAGRAM ve TIKTOK Windsor'da ileri tarihe planlanamaz: `mcp__claude-code-remote__send_later` ile `<gün>T11:00:00[Europe/Istanbul]`
+    için bir hatırlatma kur. Mesajı kendi başına yeterli yaz: videoUrl, ortak metin, hesap id'leri ve şu adımlar:
+    Instagram `instagram_create_video_post` (account 17841457690325708, video_url, caption, share_to_feed true); TikTok bir kez
+    `tiktok_organic_create_video_post` (account `_000WKwpsdqQbifbqT9HOSOVhMme4gqI2Qnu`, caption, video_url), reddederse
+    yeniden deneme ve kullanıcıya "TikTok'a elle yükle" de, videoUrl'yi ver. Önce `get_action_history` ile o gün zaten
+    paylaşılmış mı bak; paylaşıldıysa tekrar paylaşma.
+- Bir platform reddederse sebebini yaz, ötekilerle devam et.
 
 ## Rapor
 

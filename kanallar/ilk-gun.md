@@ -2,12 +2,12 @@
 
 Ortak adımlar `OTOMASYON.md` içinde. Bu dosya yalnız "İlk Gün" serisine özgü olanları söyler.
 
-- Günde 1 bölüm. Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile her gün **17:00**'ye zamanlanır.
+- Stok modu (kullanıcı, 2027-01-01; OTOMASYON.md 7c): bölümler önceden üretilir, her biri kendi gününe Çizgi Evren'in 3 hesabında (Instagram, TikTok, YouTube) vidIQ ile **13:00**'e zamanlanır. Biçim OTOMASYON.md 7: tam ekran dikey, merak kesiti, hızlı akış; örnek `stories/ilk-gun-asci-hizli`.
   Kullanıcı otomatik yayını onayladı. Meslek izleyici yorumlarından seçilir (zamanlanmış görevin istemi).
-- Süre 45–55 sn (dikey Shorts), metin ~110–135 kelime. Kullanıcı 14.12.2026: uzun bölümler sonuna kadar izlenmiyor (Kurye 63 sn, sonuna kadar izleyen %0,5). Render'ı 4 parçaya bölüp paralel çalıştır. Fon müziği ve döngülü son zorunlu (OTOMASYON.md 6).
+- Süre 45–55 sn (dikey Shorts), metin ~110–135 kelime. Kullanıcı 14.12.2026: uzun bölümler sonuna kadar izlenmiyor (Kurye 63 sn, sonuna kadar izleyen %0,5). Render'ı 4 parçaya bölüp paralel çalıştır. Fon müziği zorunlu (OTOMASYON.md 6), döngülü son yapılabiliyorsa (OTOMASYON.md 7).
 - Ses bütçesi günde en fazla 500 kredi.
 - ElevenLabs akış adı: `İlk Gün — Bölüm <N> — <Meslek>`.
-- `shorts.py --kanal "İLK GÜN" --baslik "<Meslek>"`.
+- Dikey video: `bash engine/paralel.sh <ad> 4` (OTOMASYON.md 7b). Merak kesitinde üstte "İLK GÜN: <MESLEK>" rozeti.
 
 ## Seri
 
@@ -46,18 +46,18 @@ bir kahraman nesne (Atakan'ın tuhaf hareketinin nesnesi). Sette mesleği anlata
 
 ## Yükleme (vidIQ, Çizgi Evren'in üç hesabı)
 
-- `_shorts.mp4` dosyasını vidIQ ile barındır (OTOMASYON.md 7) ve `videoUrl` al.
+- `<ad>_dikey.mp4` dosyasını vidIQ ile barındır (OTOMASYON.md 8) ve `videoUrl` al.
 - `vidiq_social_account_list` ile canPublish=true hesapları al. Beklenen: YouTube UCjLhisDN_OhBbDMOW1kd0gw,
   TikTok `_000TLZqtub4UveXjM2u7L1l9a-tCbtWCUFm`, Instagram 29589614000700942.
 - `vidiq_social_post_draft_create` ile tek taslak. Ortak metin: bölümü anlatan tek kısa cümle ve alt satırda
   "Atakan'ın sıradaki ilk günü hangi meslek olsun?" (yorumdan meslek seçimi buna bağlı). Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi. Konuşma dilinde 1 kısa cümle. Hashtag yok
   (#shorts, #reels dahil), YouTube etiketi (tags) yok, emoji yok. Yapay zekâ kokan kalıp yok: "inanılmaz", "işte",
-  "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama. Üç hedef de **aynı saatte, bugün 17:00** (Europe/Istanbul, +03:00):
-  - INSTAGRAM: bugün 17:00
-  - TIKTOK: bugün 17:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
-  - YOUTUBE: bugün 17:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek>` (≤100 karakter),
+  "kaçırma", "bu videoda", "hiç düşündün mü", ünlem yağmuru, "X değil, Y" kalıbı, üçlü sıralama. Üç hedef de **aynı saatte, bölümün günü 13:00** (Europe/Istanbul, +03:00; gün: OTOMASYON.md 7c):
+  - INSTAGRAM: <gün> 13:00
+  - TIKTOK: <gün> 13:00, privacyLevel PUBLIC_TO_EVERYONE, allowComment true, musicUsageConfirmed true, isAiGenerated true
+  - YOUTUBE: <gün> 13:00, privacyStatus public, categoryId 23, başlık `İlk Gün: <Meslek>` (≤100 karakter),
     tags verme
-- Taslak hazırsa `vidiq_social_post_publish`. 17:00 geçmişse üçünü birlikte 15 dk sonrasına koy (yine aynı saat). Bir hedef reddedilirse sebebini
+- Taslak hazırsa `vidiq_social_post_publish`. O gün için Çizgi Evren'de zaten bir İlk Gün varsa sonraki boş güne koy. Bir hedef reddedilirse sebebini
   düzeltmeyi dene; düzelmezse kalanları yayınla ve raporla.
 - Ücretli vidIQ aracı (compose vb.) kullanma. Yalnız bu üç Çizgi Evren hesabına paylaş.
 - Dosyayı ayrıca kullanıcıya da gönder (SendUserFile varsa).

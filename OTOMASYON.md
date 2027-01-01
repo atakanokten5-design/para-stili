@@ -1,8 +1,8 @@
 # Günlük para-stili skeç filmleri
 
 Kullanıcının skeç videoları bu depodaki para-stili motoruyla, kâğıt kukla stilinde yapılır. İki seri var, her biri
-her gün bir zamanlanmış görevle bir bölüm çeker: Çizgi Evren'in "İlk Gün" serisi (`kanallar/ilk-gun.md`, 10:47) ve Şafak
-Sayar (`kanallar/safak-sayar.md`, 16:41). Profilde sesler, karakterler, setler ve teslim yazar. Profil bu dosyayla çelişirse profil geçerlidir.
+zamanlanmış görevlerle önceden stoğa bölüm çeker (7c): Çizgi Evren'in "İlk Gün" serisi (`kanallar/ilk-gun.md`, yayın 13:00) ve Şafak
+Sayar (`kanallar/safak-sayar.md`, yayın 11:00). Profilde sesler, karakterler, setler ve teslim yazar. Profil bu dosyayla çelişirse profil geçerlidir.
 
 Önce `SKILL.md` ve `STIL_KITABI.md` dosyalarını oku. Örnek film: `stories/laleden-yapay-zekaya/`; yeni hikâye `stories/_sablon/` kopyalanarak başlar.
 
@@ -89,26 +89,65 @@ Shorts sonunda video fark edilmeden başa dönsün, izleyici yeniden izlesin. Ö
 - Yorum çağrısı ("Sıradaki meslek ne olsun? Yorumlara yaz!") sesli değil, bir önceki planın üstünde yazı olarak durur.
 - İlk planın sesi (cızırtı vb.) son planda da çalar, böylece ses de dikişsiz geçer.
 
-## 7. Render ve dikey video
+## 7. Biçim: tam ekran dikey, merak kesiti, hızlı akış (kullanıcı, 2027-01-01)
+
+Kullanıcı örnek `stories/ilk-gun-asci-hizli/` kurgusunu onayladı: "bu biçimde stoğu üret". Her bölüm böyle yapılır.
+
+- **Tam ekran 9:16.** Film ortada küçük kutu değil, bütün ekranı kaplar: `node render.mjs <ad> --dikey`. Her plan
+  `SHOTS[i].dikey = { pan, k }` ile kadrajlanır (pan: 16:9 genişliğinin kesri, + = sağ; k varsayılan 1.5, küçük k daha
+  yakın). Konuşan yüz ve kahraman nesne pencerenin içinde kalır. 2B yazılar (etiket, rozet, yorum çağrısı) `globalThis.__VIEW`
+  ile pencerenin içine yerleşir (örnek: `ilk-gun-asci-hizli/story.js` `rozet`, `kaynak.js` `ctaBanner`).
+- **Merak kesiti (0–3 sn).** Film, hikâyenin en merak uyandıran anından 2–3,5 sn'lik bir kesitle açılır (örnekte patronun
+  fişi). Kesit sonucu tam vermez, soru bırakır. Sonra kısa bir rozet ("1 SAAT ÖNCE", "SABAH", "3 GÜN ÖNCE") ve hikâye baştan.
+  O an, hikâyede geldiğinde yeniden oynar. Serinin kendi kancası (İlk Gün: Ferhat'ın cümlesi ve "1. GÜN"; Şafak Sayar: soru)
+  kesitten hemen sonra gelir.
+- **Hızlı akış.** Plan, satırın etrafında sıkı kesilir: satır başlamadan en fazla 0,15 sn önce, bitince en fazla 0,2 sn sonra.
+  Satırlar arasında boşluk yok; konuşmasız aksiyon planı en fazla 2 sn. Sahneyi yalnız tarif eden anlatıcı cümlesi
+  (görüntü zaten gösteriyorsa) çıkar. Kart 1,5 sn. Her kesmede kısa kayma geçişi. Sesler asla hızlandırılmaz.
+- **Nasıl kurulur.** Hikâyeyi önce doğrusal yaz (`kaynak.js`: planlar, satırlar, oyunculuk mutlak zamanla). `story.js`
+  yalnız kaynaktan parçaları sırayla oynatır (`SEG = [[t0, t1, {pan, k}], ...]`; satırlar, efektler ve kart zamanları
+  parçalara göre kendiliğinden taşınır). Kalıp: `stories/ilk-gun-asci-hizli/story.js`; onu kopyala, yalnız `SEG`'i yaz.
+  Müzik (`audio/muzik.py`) yeni zamanlara göre yazılır. `DUR × 30` tam sayı olmalı.
+- Döngülü son isteğe bağlı: son plan kesitin ilk karesine bağlanabiliyorsa yap; yoksa film finalde biter.
+
+## 7b. Render
 
 ```bash
 cd engine
+node render.mjs <ad> --dikey --scale=0.5 --stills=<her parçanın ortası> --cols=7   # kadrajlara BAK
 node render.mjs <ad> --cues && python3 audio/mix.py ../stories/<ad>
-node render.mjs <ad> --name=<ad>
-cd .. && python3 tools/shorts.py stories/<ad> stories/<ad>/out/<ad>.mp4 stories/<ad>/out/<ad>_shorts.mp4 \
-  --baslik "<Skeç adı>" --kanal "<KANAL ADI>"
+bash paralel.sh <ad> 4            # 4 parça paralel, 1080x1920, altyazı dikey.py --yerel ile
+# -> stories/<ad>/out/<ad>_dikey.mp4
 ```
 
-- `render.mjs` çıktısı `out/<ad>.mp4` değilse, `out/` içindeki en yeni mp4'ü kullan.
-- Tam boy render yaklaşık 1,7 sn/kare sürer (30 sn film ≈ 26 dk). Uzun komutu arka planda çalıştır ve bitmesini bekle.
-- **Siyah yazı kartında ve bölüm kartında altyazı yok** (kullanıcı, 15.12.2026): `tools/shorts.py` bu planlarda altyazıyı
-  kendisi atlar. Videoda kartları ve her konuşan karakterin sesini kontrol et; biri bozuksa paylaşma.
-- Shorts videosundan 3 kare alıp bak. `ffprobe` ile süre ve ses akışını kontrol et.
+- Altyazı altta, uygulama düğmelerinin üstünde; siyah kart ve bölüm kartında altyazı yok (dikey.py bunu kendisi yapar).
+- `tools/shorts.py` (kutulu eski biçim) artık kullanılmaz.
+- Videodan 5 kare al ve bak: yüz kesik mi, yazı taşıyor mu, altyazı yazının üstüne biniyor mu. `ffprobe` ile süre ve ses.
+
+## 7c. Stok ve yayın takvimi (kullanıcı, 2027-01-01: "stok yap, gün gün planla, çakışmasın")
+
+Bölümler önceden üretilir ve her biri kendi gününe planlanır. Bir çalışma, aşağıdakilerden biri gerçekleşene kadar bölüm
+üretmeye devam eder (her bölüm tamamlanıp commit'lenip planlandıktan sonra sıradakine geçilir):
+ElevenLabs kalan kredisi 3000'in altına inerse, serinin stoku 14 günü doldurursa (`yayin` tarihi gelecekte olan bölümler)
+ya da bu çalışmada 3 bölüm yapıldıysa.
+
+Yeni bölümün günü: serinin planlı son bölümünden sonraki ilk gün (bugün değil; en erken yarın). Yayın saatleri
+(Europe/Istanbul). Saatler vidIQ'nun Türkçe YouTube Shorts ve TikTok verisine göre seçildi (2027-01-01; hesabın kendi
+verisi henüz yetmiyor, hepsi aynı saatte paylaşıldı):
+
+| seri | hesaplar | saat |
+|---|---|---|
+| Para filmleri | Çizgi Evren (YouTube, Instagram, TikTok) | 09:00 |
+| İlk Gün | Çizgi Evren (YouTube, Instagram, TikTok) | 13:00 |
+| Şafak Sayar | Şafak Sayar (YouTube, Instagram, TikTok) | 11:00 |
+
+Aynı hesapta iki paylaşım arası en az 4 saat. vidIQ'nun ücretsiz planı YouTube'a günde 3 yükleme izin verir; TikTok'ta da
+bir limit var. Bir hedef limit yüzünden reddedilirse başka araca geçme, raporla.
 
 ## 8. Yükleme
 
 Profildeki "Yükleme" bölümüne göre. Dosya barındırma her kanalda aynı:
-`vidiq_video_upload` (localFile) ile `_shorts.mp4` dosyasını yükle, verilen komutu çalıştır, hazır olana kadar uploadId'yi
+`vidiq_video_upload` (localFile) ile `<ad>_dikey.mp4` dosyasını yükle, verilen komutu çalıştır, hazır olana kadar uploadId'yi
 yokla ve `videoUrl` al.
 
 ## 9. Kaydet
