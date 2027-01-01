@@ -123,7 +123,8 @@ const water = new THREE.Mesh(new THREE.CircleGeometry(7, 40), waterMat); water.r
 water.userData.nd = waterNd; scene.add(water);
 // ground
 const g0 = add(new THREE.PlaneGeometry(3000, 3000), texSet(M.red, 600, 600), 0, 0, 0, world, { cast: false }); g0.rotation.x = -Math.PI / 2;
-const fieldBase = add(new THREE.PlaneGeometry(110, 60), texSet(M.wheat, 30, 16), 0, 0.01, -42, world, { cast: false }); fieldBase.rotation.x = -Math.PI / 2;
+const fieldBase = add(new THREE.PlaneGeometry(110, 60), texSet(M.wheat, 30, 16), 0, 0.03, -42, world, { cast: false }); fieldBase.rotation.x = -Math.PI / 2;
+fieldBase.material.polygonOffset = true; fieldBase.material.polygonOffsetFactor = -4; fieldBase.material.polygonOffsetUnits = -8; // no z-fight with the dirt
 // wheat rows (box strips with a top)
 for (let z = -14; z > -36; z -= 1.7) { const h = 0.85 + 0.1 * Math.sin(z * 1.3); const r = add(tbox(110, h, 1.1, 1.2), texSet(M.wheat, 60, 1), 0, h / 2, z, world); }
 // fence along z=-10 with a section that falls
@@ -151,7 +152,7 @@ const gum = (x, z, h = 8, s = 1) => { const g = new THREE.Group(); g.position.se
 // scrub bushes
 const scrub = (x, z, s = 1) => { const b = add(new THREE.SphereGeometry(0.9 * s, 10, 8), M.scrub, x, 0.5 * s, z, world); b.scale.y = 0.7; return b; };
 { const r = P.rng(32); for (let i = 0; i < 40; i++) { const x = -70 + r() * 140, z = -6 + r() * 50; if ((Math.abs(x - 2) < 7 && z < 8) || (Math.abs(x + 34) < 8 && z > 18) || (Math.abs(x - 39) < 5 && Math.abs(z - 14) < 4) || (x > -12 && x < 2 && z > 5 && z < 14)) continue; scrub(x, z, 0.6 + r() * 0.8); }
-  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; scrub(WH.x + Math.cos(a) * 11, WH.z + Math.sin(a) * 8, 0.8 + (i % 3) * 0.3); } }
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, x = WH.x + Math.cos(a) * 11, z = WH.z + Math.sin(a) * 8; if (Math.hypot(x - 39.5, z - 14.5) < 4.5) continue; scrub(x, z, 0.8 + (i % 3) * 0.3); } }
 const hide = scrub(39.6, 15.6, 0.95); // the ambush bush
 // far red hills
 { const rt = P.rng(45); for (let i = 0; i < 14; i++) { const a = rt() * Math.PI * 2, d = 520 + rt() * 160; const h = add(new THREE.SphereGeometry(90 + rt() * 60, 20, 10), i % 2 ? M.hillR : M.hillR2, Math.cos(a) * d, -46, Math.sin(a) * d, world, { cast: false }); h.scale.y = 0.35; } }
@@ -209,7 +210,8 @@ class Card {
   draw(key, fn) {
     if (key === this.key) return; this.key = key;
     const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH); g.setTransform(CW / 600, 0, 0, CH / 1000, 0, 0);
-    const p = new T.Pen(g); fn(p); this.t.needsUpdate = true;
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; // reused canvas: never inherit the last drawer's state
+    const p = new T.Pen(g); g.save(); fn(p); g.restore(); this.t.needsUpdate = true;
   }
 }
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());

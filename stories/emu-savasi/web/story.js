@@ -38,7 +38,8 @@ export const LIGHTS = {
     skyTop: '#5f78c0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.14, gain: '#fff2e2', waterDeep: '#3d5a86', waterShal: '#d99a6e',
     glint: '#ffe2a8', vig: 0.26, shadowExt: 18 },
 };
-export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
+// ambush/jam look north-east: swing the sun so shadows fall sideways, not toward the lens
+export const lightFor = (S, f) => ({ ...LIGHTS[S.light], ...(S.id === 'ambush' || S.id === 'jam' ? { az: 300 } : {}) });
 
 // ---------- places ----------
 const S1 = [1.7, DECK, -3.5], S2 = [-0.4, DECK, -3.3];       // hook soldiers

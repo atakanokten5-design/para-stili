@@ -127,6 +127,10 @@ Render stills at each shot's middle plus the transitions and key actions: `node 
 - Mirrored text. Turkish letters missing or wrong. A detached-part card offset the wrong way.
 - Extrude material groups: 0 = caps, 1 = sides+top.
 - Missing ink: debug the edge-only output. Ink radius ~2.5 px at 1080. The sky counts as far depth, not a card.
+- **Ground flicker (z-fighting)**: never lay two ground planes 1 cm apart. Far from the lens they swap each frame. Lift the top plane at least 3 cm and set `polygonOffset` (factor −4, units −8) on its material, or do not overlap them at all.
+- **Ghost (half-transparent) characters**: a card canvas is reused for a different actor. A draw function that sets `globalAlpha` and does not restore it makes the next actor see-through. The kit's `Card.draw` now resets the state and wraps `fn` in save/restore; keep it. In your own fx code, always `g.save()` … `g.restore()`.
+- **Shadows toward the lens** read as a reflection under the feet. If a shot looks toward the sun's side, swing `az` for that shot in `lightFor` so shadows fall sideways.
+- Check flicker by numbers, not only stills: measure the mean frame-to-frame difference of the lower half inside each shot; a spike without a camera kick or an event is a bug.
 Send the sheet to the user with a one-line shot summary in Turkish ("Sahnelerin ön izlemesi hazır: ..."), then start the full render.
 
 ### 4.7 Sound (`audio.py` → stems → `mix.py`)

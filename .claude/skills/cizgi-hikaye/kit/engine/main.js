@@ -262,7 +262,8 @@ class Card {
   draw(key, fn) {
     if (key === this.key) return; this.key = key;
     const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH); g.setTransform(CW / 600, 0, 0, CH / 1000, 0, 0);
-    const p = new T.Pen(g); fn(p); this.t.needsUpdate = true;
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; // reused canvas: never inherit the last drawer's state
+    const p = new T.Pen(g); g.save(); fn(p); g.restore(); this.t.needsUpdate = true;
   }
 }
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
