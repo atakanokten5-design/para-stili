@@ -19,6 +19,8 @@ videoları düzeltmek içindir. Konu, metin, süre, ses bütçesi, lisanslı ses
 - **Görünüm.** Karakterler çizgi (skill'in kişileri: gus, ivy, leo, max); karakter dışındaki her şey Blender'da modellenmiş,
   gerçek malzemeli, gerçek gölgeli. Eksik eşya ya da mekân kutu ve silindirle geçiştirilmez: `esyalar.py` / `mekanlar.py` ve
   `gercek.py` (`T`) içinde ayrıntılı modellenir, KATALOG.md'ye yazılır, `otomasyon` dalına gönderilir.
+  Kullanıcı 01.01.2027: "Yaptığın her videodaki modelleri kütüphanene ekle". Videoda kullanılan her yeni modelin `model/`, `blend/` dosyası ve
+  KATALOG.md satırı dala gönderilmeden video bitmiş sayılmaz; aynı şey ikinci kez modellenmez.
 - **Kadro.** Şafak Sayar: Kemal = leo, Murat = max, Çavuş = gus, üniforma `ortak.h` `dress()`. Diğer serilerde `ortak.h`
   kopyalanmaz: sahne dosyası `kutuphane.h`'yi alır ve kendi kıyafet işlevini yazar (Atakan kırmızı kep ve meslek kıyafeti,
   Ferhat kalın bıyık; dönem filminde dönem kıyafeti). Karakterin cinsiyeti sesine uyar.

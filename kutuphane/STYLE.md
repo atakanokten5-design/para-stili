@@ -134,7 +134,7 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 
 41. **Kamera yaklaşınca arka plan tırtıklanmaz.** Çam dalları ve lambalar testere gibi olmuştu. Sebep: derinlik ızgarasındaki sert basamaklar. `sahne.py` artık derinliği yumuşatır (`yumusat`), bu adım atlanmaz.
 
-42. **Altyazı espriyi kapatmaz.** "boş!" yazısı kovadan çıkan kelebeğin üstüne binmişti. Şaka nesnesi göründüğü anda üstünde altyazı olmaz: yazı daha önce biter ya da nesne başka yere konur.
+42. **Altyazı espriyi kapatmaz.** "boş!" yazısı kovadan çıkan kelebeğin üstüne binmişti. Şaka nesnesi göründüğü anda üstünde altyazı olmaz: yazı daha önce biter ya da nesne başka yere konur. Nesne zaten eldeyse de geçerli: ikinci "boş!" yazısı kovanın üstüne gelmişti, kovanın altına indirildi (`yazi.py`). Sekip düşen nesne de yüzün ve kepin önünden geçmez, yana açılır.
 
 43. **Bir şeyin içinden çıkan nesne ağzından çıkar.** Kelebek kovanın ön yüzünün önünde belirmişti. Nesne önce küçük ve kabın ağzının içinde görünür, sonra büyüyerek yükselir.
 
