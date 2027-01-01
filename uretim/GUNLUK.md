@@ -1,11 +1,17 @@
-# Günlük üretim: her gün 12:00'de bir film, onaysız yayın
+# Günlük üretim: her gün 09:00'da bir film, onaysız yayın
 
 Çizgi Evren hesapları (YouTube, Instagram, TikTok) için listelist.com'daki 35 bilgiden her gün bir film yayınlanır. Sıra,
 durum ve hesap kimlikleri `uretim/kuyruk.json` dosyasında.
 
 Zamanlanmış görev **Üretim** (günde iki kez) yeni bir oturum açar, bu dosyadaki 0–6. adımları uygular, bir film üretir
-ve onu **onay sormadan** kendi gününün 12:00'sine planlar (`durum: "planlandi"`). Stokta `stok_hedefi` kadar gelecek
+ve onu **onay sormadan** kendi gününün 09:00'una planlar (`durum: "planlandi"`). Stokta `stok_hedefi` kadar gelecek
 tarihli film varsa yeni film başlatmaz.
+
+**Stok modu (kullanıcı, 2027-01-01: "stoğu üret, limit bitene kadar çalış, gün gün planla, çakışmasın").** Bir çalışma
+film bitirip planladıktan sonra durmaz, sıradakine geçer; şunlardan biri olunca durur: ElevenLabs kalan kredisi 3000'in
+altında, stok `stok_hedefi` (14) dolu, ya da bu çalışmada 3 film yapıldı. Yayın saatleri ve çakışma kuralı
+`otomasyon` dalındaki `OTOMASYON.md` 7c'de: para filmi 09:00, İlk Gün 13:00 (ikisi de Çizgi Evren), Şafak Sayar 11:00
+(kendi hesapları). Saatler vidIQ'nun Türkçe Shorts ve TikTok verisine göre seçildi; hesabın kendi verisi henüz yetmiyor.
 
 Kullanıcı 14.12.2026'da "yayın için onay sorma" dedi (`kuyruk.json` → `onay`). Haftalık toplu onay kalktı.
 
@@ -51,7 +57,14 @@ güncelle. Metnin kaynağı `uretim/metin/filmler_*.py`; değiştirirsen `python
   - İlk 3 sn'de görüntü hareketli olur; boş set, yavaş açılış ya da logo yok.
   - Giriş, arka plan ya da tekrar eden cümle kes. Her cümle yeni bilgi ya da yeni görüntü getirir.
 - İskelet `STIL_KITABI.md` "Kurgu" bölümünden gelir: 0–2 sn sahne, ilk 8 sn'de kart, skeç ve bölüm kartı.
-- Son plan açılış planına bağlanır: döngü. Örnek: `stories/postayla-bebek/shots/kapi.js`.
+- **Merak kesiti ve hızlı akış (kullanıcı, 2027-01-01; onaylanan örnek `otomasyon` dalında `stories/ilk-gun-asci-hizli`).**
+  - Film, hikâyenin en merak uyandıran görüntüsünden 2–3 sn'lik bir kesitle açılır (iddia cümlesi bu kesitin üstünde
+    söylenir), sonra "YANLIŞ" / "DOĞRU AMA…" kartı ve hikâye baştan. Kesit sonucu tam vermez.
+  - Planlar satırın etrafında sıkı kesilir: satırdan önce en fazla 0,15 sn, sonra en fazla 0,2 sn. Satır arası boşluk yok,
+    konuşmasız plan en fazla 2 sn, kart 1,5 sn. Görüntünün zaten gösterdiğini anlatan cümle çıkar. Ses hızlandırılmaz.
+  - Kurulum kalıbı: hikâyeyi doğrusal yaz, `story.js` kaynaktan parçaları sırayla oynatsın (`SEG`); örnek dosya
+    `otomasyon` dalında `stories/ilk-gun-asci-hizli/story.js` (`git show origin/otomasyon:stories/ilk-gun-asci-hizli/story.js`).
+- Son plan açılış planına bağlanabiliyorsa bağla (döngü). Örnek: `stories/postayla-bebek/shots/kapi.js`.
 - Sağlık, fobi ya da ruh sağlığı konularında alay etme, saygılı anlat.
 
 ## 2. Setler ve sahneler (metin → hazirlaniyor)
@@ -119,10 +132,15 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 .
 - Dikey videodan 4 kare çıkar ve hepsine bak.
 - Bir şey bozuksa yayına gönderme. Düzelt, düzeltemiyorsan kullanıcıya yaz.
 
-## 5. Yayın taslağı (12:00, Europe/Istanbul)
+## 5. Yayın taslağı (09:00, Europe/Istanbul)
 
-- Yayın zamanı: kuyruktaki en son `yayin` tarihinden sonraki ilk gün, saat 12:00. O tarih yarından önceyse yarın 12:00.
-  Format: `YYYY-MM-DDT12:00:00+03:00`.
+- Yayın zamanı: kuyruktaki en son `yayin` tarihinden sonraki ilk gün, saat 09:00. O tarih yarından önceyse yarın 09:00.
+  Format: `YYYY-MM-DDT09:00:00+03:00`. Üç hedefin **her birine** bu `publishAt` verilir.
+- YouTube de o gün çıkmalı, üretildiği gün değil (eskiden YouTube hedefi taslak açılınca hemen yayınlandı, Instagram ve
+  TikTok günler sonra). Yayından sonra YouTube hedefinin `scheduled` ve `scheduledFor` değerinin o gün olduğuna bak. vidIQ
+  YouTube'u hemen yayınladıysa ya da ileri tarihe alamıyorsa, YouTube hedefini taslağa koyma; onun yerine Windsor
+  `youtube_upload_video` (account 188008, video_url = vidIQ videoUrl, privacy_status "private", publish_at o gün 09:00+03:00,
+  category_id "23", made_for_kids false, tags yok) kullan.
 - `vidiq_video_upload` aracına `localFile` ile dikey videoyu ver. Aracın verdiği komutu çalıştır, sonra aynı araca
   `uploadId` ver.
 - Açıklama kuralı (kullanıcı, 14.12.2026): sade, insan yazmış gibi, konuşma dilinde. Hashtag yok (`#Shorts` dahil),
@@ -142,7 +160,7 @@ python dikey.py ../stories/<klasor> ../stories/<klasor>/out/<ad>_dikey_ham.mp4 .
   onaysız yayını istedi). Sonuçta üç hedefin de `scheduled` olduğuna bak; reddedilen hedefi bir kez düzeltip yeniden dene,
   olmazsa kullanıcıya yaz.
 - Kuyruğu güncelle: `durum: "planlandi"`, `post_id`, `yayin: "<tarih saat>"`.
-- `SendUserFile` ile dikey videoyu gönder (`status: "proactive"`): kısa başlık ve "<gün> 12:00'ye planlandı" notu.
+- `SendUserFile` ile dikey videoyu gönder (`status: "proactive"`): kısa başlık ve "<gün> 09:00'a planlandı" notu.
 
 ## 6. Kayıt
 
