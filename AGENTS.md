@@ -1,5 +1,11 @@
 # AGENTS.md
 
+**Varsayılan video stili artık `cizgi-hikaye` (kullanıcı, 2027-01-01: "bu skilli para stili yerine kur").** Yeni bir çizgi
+film / animasyonlu kısa video isteğinde `.claude/skills/cizgi-hikaye/SKILL.md` dosyasını oku ve onu uygula: dikey
+1080x1920, düz 2B fasulye kafalı karakter kartları, boyalı ve mürekkep çizgili 3B dünya, kullanıcının seslendirmesine
+göre zamanlama, müzik ve efektler sesin yarı seviyesinde. Aşağıdaki para-stili kuralları yalnız eski filmleri düzeltmek
+ya da kullanıcı açıkça "para stili" isterse geçerlidir. "Asla alma" kuralları ve kaynak doğrulama her iki stilde de geçerli.
+
 This repository is a skill for making 16:9 money-story films in a paper-puppet style (three.js + Canvas 2D, puppeteer frame
 capture, no framework).
 

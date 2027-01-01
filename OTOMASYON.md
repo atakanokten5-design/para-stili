@@ -1,10 +1,50 @@
-# Günlük para-stili skeç filmleri
+# Günlük skeç filmleri (cizgi-hikaye stili)
 
 Kullanıcının skeç videoları bu depodaki para-stili motoruyla, kâğıt kukla stilinde yapılır. İki seri var, her biri
 zamanlanmış görevlerle önceden stoğa bölüm çeker (7c): Çizgi Evren'in "İlk Gün" serisi (`kanallar/ilk-gun.md`, yayın 13:00) ve Şafak
 Sayar (`kanallar/safak-sayar.md`, yayın 11:00). Profilde sesler, karakterler, setler ve teslim yazar. Profil bu dosyayla çelişirse profil geçerlidir.
 
 Önce `SKILL.md` ve `STIL_KITABI.md` dosyalarını oku. Örnek film: `stories/laleden-yapay-zekaya/`; yeni hikâye `stories/_sablon/` kopyalanarak başlar.
+
+## Video stili: cizgi-hikaye (kullanıcı, 2027-01-01: "bu skill artık para stili yerine, bütün otomasyonlara")
+
+Yeni bölümler ve filmler artık para-stili motoruyla (`engine/`) değil, `cizgi-hikaye` skill'iyle yapılır:
+`.claude/skills/cizgi-hikaye/SKILL.md` dosyasını oku ve onun 4. bölümündeki yapım adımlarını uygula. Örnek film:
+`stories/eyfel-satan-adam/` (Paris 1925, 28 sn; `web/main.js` dünya, `web/roman.js` kadro, `web/story.js` planlar,
+`audio.py` müzik ve efekt, `mix.py` seviye).
+
+Bu dosyadaki ve profillerdeki kurallar aynen geçerli: konu seçimi, kaynak kontrolü, süre ve kanca, merak kesiti ve hızlı akış (satırın
+etrafında sıkı kesim), ses bütçesi, lisanslı kütüphane sesleri, kuklanın cinsiyeti sesine uyar, stok ve yayın saatleri,
+yükleme ve açıklama kuralları, "Asla alma" listesi. Değişen kısımlar şunlar:
+
+- **Görünüm.** Dikey 1080x1920, 30 fps. Düz 2B fasulye kafalı karakter kartları, boyalı ve mürekkep çizgili 3B dünya
+  (three.js, alan derinliği). Kâğıt kukla, `engine/render.mjs`, `paralel.sh`, `dikey.py` ve `DIKEY` pan/k tablosu artık
+  kullanılmaz.
+- **Kurulum.** `bash .claude/skills/cizgi-hikaye/kit/tools/setup.sh stories/<klasor>`. Kadro `web/roman.js`
+  içindeki `OUTFITS` ile çizilir; her değişiklikten sonra `cat web/toonbase.js web/roman.js > web/toon.js`. Eyfel
+  örneğinde silindir şapka, takım elbise ve kravat, el nesnesi (`holdR`/`holdL`: `letter`, `bag`), `shh`, `tip`,
+  `give` pozları ve `blush` hazır.
+- **Ses tek parça.** Anlatıcı (Barış, `eleven_v4`, `generations_count` 1) ve karakter replikleri ayrı kütüphane
+  sesleriyle üretilir, sonra metin sırasıyla tek `voice.mp3` dosyasında art arda dizilir (aralar en fazla 0,15 sn).
+  Sesler kesilmez, hızlandırılmaz, yeniden zamanlanmaz. Kelime zamanları ElevenLabs sonucundaki `words` alanından ya da
+  `python3 timing.py voice.mp3 script.txt --out work` ile alınır. Film tam olarak ses kadar sürer (`TOTAL` = süre × 30).
+- **Plan.** `work/PLAN.md`, sonra dünya (`web/main.js` içinde `// ---------- world ----------` ile
+  `// ---------- cards ----------` arası), kadro ve `web/story.js` (SHOTS, kameralar, lens, oyuncular, efektler).
+  Dar dikey kadraj: 4 m'de ve 40 derecede yatay genişlik yalnız ±0,8 m; karakterleri derinlikte diz.
+- **Kareler.** `node render.mjs stills/a "<her planın ortası>"` ve `python3 sheet.py stills/a stills/sheet_a.jpg`.
+  Temas sayfasına bak: kesik kafa, kadraj dışında kalan karakter, karanlık gece planı. Düzeltmeden render alma.
+- **Yazı.** Altyazı yok (skill kuralı; kullanıcı isterse eklenir). "YANLIŞ" / "DOĞRU AMA…" kancası anlatıcının
+  cümlesiyle ve görüntüyle verilir; kart gerekirse `fxAt` içinde 2B kart olarak 1,5 sn çizilir, üstünde altyazı olmaz.
+- **Müzik ve efekt.** `audio.py` müziği (`music.wav`) ve efektleri (`sfx.wav`) yazar, sonra
+  `python3 mix.py voice.mp3 music.wav sfx.wav`: müzik sesin tam −6 dB altında, efektler −6 dB ya da altında
+  (çıktıdaki ölçümü kontrol et). Seriye uyan müzik: hafif, komik, majör (İlk Gün, Şafak Sayar), dönem filminde dönem
+  havası (Eyfel'de musette valsi).
+- **Render.** `mkdir frames` ve 3 paralel süreç: `node render.mjs frames 0-<N/3>` … (4 çekirdekte ~17 kare/dk,
+  28 sn'lik film ~50 dk, 55 sn'lik film ~1,5 saat). Bitince `bash finish.sh "<Başlık>"` → `out/<Başlık>.mp4`
+  (loudnorm −14, CRF 17) ve `out/qa_sheet.jpg`. QA sayfasına ve videodan 4 kareye bak. Yükleme bu `out/*.mp4` ile yapılır.
+- Bir çalışmada en fazla 2 bölüm (render süresi yüzünden); stok hedefi ve kredi sınırı değişmedi.
+
+Bu yüzden aşağıda 5 (Sahneler), 6 (müzik dosyası `audio/muzik.py`), 7 (`--dikey`, `SEG`, rozetler `__VIEW`) ve 7b (Render) yalnız eski para-stili bölümleri düzeltmek içindir; yeni bölümde yerlerine yukarıdaki adımlar geçer. 7'deki merak kesiti ve hızlı akış kuralları geçerlidir.
 
 ## 1. Kurulum
 
