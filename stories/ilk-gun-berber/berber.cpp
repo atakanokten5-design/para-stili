@@ -111,7 +111,7 @@ A otur(Sahne& s, const std::string& n, Key ilk) {
   Actor olc(n, {}); olc.key(ilk); const double kalk = 1.325 - olc.headAbove() ; A a = s.kim(n, {0, kalk, 0}, {0, -0.05, 0}); a->key(ilk);
   N o = esya("onluk"); o->pos = {0, 0, 0.76}; kutuphane::elde(*s.w, o); return a;
 }
-const vec3 KES{0.6, 1.79, 0.02};   // havayı kesen makasın yeri (Atakan'a göre)
+const vec3 KES{0.75, 1.74, 0.02};   // havayı kesen makasın yeri (Atakan'a göre)
 /** Atakan oturanın başında makasla havayı keser; öbür elinde tarak. */
 void kes(Sahne& s, const A& a, double bas = 0, double son = 9) {
   auto git = [=](double t) { const double u = smoothstep(bas, bas + 0.25, t); return KES + vec3{-0.10 * (1 - u) + 0.07 * std::sin(t * 3.1) * u, -0.10 * (1 - u) + 0.022 * std::sin(t * 12.5) * u, 0}; };

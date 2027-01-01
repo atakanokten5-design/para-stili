@@ -7,7 +7,7 @@ def rozet(ad, satir, y, px, zemin, renk):
     for i, s in enumerate(satir): d.text((540 * K, (20 + px * .28 + px * 1.28 * (i + .5)) * K), s, font=f, fill=renk, anchor="mm")
     t = Image.new("RGBA", (1080, 1920)); t.paste(im.resize((1080, im.height // K), Image.LANCZOS), (0, int(y - h / 2 - 20))); t.save(P / f"{ad}.png")
 SARI, KOYU = (255, 209, 64, 255), (34, 26, 28, 255)
-ROZ = {"kesit1": (["İLK GÜN: BERBER"], 205, 62, .0), "dis1": (["YARIM SAAT ÖNCE"], 205, 62, .0), "tanit1": (["1. GÜN"], 205, 78, .0), "gecmis1": (["6 YILDIR"], 205, 66, .0), "son2": (["Sıradaki meslek ne olsun?", "Yorumlara yaz!"], 290, 54, .15)}
+ROZ = {"kesit1": (["İLK GÜN: BERBER"], 145, 62, .0), "dis1": (["YARIM SAAT ÖNCE"], 205, 62, .0), "tanit1": (["1. GÜN"], 205, 78, .0), "gecmis1": (["6 YILDIR"], 205, 66, .0), "son2": (["Sıradaki meslek ne olsun?", "Yorumlara yaz!"], 150, 50, .15)}
 def isle(ad, sepya):
     if not (H / f"{ad}.mp4").exists() or (P / f"{ad}.mp4").stat().st_mtime > (H / f"{ad}.mp4").stat().st_mtime and "--yeni" in sys.argv: shutil.copy(P / f"{ad}.mp4", H / f"{ad}.mp4")
     g = "[0:v]" + ("colorchannelmixer=.62:.31:.10:0:.28:.63:.09:0:.24:.28:.38:0,eq=saturation=.85," if sepya else "") + "null[a]"; gir = ["-i", str(H / f"{ad}.mp4")]

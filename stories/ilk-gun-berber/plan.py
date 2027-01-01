@@ -27,7 +27,8 @@ for ad, sure, sat, ses in P:
     cue += [dict(k=s[0], t=round(t + s[1], 3), **({"dur": s[2]} if len(s) > 2 else {})) for s in ses]; t += sure
 for x, y in zip(cap, cap[1:]): x[2] = y[1] - .005 if y[1] - x[2] < .18 else x[2]
 cap.append(["", 99, 100])
-(D / "berber_timing.txt").write_text("\n".join(T) + "\n"); (D / "berber_altyazi.h").write_text("f.captions = {" + ", ".join('{"%s", %.3f, %.3f}' % tuple(c) for c in cap) + "};\n")
+(D / "berber_timing.txt").write_text("\n".join(T) + "\n"); [c.__setitem__(2, c[2] - .11) for c in cap if c[0] == "evladım."]     # yazı sonraki çekime sarkmasın
+(D / "berber_altyazi.h").write_text("f.captions = {" + ", ".join('{"%s", %.3f, %.3f}' % tuple(c) for c in cap) + "};\n")
 (D / "audio/cues.json").write_text(json.dumps(dict(DUR=round(t, 4), cues=cue, lines=lines, cekim={p[0]: round(sum(round(q[1] * 30) / 30 for q in P[:i]), 4) for i, p in enumerate(P)})))
 for l, (k, f, a, b, w) in S.items(): subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(b - a), "-i", str(D / f"voice/ham/{f}.mp3"), "-af", f"afade=t=in:d=0.012,afade=t=out:st={b - a - .03}:d=0.03", "-ac", "1", "-ar", "48000", str(D / f"voice/satir/{l}.wav")], check=True)
 (D / "voice/satirlar.json").write_text(json.dumps([dict(id=l, kim=v[0], text=" ".join(w[0] for w in v[4])) for l, v in S.items()], ensure_ascii=False, indent=1)); (D / "voice/ses.json").write_text(json.dumps({"kaynak": "ElevenLabs eleven_v4. Anlatıcı cr2lC2WaRs7cWjykJZFc, Ferhat xtPlXcRNvdlUVw2QsITM, Atakan 0yPH5QBdN7W2kpLjfaL4, Hasan amca V6jwrhELTameIoMZ1qOx (Dede Hasan).", "ayri_sesler": True, "perde": {}}, ensure_ascii=False))
