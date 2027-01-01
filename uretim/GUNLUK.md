@@ -49,8 +49,14 @@ yükleme ve açıklama kuralları, "Asla alma" listesi. Değişen kısımlar şu
   (çıktıdaki ölçümü kontrol et). Seriye uyan müzik: hafif, komik, majör (İlk Gün, Şafak Sayar), dönem filminde dönem
   havası (Eyfel'de musette valsi).
 - **Render.** `mkdir frames` ve 3 paralel süreç: `node render.mjs frames 0-<N/3>` … (4 çekirdekte ~17 kare/dk,
-  28 sn'lik film ~50 dk, 55 sn'lik film ~1,5 saat). Bitince `bash finish.sh "<Başlık>"` → `out/<Başlık>.mp4`
+  28 sn'lik film ~50 dk, 55 sn'lik film ~1,5 saat). Bitince Blender geçişi (aşağıda), sonra `finish.sh` → `out/<Başlık>.mp4`
   (loudnorm −14, CRF 17) ve `out/qa_sheet.jpg`. QA sayfasına ve videodan 4 kareye bak. Yükleme bu `out/*.mp4` ile yapılır.
+- **Blender efekt geçişi (kullanıcı, 2027-01-01: "Blenderlıyı seçelim"; her filmde zorunlu).** Kareler bitince
+  `pip install bpy` ve `apt-get install -y libegl1 libgl1 libegl-mesa0` (yoksa), sonra 3 paralel süreç:
+  `python3 .claude/skills/cizgi-hikaye/kit/tools/canli.py frames frames_canli 0-<N/3>` … (kare başına ~1,4 sn).
+  Parlama, sis parıltısı, renk canlılığı, hafif lens renk kayması ekler. Sonra `FRAMES=frames_canli bash
+  .claude/skills/cizgi-hikaye/kit/tools/finish.sh "<Başlık>"`. Yayına giden video bu sürümdür. Gece planında bir kareye
+  bak: parlama yüzü ya da yazıyı yutmamalı. `frames_canli/` git'e girmez.
 - Bir çalışmada en fazla 2 film (render süresi yüzünden); stok hedefi ve kredi sınırı değişmedi.
 
 ## 0. Hazırlık
