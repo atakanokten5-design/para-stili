@@ -138,7 +138,8 @@ Rewrite the cue table for the story; the synths stay. `audio.py` writes only ste
 
 ### 4.8 Render + finish
 - Run `node render.mjs frames "0-<N-1>"` with Bash `run_in_background`, watched by a Monitor loop that reports progress and catches errors or process exit. `RESUME=1` continues after an interruption. Don't run heavy Python at the same time on small machines. Progress notes to the user are in Turkish ("1.000 karenin 400'ü çizildi").
-- Run `bash finish.sh "Title"` with the Turkish video title. It applies one linear gain to about −14 LUFS plus a −1 dBFS peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet. Frozen spans ≥0.4 s or black frames need a fix. If the script uses the title as a file name and Turkish letters break it, pass an ASCII title and rename the MP4 afterwards.
+- Blender pass, required for every film (user, 2027-01-01: "Blenderlıyı seçelim"). Install once if missing: `pip install bpy` and `apt-get install -y libegl1 libgl1 libegl-mesa0`. Then run 3 parallel processes over the frame ranges: `python3 kit/tools/canli.py frames frames_canli a-b`. It adds bloom, fog glow, a colour lift and a slight lens fringe, at about 1.4 s a frame. Check one night frame: the glow must not swallow faces or badges. Keep `frames_canli/` out of git.
+- Run `FRAMES=frames_canli bash finish.sh "Title"` with the Turkish video title. This Blender version is the one that gets posted. It applies one linear gain to about −14 LUFS plus a −1 dBFS peak limiter, encodes H.264 CRF 17 + AAC, runs freeze/black and loudness QA, and writes `out/qa_sheet.jpg`. Look at the sheet. Frozen spans ≥0.4 s or black frames need a fix. If the script uses the title as a file name and Turkish letters break it, pass an ASCII title and rename the MP4 afterwards.
 - Deliver the MP4 with SendUserFile and a few lines in Turkish on what each shot shows. Then offer, in Turkish, captions ("altyazı"), tweaks ("düzeltme") or the next idea from the list ("listeden sıradaki fikir").
 
 ## Engine gotchas (kept in the kit; keep them if rebuilding)
@@ -154,5 +155,5 @@ Rewrite the cue table for the story; the synths stay. `audio.py` writes only ste
 - `main.js`: renderer, toon materials, world, cards (1200x2000 CanvasTexture planes, origin at soles), passes colour (RT samples 4) → normal/depth → ink+grade (saturation, gain/lift, vignette, flash) → DOF to screen. It exposes `window.renderFrame(f)` and `window.ready`.
 - `story.js` exports SHOTS, `shotAt`, `camAt`, `dofAt`, LIGHTS/`lightFor`, `worldAt`, `actorsAt(f, T)`, `fxAt(f, T)`. All are pure functions of the frame.
 - `render.mjs`: Playwright → `renderFrame(f)` → `toDataURL('image/jpeg', .95)` → `frames/f0000.jpg`.
-- `mix.py`: gated-RMS level lock (music and SFX at 50 % of the voice). `finish.sh`: linear loudness gain, limiter, encode, QA.
+- `mix.py`: gated-RMS level lock (music and SFX at 50 % of the voice). `canli.py`: Blender compositor pass (bloom, fog glow, colour, lens fringe). `finish.sh`: linear loudness gain, limiter, encode, QA; `FRAMES=` picks the frame folder.
 - Characters: the Pen API from mromidev/claude-animated-shorts `templates/bridge/toon.ts`, extended in the same module scope by the cast file.
