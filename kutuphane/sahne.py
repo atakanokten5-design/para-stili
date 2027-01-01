@@ -54,7 +54,7 @@ def bvh(me):
 def cek(ad):
     t0 = time.time(); tk = lambda a: print('   ', ad, a, round(time.time() - t0, 1), flush=True); J = json.loads((P / f"{ad}.json").read_text()); s = bpy.context.scene
     for o in list(s.collection.objects): bpy.data.objects.remove(o)
-    s = motor(W, H, SPP, .04); s.render.use_persistent_data = True; dis = any(d.get("esya") == "kisla" for d in J["duran"]); gece = J["isik"] in ("night", "street") and dis; sun, se, sd, c1, c2, sk, ex = ISIK["gece" if gece else J["isik"]]; s.view_settings.exposure = ex
+    s = motor(W, H, SPP, .04); s.render.use_persistent_data = True; dis = any(d.get("esya") in ("kisla", "berber_cephe") for d in J["duran"]); ayna = any(d.get("esya") == "berber_aynasi" for d in J["duran"]); gece = J["isik"] in ("night", "street") and dis; sun, se, sd, c1, c2, sk, ex = ISIK["gece" if gece else J["isik"]]; s.view_settings.exposure = ex
     w = s.world or bpy.data.worlds.new("w"); s.world = w; gok(w, c1, c2, sk, .85 if dis and not gece else 0)
     KO = [(d, koy(d, i)) for i, d in enumerate(J["duran"])]
     if dis:
@@ -66,10 +66,13 @@ def cek(ad):
     if J["isik"] == "dusk" or gece:
         for x in (-5.6, 3.55): light("POINT", "sokak", (x, 6.2, 3.27), 130, (1, .68, .36), shadow_soft_size=.12)
         light("POINT", "kapi", (1.04, 6.9, 2.5), 60, (1, .68, .36), shadow_soft_size=.1)
+    if J["isik"] == "dusk":
+        for d in J["duran"]:
+            if d.get("esya") == "berber_cephe": [light("POINT", "tabela", pt((d["M"][12] + x, 3.8, d["M"][14] + .62)), 45, (1, .68, .36), shadow_soft_size=.07) for x in (-1.75, .85)]
     if gece:
         for l in J["lambalar"]: light("POINT", "lamba", pt(l["yer"]), 38 * l["k"], l["renk"][:3], shadow_soft_size=.07)
     if gece: o = light("AREA", "projektor", (-2.5, -5, 4.2), 340, (1, .84, .62), size=1.2); aim(o, (0, .5, .9))
-    K_ = CV @ mm(J["kamera"]); kd = bpy.data.cameras.new("k"); kd.sensor_fit = "VERTICAL"; kd.angle_y = math.radians(J["fov"] + PAY); kd.clip_end = 400; kd.clip_start = .05; kam = bpy.data.objects.new("k", kd); kam.matrix_world = K_; s.collection.objects.link(kam); s.camera = kam; kd.dof.use_dof = True; kd.dof.focus_distance = -K_.translation.y + .1; kd.dof.aperture_fstop = 1.6
+    K_ = CV @ mm(J["kamera"]); kd = bpy.data.cameras.new("k"); kd.sensor_fit = "VERTICAL"; kd.angle_y = math.radians(J["fov"] + PAY); kd.clip_end = 400; kd.clip_start = .05; kam = bpy.data.objects.new("k", kd); kam.matrix_world = K_; s.collection.objects.link(kam); s.camera = kam; kd.dof.use_dof = True; kd.dof.focus_distance = -K_.translation.y + .1 if J["kisiler"] or not J["elde"] else abs(-K_.translation.y - J["elde"][0][0]["M"][14]); kd.dof.aperture_fstop = 1.6
     tk('kuruldu')
     # derinlik ızgarası (gölge bedenleri ve eldeki eşyalar yokken)
     bpy.context.view_layer.update(); gx, gy = 181, 321; ty = math.tan(kd.angle_y / 2); tx = ty * W / H; R3 = K_.to_3x3(); eye = K_.translation; GR = []; T_ = []
@@ -85,22 +88,32 @@ def cek(ad):
                 if h and (l := ((w_ := m_ @ h) - eye).length) < en: en, yer = l, w_
             GR.append(motora(yer))
     GR = yumusat(GR, K_, gx, gy)
-    tk('derinlik'); EL = []
+    tk('derinlik'); EL = []; OTURAN = []
     for e in J["elde"]: EL.append([koy(d, 900 + i) for i, d in enumerate(e)])
     for L in EL: [gizle(o) for o in L]
     if len(EL) > 2:     # kelebeğin beş duruşundan biri gölge atsın, kalanı atmasın
-        for L in EL[-4:]: [setattr(o, "visible_shadow", False) for o in L]
-    for k in J["kisiler"]: golge_kisi(k, s)
+        for L, e in list(zip(EL, J["elde"]))[-4:]: e[0].get("esya") == "onluk" or [setattr(o, "visible_shadow", False) for o in L]
+    for k in J["kisiler"]:
+        for o in golge_kisi(k, s):
+            ayna and setattr(o, "visible_glossy", False)     # gölge bedeni aynada görünmesin
+            if k["yer"][1] < 0: OTURAN.append(o)
     s.render.film_transparent = False; f = P / f"{ad}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); yaz(f"{ad}.bin", Image.open(f), GR, gx, gy); t1 = time.time()
     # eldeki eşyalar tek tek, aynı ışıkta
     hep = [o for o in s.collection.objects if o.type in ("MESH", "EMPTY")]; [gizle(o) for o in hep]; s.render.film_transparent = True; iv = K_.inverted(); s.cycles.samples = SPP * 2
+    for o in OTURAN: o.hide_render = True     # oturanın gölge bedeni üstündeki önlüğün yakasını karartmasın
+    def kutu(o):
+        P_ = [o.matrix_world @ ((q.matrix_world if o.type == "EMPTY" else Matrix()) @ V(c)) for q in (o.instance_collection.objects if o.type == "EMPTY" else [o]) for c in q.bound_box]; return [(min(p[i] for p in P_), max(p[i] for p in P_)) for i in range(3)]
+    KT = [[kutu(o) for o in L] for L in EL]; ONL = [e[0].get("esya") == "onluk" for e in J["elde"]]; deg = lambda a, b: all(x[0] < y[1] and y[0] < x[1] for x, y in zip(a, b))
     for n, L in enumerate(EL):
+        for m_, M2 in enumerate(EL):      # aynı yerde duran öbür duruşlar (açık/kapalı makas, dönen baş) ışığı kesmesin
+            ic = m_ != n and not ONL[n] and not ONL[m_] and any(deg(a, b) for a in KT[m_] for b in KT[n])
+            for o in M2: o.hide_render = ic
         bpy.context.view_layer.update(); pts = []
         for o in L:
             for q in (o.instance_collection.objects if o.type == "EMPTY" else [o]): mw = o.matrix_world @ (q.matrix_world if o.type == "EMPTY" else Matrix()); pts += [iv @ (mw @ V(c)) for c in q.bound_box]
         u = [(-p.x / p.z / tx + 1) / 2 for p in pts]; v = [(-p.y / p.z / ty + 1) / 2 for p in pts]; m_ = .012; u0, u1, v0, v1 = max(0, min(u) - m_), min(1, max(u) + m_), max(0, min(v) - m_), min(1, max(v) + m_)
         if u1 - u0 < .01 or v1 - v0 < .01: u0, u1, v0, v1 = .4, .6, .4, .6
-        [gizle(o, True) for o in L]; s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = u0, u1, v0, v1; s.render.resolution_percentage = 100 if HIZLI else 140; f = P / f"{ad}_e{n}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); [gizle(o) for o in L]; im = Image.open(f)
+        [gizle(o, True) for o in L]; s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = u0, u1, v0, v1; buyuk = (u1 - u0) * (v1 - v0) > .18; s.cycles.samples = SPP if buyuk else SPP * 2; s.render.resolution_percentage = 100 if HIZLI or buyuk else 140; f = P / f"{ad}_e{n}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); [gizle(o) for o in L]; im = Image.open(f)
         pw, ph = round(W * s.render.resolution_percentage / 100), round(H * s.render.resolution_percentage / 100); a0, b0 = int(u0 * pw) / pw, int(v0 * ph) / ph; a1, b1 = a0 + im.width / pw, b0 + im.height / ph; z = -(iv @ (CV @ V(json.loads(json.dumps(J["elde"][n][0]["M"]))[12:15]).to_4d()).to_3d()).z
         yaz(f"{ad}_e{n}.bin", im, [motora(K_ @ V(((2 * a - 1) * tx * z, (2 * b - 1) * ty * z, -z))) for b in (b1, b0) for a in (a0, a1)], 2, 2)
     s.render.use_border = s.render.use_crop_to_border = False; s.render.resolution_percentage = 100; print("PLAKA", ad, "plan", round(t1 - t0), "sn, toplam", round(time.time() - t0), "sn", flush=True)

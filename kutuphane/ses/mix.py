@@ -158,6 +158,10 @@ def fx(c):
         put(sfx, t, band(x, 3000, 11000) * .09 * c.get('g', 1))
     elif k == 'tangir':    # tray / spoon on metal
         put(sfx, t, bell(hz('C6') * 1.37, .9, .3)); put(sfx, t + .05, bell(hz('G6') * 1.11, .7, .22)); put(sfx, t, click(8, 800, 6000, .3))
+    elif k == 'makas':     # makas şıkırtısı: iki kısa metal tık
+        for dt, f in ((0, 3150), (.055, 2500)): put(sfx, t + dt, bell(f * rng.uniform(.98, 1.02), .12, .16)); put(sfx, t + dt, click(7, 2500, 9000, .16))
+    elif k == 'pervane':   # vantilatör: kanat uğultusu (ton), d saniye
+        n = int(max(d, .5) * SR); tt = np.arange(n) / SR; x = sum(np.sin(2 * np.pi * f * tt) * g for f, g in ((92, 1), (184, .5), (276, .3))) * (.7 + .3 * np.sin(2 * np.pi * 23 * tt)); put(sfx, t, x * np.minimum(1, np.minimum(tt / .35, (n / SR - tt) / .25)).clip(0, 1) * .09)
     elif k == 'davul': put(sfx, t, boom(.7, 90, 45, .7)); put(sfx, t + .02, click(20, 150, 2000, .3))
     elif k == 'gulus':     # a short crowd laugh
         n = int(1.4 * SR); tt = np.arange(n) / SR; x = np.zeros(n)

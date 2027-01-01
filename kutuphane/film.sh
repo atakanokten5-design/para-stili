@@ -18,9 +18,8 @@ fi
 F=$(realpath "$1") || die "sahne dosyası yok"; shift; D=$(dirname "$F"); A=$(basename "$F" .cpp); export PLAKA=$D/plaka; cd "$D"; mkdir -p plaka plan
 HEP=$(awk 'NF&&$1!~/^#/{print $1}' "${A}_timing.txt"); [ -n "$HEP" ] || die "${A}_timing.txt boş"
 case $IS in
-plaka) H=; [ "$1" = --hizli ] && { H=--hizli; shift; }; L=${*:-$HEP}; python3 "$S/scripts/short.py" stills "$F" "$(echo $L | sed 's/ /:0,/g;s/$/:0/')" > plaka/dokum.log 2>&1 || { tail -20 plaka/dokum.log; die "sahne derlenmedi ya da durdu"; }
+plaka) H=; [ "$1" = --hizli ] && { H=--hizli; shift; }; L=${*:-$HEP}; for p in $L; do rm -f plaka/$p.png plaka/$p.bin; done; python3 "$S/scripts/short.py" stills "$F" "$(echo $L | sed 's/ /:0,/g;s/$/:0/')" > plaka/dokum.log 2>&1 || { tail -20 plaka/dokum.log; die "sahne derlenmedi ya da durdu"; }
   set -- $L; Y=(); Z=(); while [ $# -gt 0 ]; do Y+=($1); [ -n "$2" ] && Z+=($2); shift 2 2>/dev/null || shift; done
-  for p in $L; do rm -f plaka/$p.png plaka/$p.bin; done
   "$V/bin/python" "$K/sahne.py" plaka ${Y[*]} $H > plaka/a.log 2>&1 & [ ${#Z[@]} -gt 0 ] && "$V/bin/python" "$K/sahne.py" plaka ${Z[*]} $H > plaka/b.log 2>&1 & wait
   for p in $L; do [ -s plaka/$p.bin ] && echo "$p hazır" || { grep -h Error plaka/[ab].log | tail -3; die "$p arka planı çizilmedi (plaka/a.log, b.log)"; }; done ;;
 kare) python3 "$S/scripts/short.py" stills "$F" "$1" ;;

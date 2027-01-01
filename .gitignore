@@ -20,3 +20,5 @@ stories/*/plan/
 stories/*/kontrol/
 kontrol/
 *.plugin
+stories/*/voice/ham/
+*.blend1

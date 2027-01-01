@@ -37,6 +37,7 @@ para-stili filmine çevirirken:
 | atakan | Atakan | genç, `hair short` koyu, `hat: { style: 'kep', col: '#c0392b' }` (kırmızı kep), mesleğin kıyafeti + mesleğe uygun bir el nesnesi | 0yPH5QBdN7W2kpLjfaL4 (sakin) |
 | ferhat | Kıdemli Ferhat | kalın `moustache`, `brows: 'sly'`, biraz geniş gövde (`bodyW`), mesleğin kıyafeti | xtPlXcRNvdlUVw2QsITM (kendinden emin, komik) |
 | garson | Garson | ince, siyah yelek (`GARSON` in `stories/ilk-gun-asci/shots/_ortak.js`) | BYEWHFyDLw2N4T4XAVh8 (Mert, doğal) |
+| hasan | Hasan amca (yaşlı müşteri) | kel, gözlük, ince kır bıyık, kahverengi hırka, kasket (`amca` in `stories/ilk-gun-berber/berber.cpp`) | V6jwrhELTameIoMZ1qOx (Dede Hasan, tatlı) |
 
 Diğer karakterler (müşteri, patron…) gerekirse `creative_list_voices` (languages `tr`) ile seç ve bu tabloya ekleyip commit'le,
 böylece sonraki bölümlerde aynı ses kullanılır.
@@ -74,3 +75,4 @@ Meslek ve neden seçildiği, senaryo doc linki, film süresi, videonun indirme l
 |---|---|---|---|---|
 | 1 | Kurye | https://claude.ai/artifact/7YMfaW4sfjpKVsRmDNEann | (eski HyperFrames) | 2026-12-13 |
 | 2 | Aşçı | https://claude.ai/artifact/EjkG5aBBd5QMsxb7uirdUe | stories/ilk-gun-asci | 2026-12-14 17:00 |
+| 3 | Berber (deneme) | satırlar `stories/ilk-gun-berber/plan.py` içinde | stories/ilk-gun-berber | PAYLAŞILMADI: kullanıcı 01.01.2027 deneme istedi, paylaşma dedi. Bu mesleği yeniden yapma, kullanıcı istemeden de yükleme |

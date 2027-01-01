@@ -57,6 +57,25 @@ Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyan�
 | duvar | harpuştalı blok duvar, 4.6 x 2.9 m | dip ortası |
 | ilan_panosu, sokak_lambasi, bank, cop_kovasi, kenar_tasi, cimen | avlu eşyaları | dibi |
 
+### Berber dükkânı
+
+| ad | ne | köken ve ölçü |
+|---|---|---|
+| berber_koltugu | kırmızı deri, krom ayaklı berber koltuğu | dibi; oturak 0.56 m |
+| onluk | oturanı örten mavi berber önlüğü | koltuk merkezinin 0.76 m önü, zemin; `elde()` ile, karakterin önünde |
+| berber_aynasi | ampullü kemerli ayna (gerçekten yansıtır) | cam ortası, duvar arkada |
+| berber_tezgahi | mermer üstlü çekmeceli tezgâh, şişeler, havlular | dibi, arkası z = 0; 2.9 m, üstü 0.90 |
+| berber_cephe | dükkân cephesi: tuğla, tente, vitrin, kapı; tabelası boş | dibi, ön yüz; tabela yazısı (-0.45, 3.28, z + 0.166), 3.44 x 0.48 |
+| berber_diregi | kırmızı, mavi, beyaz berber direği | ortası, duvar |
+| zemin_dama | siyah beyaz karo döşeme | üstü y = 0 |
+| vantilator | ayaklı eski vantilatör, kanatsız ve ön kafessiz | dibi; kanat ekseni 1.30 m |
+| vantilator_kanat, vantilator_kafes | pervane ve ön kafes | göbek ortası; kanat `elde()` ile düz döner |
+| vantilator_ayak, vantilator_bas | vantilatörün iki parçası | dibi; baş ayrı döner |
+| makas_acik, makas_kapali | berber makası | perçin; ağız +x, sapı x = -0.103 |
+| tarak, el_aynasi | bağa tarak, saplı ayna | ortası / cam ortası, sapı -0.27 |
+| peruk, kasket | siyah kabarık peruk, yünlü kasket | baş ortası / dip ortası |
+| bez, para | sarı cam bezi, dört kâğıt para | tutma yeri |
+
 Hazır avlunun tamamı tek satır: `kutuphane::avlu(s, gece)` ya da `yard(...)`. Hazır oda: `room(...)`, `window(...)`, `bunk(...)`.
 
 Önizleme: `onizleme/katalog1.png`, `katalog2.png`, `katalog3.png`

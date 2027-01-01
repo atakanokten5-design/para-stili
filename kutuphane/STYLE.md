@@ -141,6 +141,10 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 44. **Tabelalar okunur.** Kepler ve ağaç tabelaları kapatıyordu. Tabelanın alt kenarı, en yakın planda bile en uzun kepin üstünde kalır, kadrajdan taşmaz.
 
 45. **Ses sonu yumuşak biter, parlaklık ölçülür.** Son 0,15 saniyede ses kısılır. Her klibin ortalama parlaklığı 0,40–0,55 arasında mı diye ölçülür, akşam sahneleri de buna dahildir.
+46. **Oturanı örten eşya karakterin önünde durur.** Berber önlüğünün eteğinden koltuğun ayaklığı, yakasının içinden siyah boşluk görünüyordu. Örten eşya alttakinden her yönde en az 5 cm geniş olur, yaka yakından kontrol edilir.
+47. **El eşyayı tutan yerden görünür.** El aynası önlüğün arkasında kalmış, sonra da yüzü kapatmıştı. Eşya konduktan sonra üç şeye bakılır: el görünüyor, eşya yüzü kapatmıyor, başka eşyanın arkasında kalmıyor.
+48. **Saç ve şapka kesilmez.** Çok yüksek çizilen saçın tepesi düz kesik çıkmıştı. Kafadan yukarı en çok yarım kafa boyu çizilir, daha yükseği kütüphane eşyası olur.
+49. **Dönen ve konumunu değiştiren parça ayrı denetlenir.** Pervanede siyah lekeler vardı. Hareketli her parçanın tek başına görüntüsüne bakılır.
 
 ---
 
