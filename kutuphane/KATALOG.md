@@ -118,6 +118,19 @@ Kalabalık: aynı motor kişisi her çizimden önce başka kıyafetle giydirilir
 | savas_gemisi | üç direkli, yelkenli savaş gemisi | su hattının ortası, y = -0.98; 11 birim, pruva +x |
 | guverte | gemi güvertesi, küpeşte, direk, çarmıh, arkada dalgalı deniz | güvertenin ortası, yüzey 0 |
 
+### 1960'lar, gizli servis (örnek: `claude/festive-turing-ftkna3` dalında `stories/akustik-kedi`)
+
+| ad | ne | köken ve ölçü |
+|---|---|---|
+| kedi_otur, kedi_bak, kedi_bak2, kedi_uyur, kedi_yuru1..4 | tekir kedi: oturur, sağa ya da sola bakar, uyur, dört kare yürür | dibi, başı +x; oturunca 0.42 m; sahnede 1.15 ölçek |
+| minibus | 1960'lar gözetleme minibüsü; gerçek kapı, cam, çamurluk | tekerleklerin altı, burnu +x; 4.3 x 2 m |
+| buro_masa | ceviz masa; panel ziyaretçiye (-y), çekmeceler oturana | zemin ortası; üstü 0.76 |
+| banker_lambasi, makara_teyp, dosya_dolabi | yeşil camlı lamba, makaralı teyp, dört çekmeceli dolap | dibi |
+| ayakli_tahta | ayaklı tahta, yazı yüzü 1.5 x 1.0 m | ayakların ortası; yüz ortası 1.55 m |
+| kedi_sepeti, mama_kabi, dosya | hasır sepet, mama kabı, karton dosya (sahnede 0.78 ölçek) | dibi / dibi / ortası |
+
+Model denetimi: `onizleme/denet.py <ad> "x,y,z" "kamera>hedef"` (STYLE 55).
+
 Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanlar.py` ve `gercek.py` (OZEL) içine ekle.
 
 ### Çağrı merkezi ve ev (örnek: `stories/ilk-gun-cagri-merkezi`)

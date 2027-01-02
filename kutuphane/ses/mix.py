@@ -191,6 +191,14 @@ def fx(c):
         n = int(max(d, .4) * SR); tt = np.arange(n) / SR; u = (tt % .62) / .62; f = 430 + 210 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) ** .7 + 14 * np.sin(2 * np.pi * 26 * tt); ph = 2 * np.pi * np.cumsum(f) / SR; x = sum(np.sin(ph * h) * g for h, g in ((1, 1), (2, .7), (3, .5), (4, .25), (5, .15))) * np.sin(np.pi * np.clip(u * 1.12, 0, 1)) ** .5; put(sfx, t, band(x, 350, 4200) * np.minimum(1, (n / SR - tt) / .06).clip(0, 1) * .055 * c.get('g', 1))
     elif k == 'motor':     # taksi motoru: alçak uğultu, d saniye, ortada yükselir
         n = int(max(d, .5) * SR); tt = np.arange(n) / SR; f = 58 + 16 * np.sin(np.pi * tt / (n / SR)); ph = 2 * np.pi * np.cumsum(f) / SR; x = sum(np.sin(ph * h) * g for h, g in ((1, 1), (2, .6), (3, .35), (4, .2))) * (.8 + .2 * np.sin(ph / 2)); put(sfx, t, x * np.minimum(1, np.minimum(tt / .3, (n / SR - tt) / .3)).clip(0, 1) * .05 * c.get('g', 1))
+    elif k == 'miyav':     # kısa miyav: yükselip alçalan, sesli harf süzgeçli ton
+        n = int(.55 * SR); tt = np.arange(n) / SR; u = tt / tt[-1]; f = 470 + 330 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) - 90 * u; ph = 2 * np.pi * np.cumsum(f) / SR; x = sum(np.sin(h * ph) / h ** 1.1 for h in range(1, 9)); o = band(x, 500, 1500) * np.sin(np.pi * u) + band(x, 1600, 3200) * .6 * np.sin(np.pi * np.clip(u * 1.6, 0, 1)); put(sfx, t, o * np.clip(np.minimum(tt / .04, (tt[-1] - tt) / .16), 0, 1) * .085)
+    elif k == 'mirla':     # mırlama: 25 Hz'de titreyen alçak ses (d saniye)
+        n = int(max(d, 1.) * SR); tt = np.arange(n) / SR; x = band(rng.normal(0, 1, n), 60, 420) * (.5 + .5 * np.sin(2 * np.pi * 25 * tt)) ** 2 * (.7 + .3 * np.sin(2 * np.pi * .45 * tt)); put(sfx, t, x * np.clip(np.minimum(tt / .2, (tt[-1] - tt) / .25), 0, 1) * .16)
+    elif k == 'makara':    # makaralı teyp: hafif motor ve bant hışırtısı (d saniye)
+        n = int(max(d, 1.) * SR); tt = np.arange(n) / SR; put(sfx, t, (band(rng.normal(0, 1, n), 2500, 7000) * .012 + np.sin(2 * np.pi * 96 * tt) * .012 * (1 + .3 * np.sin(2 * np.pi * 3.1 * tt))) * np.clip(np.minimum(tt / .1, (tt[-1] - tt) / .1), 0, 1))
+    elif k == 'kus':       # kuş cıvıltısı: üç kısa ıslık
+        for j in range(3): x = sweep(2600 + 300 * j, 3900 - 250 * j, .09, .7) * env(int(.09 * SR), .01, .04); put(sfx, t + j * .12, x * .05)
     elif k == 'davul': put(sfx, t, boom(.7, 90, 45, .7)); put(sfx, t + .02, click(20, 150, 2000, .3))
     elif k == 'gulus':     # a short crowd laugh
         n = int(1.4 * SR); tt = np.arange(n) / SR; x = np.zeros(n)

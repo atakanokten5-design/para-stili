@@ -186,6 +186,10 @@ _taksi = {"#f2b51e": ("araba", "#e09400", {}), "#c98f12": ("boyalimetal", "#8a5f
   "#b5764e": ("deri", "#a3623e", dict(rough=.42)), "#efe0bc": ("deri", "#e0cfa8", dict(rough=.5)), "#d9c8a4": ("kumas", "#cbb88f", dict(sc=260, dens=2.)), "#4a3f3a": ("kumas", "#4c3f38", dict(sc=130, dens=2.)), "#8a5a34": ("ahsap", "#7c4a28", dict(rough=.3, old=.1)), "#2b2b2e": ("kumas", "#2c2c30", dict(sc=300, dens=2.)), "#6fa8c8": ("plastik", "#5b9abd", dict(rough=.35)), "#4f86a6": ("plastik", "#3f7898", dict(rough=.4)), "#f3ead6": ("kumas", "#e9dec6", dict(sc=260, dens=2.))}
 T.update({"taksi": _taksi, "taksi_ic": _taksi, "taksi_on": _taksi, "taksi_arka": _taksi, "taksi_kabin": _taksi, "bebek_koltugu": _taksi, "taksi_koltuk": _taksi, "taksi_yan": _taksi, "taksi_tekeri": _taksi, "direksiyon": _taksi, "taksimetre": {"#2f3338": ("plastik", "#1c1f22", {}), "#101a14": ("plastik", "#0c140f", dict(rough=.12))}, "cadde": {"#4a4c50": ("asfalt", "#4c4d50", {}), "#f3eee2": "yolcizgi", "#5c4c40": "catlak", "#3a3a40": _dem, "#2f3338": "lastik", "*": ("tas", None, {})}})
 T["mudur_masasi"] = T["cagri_masasi"]
+_ciz = ("ahsap", "#6a4024", dict(rough=.34)); _ciz2 = ("ahsap", "#4c2c18", dict(rough=.38)); _dos = ("boyalimetal", "#6f7a72", dict(wear=.35, rough=.42))
+T.update({"buro_masa": {"#7a4a2a": _ciz, "#5f3820": _ciz2, "#2f3338": _dem}, "banker_lambasi": {"#2f6a4a": ("renklicam", "#1f5a38", {}), "#fff1b8": ("isik", "#ffdca0", dict(e=14))}, "makara_teyp": {"#6a7370": ("boyalimetal", "#5d6664", dict(wear=.3, rough=.45)), "#2f3338": ("plastik", "#16181a", {}), "#5f3820": _ciz2, "#5a3a24": ("plastik", "#2c1a10", dict(rough=.2)), "#f0e4c4": "plastik", "#a8342a": "plastik"},
+ "dosya_dolabi": {"#7f8a82": _dos, "#6a756d": ("boyalimetal", "#657068", dict(wear=.45, rough=.4)), "#f0e4c4": "kagit", "#2f3338": _dem}, "ayakli_tahta": {"#8a5a34": ("ahsap", "#7a4c2a", dict(rough=.45)), "#26382f": ("duvarboya", "#1f3028", {}), "#f4f0e6": "kagit", "#5f3820": _ciz2, "#2f3338": "lastik"},
+ "minibus": {"#4f6f7a": ("boyalimetal", "#3f6470", dict(wear=.25, rough=.28)), "#e6dcc2": ("boyalimetal", "#dccfae", dict(wear=.25, rough=.3)), "#3f74b0": "camlik", "#262a30": "lastik", "#fff1b8": ("renklicam", "#f4ecd0", {}), "#a8342a": ("renklicam", "#a82018", {}), "#3a342e": ("kumas", "#2a2622", {}), "#8a7a5a": ("kumas", "#8a7650", dict(fold=.3)), "#f4f0e6": ("boyalimetal", "#e6dfc8", dict(wear=.2)), "#d98a2a": ("renklicam", "#d07a18", {})}, "kedi_sepeti": {"#b08a5c": ("saman", "#a9824e", {}), "#8a6a48": ("saman", "#8a6640", {}), "#a8342a": ("kumas", "#8e2e28", dict(fold=.8))}, "dosya": {"#c9a46a": "kagit", "#f4f0e6": "kagit"}, "mama_kabi": {"#8a5230": ("yiyecek", "#7a4426", {})}})
 def hafif(m, c):
     """Ayrıntılı yüzey yalnız kameranın gördüğü ışında hesaplanır; sekme ışınları sade renk görür (4-5 kat hız)."""
     t = m.node_tree; o = next(n for n in t.nodes if n.type == "OUTPUT_MATERIAL"); a = o.inputs[0].links[0].from_socket; lp = t.nodes.new("ShaderNodeLightPath"); d = t.nodes.new("ShaderNodeBsdfDiffuse"); d.inputs[0].default_value = c; x = t.nodes.new("ShaderNodeMixShader"); t.links.new(lp.outputs["Is Camera Ray"], x.inputs[0]); t.links.new(d.outputs[0], x.inputs[1]); t.links.new(a, x.inputs[2]); t.links.new(x.outputs[0], o.inputs[0])
@@ -308,41 +312,52 @@ def _ham_ag(ad, v, f, oz):
     me = bpy.data.meshes.new(ad); me.vertices.add(len(v)); me.vertices.foreach_set("co", v.astype(np.float32).ravel()); me.loops.add(len(f) * 3); me.loops.foreach_set("vertex_index", f.astype(np.int32).ravel()); me.polygons.add(len(f)); me.polygons.foreach_set("loop_start", np.arange(0, len(f) * 3, 3, dtype=np.int32)); me.update(calc_edges=True); me.polygons.foreach_set("use_smooth", [True] * len(f))
     for k, a in oz.items(): q = me.attributes.new(k, "FLOAT", "POINT"); q.data.foreach_set("value", np.asarray(a, np.float32))
     return me
-def hayvan_deri(koyu, acik, ten, camur=(.115, .072, .038, 1)):
+def hayvan_deri(koyu, acik, ten, camur=(.115, .072, .038, 1), kab=.55):
     """Deri: ince kırışık, gözenek, kılın altından görünen ton; pembe (burun, kulak içi), ak ve çamur maskeleri."""
-    k = "xderi" + str(koyu)
+    k = "xderi" + str(koyu) + str(kab)
     if MC.get(k): return MC[k]
     m = bpy.data.materials.new(k); n = Nd(m); at = lambda a: n.n("Attribute", attribute_name=a).outputs["Fac"]; v = n.co(False); big, mid, fine = n.noise(v, 9, 6, .6), n.noise(v, 55, 6, .7), n.noise(v, 260, 3, .7); w1, w2 = n.voro(n.co(False, (1, 1, 1.7)), 120, "DISTANCE_TO_EDGE"), n.voro(v, 340, "DISTANCE_TO_EDGE"); kr = n.m("ADD", n.rng(w1, 0, .22), n.m("MULTIPLY", n.rng(w2, 0, .25), .5))
     col = n.mix(n.rng(big, .3, .7), mul(koyu, .7), mul(koyu, 1.3)); col = n.mix(at("ak"), col, n.mix(n.rng(mid, .35, .65), mul(acik, .8), acik)); col = n.mix(at("pembe"), col, n.mix(n.rng(n.m("ADD", n.m("MULTIPLY", big, .5), n.m("MULTIPLY", mid, .5)), .42, .6), ten, mul(ten, .38))); col = n.mix(n.m("MULTIPLY", n.m("SUBTRACT", 1.5, kr), .32), col, mul(koyu, .6)); col = n.mix(n.m("SUBTRACT", 1, n.ao(.06, .15, .8)), col, mul(koyu, .35))
     cm = n.rng(n.m("ADD", n.m("MULTIPLY", at("camur"), 1.), n.m("MULTIPLY", n.m("ADD", mid, big), .5)), .86, 1.06); col = n.mix(cm, col, n.mix(n.rng(fine, .3, .7), mul(camur, .55), mul(camur, 1.25))); ro = n.m("ADD", n.m("SUBTRACT", n.rng(big, .3, .7, .46, .6), n.m("MULTIPLY", at("pembe"), .2)), n.m("MULTIPLY", cm, .3))
-    n.set(col=col, rough=ro, spec=.42, sss=.07, normal=n.bump(n.m("ADD", n.m("ADD", n.m("MULTIPLY", kr, .55), n.m("MULTIPLY", mid, .5)), n.m("ADD", n.m("MULTIPLY", fine, .25), n.m("MULTIPLY", cm, .8))), .55, .0028)); hafif(m, mul(koyu, 1.2)); MC[k] = m; return m
+    n.set(col=col, rough=ro, spec=.42, sss=.07, normal=n.bump(n.m("ADD", n.m("ADD", n.m("MULTIPLY", kr, .55), n.m("MULTIPLY", mid, .5)), n.m("ADD", n.m("MULTIPLY", fine, .25), n.m("MULTIPLY", cm, .8))), kab, .0028)); hafif(m, mul(koyu, 1.2)); MC[k] = m; return m
 def kil_malzeme():
     k = "xkil"
     if MC.get(k): return MC[k]
     m = bpy.data.materials.new(k); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); o = t.nodes.new("ShaderNodeOutputMaterial"); h = t.nodes.new("ShaderNodeBsdfHairPrincipled"); a = t.nodes.new("ShaderNodeAttribute"); a.attribute_name = "renk"; t.links.new(a.outputs["Color"], h.inputs["Color"]); h.inputs["Roughness"].default_value = .32; h.inputs["Radial Roughness"].default_value = .45; h.inputs["Coat"].default_value = .1; h.inputs["Random Roughness"].default_value = .3; t.links.new(h.outputs[0], o.inputs[0]); MC[k] = m; return m
-def kil(C, D, adet, koyu, acik, kalin=.00042, kabar=.3, seed=5):
+def kil(C, D, adet, koyu, acik, kalin=.00042, kabar=.3, seed=5, serit=None):
     """Yüzeye alan ağırlıklı tek tek kıl eker; yatış yönü, boy ve sıklık hayvan.py maskelerinden gelir."""
     r = np.random.default_rng(seed); v, f = D["v"], D["f"]; a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; cr = np.cross(b - a, c - a); al = np.linalg.norm(cr, axis=1); nn = cr / np.maximum(al, 1e-12)[:, None]; sk = D["sik"].astype(np.float32)[f].mean(1); ow = al * sk; i = r.choice(len(f), adet, p=ow / ow.sum()); u, w = r.random((2, adet)); z = u + w > 1; u[z], w[z] = 1 - u[z], 1 - w[z]
     ba = np.stack([1 - u - w, u, w], 1)[..., None]; al_ = lambda q: (q.astype(np.float32)[f[i]] * ba).sum(1) if q.ndim > 1 else (q.astype(np.float32)[f[i]] * ba[..., 0]).sum(1); p, y, L, ak, cm = al_(v), al_(D["yon"]), al_(D["boy"]) * r.uniform(.55, 1.25, adet), al_(D["ak"]), al_(D["camur"]); n = nn[i]; tu = gurl(p * 14, 3); y = y + np.cross(n, y) * (tu * .45 + r.normal(0, .16, adet))[:, None]; y /= np.maximum(np.linalg.norm(y, axis=1, keepdims=True), 1e-6)
     kb = (kabar * r.uniform(.5, 1.6, adet))[:, None]; L = L[:, None]; P_ = np.stack([p - n * .001, p + (y * .36 + n * kb * .40) * L, p + (y * .72 + n * kb * .58) * L + [0, 0, -.02] * L, p + (y * 1. + n * kb * .55) * L + [0, 0, -.07] * L], 1)
     cu = bpy.data.hair_curves.new("kil"); cu.add_curves([4] * adet); cu.attributes["position"].data.foreach_set("vector", P_.astype(np.float32).ravel()) if "position" in cu.attributes else cu.attributes.new("position", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", P_.astype(np.float32).ravel())
     q = cu.attributes.get("radius") or cu.attributes.new("radius", "FLOAT", "POINT"); q.data.foreach_set("value", (np.tile([1., .85, .6, .12], adet) * np.repeat(kalin * r.uniform(.7, 1.25, adet), 4)).astype(np.float32))
-    akm = (ak + r.normal(0, .12, adet) > .5)[:, None]; k = np.where(akm, np.array(acik[:3]) * r.uniform(.75, 1.1, (adet, 1)), np.array(koyu[:3]) * r.uniform(.6, 1.9 if koyu[0] < .2 else 1.1, (adet, 1)) + (r.random((adet, 1)) < .07) * np.array([.05, .028, .014])); ck = np.clip(cm + tu * .3 - .45, 0, 1)[:, None] * .8; k = k * (1 - ck) + np.array([.16, .105, .06]) * ck; q = cu.attributes.new("renk", "FLOAT_COLOR", "CURVE"); q.data.foreach_set("color", np.c_[np.clip(k, .002, .95), np.ones(adet)].astype(np.float32).ravel())
+    akm = (ak + r.normal(0, .12, adet) > .5)[:, None]; k = np.where(akm, np.array(acik[:3]) * r.uniform(.75, 1.1, (adet, 1)), np.array(koyu[:3]) * r.uniform(.6, 1.9 if koyu[0] < .2 else 1.1, (adet, 1)) + (r.random((adet, 1)) < .07) * np.array([.05, .028, .014])); k = k if serit is None else np.where((al_(D["serit"]) + r.normal(0, .16, adet) > .5)[:, None] & ~akm, np.array(serit) * r.uniform(.6, 1.6, (adet, 1)), k); ck = np.clip(cm + tu * .3 - .45, 0, 1)[:, None] * .8; k = k * (1 - ck) + np.array([.16, .105, .06]) * ck; q = cu.attributes.new("renk", "FLOAT_COLOR", "CURVE"); q.data.foreach_set("color", np.c_[np.clip(k, .002, .95), np.ones(adet)].astype(np.float32).ravel())
     cu.materials.append(kil_malzeme()); C.objects.link(bpy.data.objects.new("kil", cu))
 def gurl(p, s): g = np.random.default_rng(s); o = 0; [o := o + np.sin(p @ g.normal(size=3) + g.uniform(0, 6)) for _ in range(5)]; return o / 2.6
-def hayvan_gercek(ad, koyu, acik, ten, adet, kalin=.00042, kabar=.3, goz=(.0205, "#2a160c"), toynak="#4a3a2e", kilr=None):
+def hayvan_gercek(ad, koyu, acik, ten, adet, kalin=.00042, kabar=.3, goz=(.0205, "#2a160c"), toynak="#4a3a2e", kilr=None, serit=None, ceki=False):
     def kurucu(C):
-        D = np.load(HERE / "hayvan" / f"{ad}.npz"); me = _ham_ag(ad, D["v"], D["f"], {k: D[k].astype(np.float32) for k in ("ak", "pembe", "camur")}); me.materials.append(hayvan_deri(koyu, acik, ten)); C.objects.link(bpy.data.objects.new(ad, me)); kil(C, D, adet, *(kilr or (koyu, acik)), kalin, kabar); R = D["bas"]; ball = G["ball"]; r0 = goz[0]
-        for g, s in zip(D["goz"], (-1, 1)):
+        D = np.load(HERE / "hayvan" / f"{ad}.npz"); me = _ham_ag(ad, D["v"], D["f"], {k: D[k].astype(np.float32) for k in ("ak", "pembe", "camur")}); me.materials.append(hayvan_deri(koyu, acik, ten, kab=.12 if ceki else .55)); C.objects.link(bpy.data.objects.new(ad, me)); kil(C, D, adet, *(kilr or (koyu, acik)), kalin, kabar, serit=serit); "biyik" in D and biyik_teli(C, D["biyik"]); R = D["bas"]; ball = G["ball"]; r0 = goz[0]
+        if ceki:      # kedi gözü: yeşil iris, dikey gözbebeği
+            for g, s in zip(D["goz"], (-1, 1)):
+                di = R @ np.array([.97, s * .16, .04]); di /= np.linalg.norm(di); up = R @ np.array([-.10, 0, 1.]); up -= di * (up @ di); up /= np.linalg.norm(up); sg = np.cross(up, di); B = Matrix(np.c_[di, sg, up].tolist()).to_4x4(); ball(r0, tuple(g), special("iris", goz[1]), sub=5); o = ball(1, (0, 0, 0), special("goz", "#030303"), (r0 * .30, r0 * .26, r0 * .70), 4); o.matrix_basis = Matrix.Translation(g + di * r0 * .80) @ B; ball(r0 * .13, tuple(g + di * r0 * .96 + up * r0 * .30 + sg * r0 * .24), special("isik", "#ffffff", e=1.6), sub=2)
+        for g, s in zip([] if ceki else D["goz"], (-1, 1)):
             di = R @ np.array([.42, s * .88, .12]); di /= np.linalg.norm(di); ball(r0, tuple(g), special("goz", "#d8c8b4"), sub=4); ball(r0 * .93, tuple(g + di * r0 * .13), special("goz", goz[1]), sub=4); ball(r0 * .62, tuple(g + di * r0 * .50), special("goz", "#050404"), sub=4)
         for x, y, z in D["ayak"]:
             for q in (-1, 1): bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1); [setattr(w, "co", V((w.co.x * .034 * (1.18 - .3 * max(-.6, w.co.z)) - .012 * w.co.z + .006, w.co.y * .019 * (1.12 - .12 * w.co.z) * (1 - .35 * max(0, w.co.x) ** 2), max(-.55, w.co.z) * .046 + .0253))) for w in bm.verts]; gob(fix_(bm), special("toynak", toynak), (x, y + q * .0185, 0), (0, 0, q * .10), 180)
             [ball(.011, (x - .052, y + q * .020, .068), special("toynak", toynak), (1, .8, 1.3), 3) for q in (-1, 1)]
     return kurucu
 fix_ = G["fix"]
+def biyik_teli(C, T):
+    """Bıyık ve kaş telleri: kökten uca incelen, hafif aşağı kıvrılan ak kıllar."""
+    r = random.Random(3); cu = bpy.data.hair_curves.new("biyik"); cu.add_curves([7] * len(T)); P_, Ra = [], []
+    for p in T.tolist():
+        a, d, L = V(p[:3]), V([q + r.uniform(-.07, .07) for q in p[3:6]]).normalized(), p[6] * r.uniform(.85, 1.15)
+        for i in range(7): u = i / 6; P_ += list(a + d * L * u + V((0, 0, -.22 * L * u * u))); Ra.append(.00042 * (1 - .85 * u))
+    (cu.attributes.get("position") or cu.attributes.new("position", "FLOAT_VECTOR", "POINT")).data.foreach_set("vector", P_); (cu.attributes.get("radius") or cu.attributes.new("radius", "FLOAT", "POINT")).data.foreach_set("value", Ra); q = cu.attributes.new("renk", "FLOAT_COLOR", "CURVE"); q.data.foreach_set("color", [.9, .88, .84, 1] * len(T)); cu.materials.append(kil_malzeme()); C.objects.link(bpy.data.objects.new("biyik", cu))
+def k_iris(n, c): v = n.co(False); a = n.noise(v, 900, 4, .7); n.set(col=n.mix(n.rng(a, .3, .7), mul(c, .6), mul(c, 1.5)), rough=.04, coat=1., coatr=.01, spec=.6)
 def k_goz(n, c): n.set(col=c, rough=.05, coat=1., coatr=.02, spec=.6)
 def k_toynak(n, c): v = n.co(False, (1, 1, 5)); a = n.noise(v, 60, 5, .6); n.set(col=n.mix(n.rng(n.noise(n.co(False), 30, 5), .42, .6), n.mix(a, mul(c, .6), mul(c, 1.4)), (.11, .07, .04, 1)), rough=.55, spec=.35, normal=n.bump(a, .4, .002))
-K.update(goz=k_goz, toynak=k_toynak); _DM = ((.60, .235, .20, 1), (.64, .28, .24, 1), (.55, .17, .165, 1)); _DK = dict(kalin=.00036, kabar=.42, toynak="#b89a78", kilr=((.74, .42, .31), (.80, .52, .40)))     # pembe domuz (kullanıcı, 2027-01-02)
+K.update(iris=k_iris, goz=k_goz, toynak=k_toynak); _DM = ((.60, .235, .20, 1), (.64, .28, .24, 1), (.55, .17, .165, 1)); _DK = dict(kalin=.00033, kabar=.30, toynak="#b89a78", kilr=((.74, .42, .31), (.80, .52, .40)))     # pembe domuz (kullanıcı, 2027-01-02)
 # ------------------------------------------------------------------ deniz: gerçek dalga geometrisi (düz mavi zemin yasak)
 DENIZ = {"sahil": dict(y0=11., z=-.98, g=.16, kiyi=14.5), "guverte": dict(y0=2.6, z=-3.4, g=.26, kiyi=None)}; DPOZ, DKARE = 16, 3
 def deniz_malzeme():
@@ -363,7 +378,8 @@ def deniz(tur, faz=0., genis=.95):
     v = np.stack([X + DX, Y + DY, d["z"] + Z], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(ny - 1), np.arange(nx - 1), indexing="ij"); a = (i * nx + j).ravel(); f = np.concatenate([np.stack([a, a + 1, a + nx + 1], 1), np.stack([a, a + nx + 1, a + nx], 1)]); me = _ham_ag("deniz", v, f, dict(tepe=tepe.ravel(), kopuk=kop.ravel(), serpinti=ser.ravel(), sig=sig.ravel(), uzak=np.clip(Y / 120, 0, 1).ravel()))
     fa = 2 * np.pi * faz; q = me.attributes.new("akis", "FLOAT_VECTOR", "POINT"); oc = 1 / np.maximum(1, Y / 30); q.data.foreach_set("vector", np.stack([X * oc + .22 * np.cos(fa), Y * oc * .6 + .22 * np.sin(fa), Z * 1.5 + .25 * np.sin(fa + 1)], -1).astype(np.float32).ravel()); me.materials.append(deniz_malzeme()); return bpy.data.objects.new("deniz", me)
 def guverte_gercek(C): G["guverte"]()
-OZEL = {"domuz_yer": hayvan_gercek("domuz_yer", *_DM, 150000, **_DK), "domuz_cigne": hayvan_gercek("domuz_cigne", *_DM, 150000, **_DK), "domuz_bak": hayvan_gercek("domuz_bak", *_DM, 150000, **_DK), "patates_bahcesi": bahce_gercek, "sahil": sahil_gercek, "cam": cam_gercek, "agac": agac_gercek, "cimen": cimen_gercek}; HAZIR = {}
+_KD = dict(kalin=.00017, kabar=.62, kilr=((.235, .150, .088), (.86, .80, .71)), serit=(.030, .021, .015), goz=(.0112, "#7f9a3c"), ceki=True)
+OZEL = {**{"kedi_" + a: hayvan_gercek("kedi_" + a, (.10, .065, .045, 1), (.60, .45, .38, 1), (.58, .27, .25, 1), 420000, **_KD) for a in ("otur", "bak", "bak2", "uyur", "yuru1", "yuru2", "yuru3", "yuru4")}, "domuz_yer": hayvan_gercek("domuz_yer", *_DM, 150000, **_DK), "domuz_cigne": hayvan_gercek("domuz_cigne", *_DM, 150000, **_DK), "domuz_bak": hayvan_gercek("domuz_bak", *_DM, 150000, **_DK), "patates_bahcesi": bahce_gercek, "sahil": sahil_gercek, "cam": cam_gercek, "agac": agac_gercek, "cimen": cimen_gercek}; HAZIR = {}
 def kur(name, boya=None):
     """Eşyayı gerçek malzemeyle kurar, koleksiyon döndürür (bir kez kurulur, sonra hazırı verilir)."""
     global CUR, BOYA
@@ -374,17 +390,18 @@ def kur(name, boya=None):
     else: G[name]()
     for o in list(bpy.data.objects):
         if o.name.startswith("yok") and not o.users_collection: bpy.data.objects.remove(o)
-    C.objects.link(join(name)); HAZIR[key] = C; return C
+    PARTS and C.objects.link(join(name)); HAZIR[key] = C; return C
 def yerlestir(C, M_=None): e = bpy.data.objects.new(C.name, None); e.instance_type = "COLLECTION"; e.instance_collection = C; e.matrix_world = M_ or Matrix(); bpy.context.scene.collection.objects.link(e); return e
 def temiz(): bpy.ops.wm.read_factory_settings(use_empty=True); MC.clear(); HAZIR.clear(); PARTS.clear()
 ADLAR = ["kova", "cam", "kozalak", "bot", "valiz", "takvim", "pano", "cetvel", "tabak", "saat", "ranza", "fener", "supurge", "kazan", "kelebek_kanat", "kelebek_govde", "tabela", "direk", "direk_dip", "cay", "kavanoz", "agac", "kisla", "zemin_tas", "zemin_tahta", "oda_duvar", "pencere", "tezgah", "raf", "ilan_panosu", "kenar_tasi", "sokak_lambasi", "bank", "cop_kovasi", "cuval", "rulo", "duvar", "radyator", "tavan_lambasi", "saksi", "cimen",
          "berber_koltugu", "berber_aynasi", "berber_tezgahi", "vantilator", "vantilator_kanat", "vantilator_kafes", "berber_diregi", "makas_acik", "makas_kapali", "tarak", "el_aynasi", "peruk", "bez", "para", "zemin_dama", "berber_cephe", "onluk", "kasket", "vantilator_ayak", "vantilator_bas",
          "ahsap_evler", "arnavut_kaldirimi", "tahta_sahne", "trampet", "tokmak", "zurna", "kepce", "cekic", "ekmek", "fici", "mese_masa", "meclis_duvari", "tahta_araba", "araba_tekeri", "dag_yolu",
          "tugla_evler", "melas_deposu", "boyaci_iskelesi", "boya_fircasi", "melas_bakraci", "melas_dalgasi", "melas_golu", "kursu", "gazete", "percin_parca", "sac_levha", "buyutec",
-         "domuz_yer", "domuz_cigne", "domuz_bak", "patates", "patates_bahcesi", "kutuk_ev", "sahil", "cadir", "top", "savas_gemisi", "guverte",
+         "kedi_otur", "kedi_bak", "kedi_bak2", "kedi_uyur", "kedi_yuru1", "kedi_yuru2", "kedi_yuru3", "kedi_yuru4", "domuz_yer", "domuz_cigne", "domuz_bak", "patates", "patates_bahcesi", "kutuk_ev", "sahil", "cadir", "top", "savas_gemisi", "guverte",
          "telefon", "telefon_kapali", "ahize", "ahize_ev", "ahize_yatik", "mudur_masasi", "cagri_masasi", "ofis_koltugu", "cicek", "sulama_kabi", "cerceve", "zemin_hali", "su_sebili", "bolme_sirasi", "modem", "priz", "fis", "berjer", "sehpa",
          "okul_sirasi", "okul_oturagi", "kara_tahta", "ogretmen_masasi", "kitaplar", "ders_kitabi", "kagit", "kalem", "masa_lambasi", "yerkure", "askilik", "sinif_dolabi",
-         "taksi", "taksi_ic", "taksi_on", "taksi_arka", "taksi_kabin", "bebek_koltugu", "taksi_koltuk", "taksi_yan", "taksi_tekeri", "direksiyon", "taksimetre", "cadde"]
+         "taksi", "taksi_ic", "taksi_on", "taksi_arka", "taksi_kabin", "bebek_koltugu", "taksi_koltuk", "taksi_yan", "taksi_tekeri", "direksiyon", "taksimetre", "cadde",
+         "buro_masa", "banker_lambasi", "makara_teyp", "dosya_dolabi", "ayakli_tahta", "minibus", "kedi_sepeti", "dosya", "mama_kabi"]
 def motor(w, h, samples=64, thr=.03):
     s = bpy.context.scene; s.render.engine = "CYCLES"; c = s.cycles; c.device = "CPU"; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = thr; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 12; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"; s.render.use_persistent_data = False; return s
 if __name__ == "__main__":

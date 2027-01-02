@@ -314,10 +314,11 @@ ALL = [kova, cam, kozalak, bot, valiz, takvim, pano, cetvel, tabak, saat, ranza,
        berber_koltugu, berber_aynasi, berber_tezgahi, vantilator, vantilator_kanat, vantilator_kafes, berber_diregi, makas_acik, makas_kapali, tarak, el_aynasi, peruk, bez, para, zemin_dama, berber_cephe, onluk, kasket, vantilator_ayak, vantilator_bas,
        ahsap_evler, arnavut_kaldirimi, tahta_sahne, trampet, tokmak, zurna, kepce, cekic, ekmek, fici, mese_masa, meclis_duvari, tahta_araba, araba_tekeri, dag_yolu,
        tugla_evler, melas_deposu, boyaci_iskelesi, boya_fircasi, melas_bakraci, melas_dalgasi, melas_golu, kursu, gazete, percin_parca, sac_levha, buyutec,
-       domuz_yer, domuz_cigne, domuz_bak, patates, patates_bahcesi, kutuk_ev, sahil, cadir, top, savas_gemisi, guverte,
+       kedi_otur, kedi_bak, kedi_bak2, kedi_uyur, kedi_yuru1, kedi_yuru2, kedi_yuru3, kedi_yuru4, domuz_yer, domuz_cigne, domuz_bak, patates, patates_bahcesi, kutuk_ev, sahil, cadir, top, savas_gemisi, guverte,
        telefon, telefon_kapali, ahize, ahize_ev, ahize_yatik, mudur_masasi, cagri_masasi, ofis_koltugu, cicek, sulama_kabi, cerceve, zemin_hali, su_sebili, bolme_sirasi, modem, priz, fis, berjer, sehpa,
        okul_sirasi, okul_oturagi, kara_tahta, ogretmen_masasi, kitaplar, ders_kitabi, kagit, kalem, masa_lambasi, yerkure, askilik, sinif_dolabi,
-       taksi, taksi_ic, taksi_on, taksi_arka, taksi_kabin, bebek_koltugu, taksi_koltuk, taksi_yan, taksi_tekeri, direksiyon, taksimetre, cadde]
+       taksi, taksi_ic, taksi_on, taksi_arka, taksi_kabin, bebek_koltugu, taksi_koltuk, taksi_yan, taksi_tekeri, direksiyon, taksimetre, cadde,
+       buro_masa, banker_lambasi, makara_teyp, dosya_dolabi, ayakli_tahta, minibus, kedi_sepeti, dosya, mama_kabi]
 want = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 for f in ALL:
     if want and f.__name__ not in want: continue

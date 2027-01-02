@@ -97,7 +97,7 @@ def cek(ad):
     bpy.context.view_layer.update(); gx, gy = 181, 321; ty = math.tan(kd.angle_y / 2); tx = ty * W / H; R3 = K_.to_3x3(); eye = K_.translation; GR = []; T_ = []
     for d, o in KO:
         if d.get("esya") in ("agac", "cimen", "kenar_tasi"): continue
-        q = o.instance_collection.objects[-1] if o.type == "EMPTY" else o; T_.append((bvh(q.data), o.matrix_world.copy(), o.matrix_world.inverted()))
+        q = [x for x in o.instance_collection.objects if x.type == "MESH"][-1 if not d.get("esya", "").startswith(("kedi_", "domuz_")) else 0] if o.type == "EMPTY" else o; T_.append((bvh(q.data), o.matrix_world.copy(), o.matrix_world.inverted()))
     for j in range(gy):
         for i in range(gx):
             d = (R3 @ V(((2 * i / (gx - 1) - 1) * tx, (1 - 2 * j / (gy - 1)) * ty, -1))).normalized(); en, yer = 60., eye + d * 60
@@ -107,6 +107,7 @@ def cek(ad):
                 if h and (l := ((w_ := m_ @ h) - eye).length) < en: en, yer = l, w_
             GR.append(motora(yer))
     GR = yumusat(GR, K_, gx, gy)
+    if not J["kisiler"] and not J["elde"]: kd.dof.focus_distance = max(.3, (V((GR[gy // 2 * gx + gx // 2][0], -GR[gy // 2 * gx + gx // 2][2], GR[gy // 2 * gx + gx // 2][1])) - eye).length)      # boş çekimde odak karenin ortasında
     tk('derinlik'); EL = []; OTURAN = []
     for e in J["elde"]: EL.append([koy(d, 900 + i) for i, d in enumerate(e)])
     for L in EL: [gizle(o) for o in L]
@@ -142,7 +143,7 @@ def cek(ad):
         if u1 - u0 < .01 or v1 - v0 < .01: u0, u1, v0, v1 = .4, .6, .4, .6
         [gizle(o, True) for o in L]; s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = u0, u1, v0, v1; buyuk = (u1 - u0) * (v1 - v0) * KAT ** 2 > .18; s.cycles.samples = SPP if buyuk else SPP * 2; s.render.resolution_percentage = 100 if HIZLI or buyuk else 140; f = P / f"{ad}_e{n}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); [gizle(o) for o in L]; im = Image.open(f)
         pw, ph = round(s.render.resolution_x * s.render.resolution_percentage / 100), round(s.render.resolution_y * s.render.resolution_percentage / 100); a0, b0 = int(u0 * pw) / pw, int(v0 * ph) / ph; a1, b1 = a0 + im.width / pw, b0 + im.height / ph; z = -(iv @ (CV @ (mm(J["elde"][n][0]["M"]) @ V(DUZLEM.get(J["elde"][n][0].get("esya"), (0, 0, 0))).to_4d())).to_3d()).z
-        if DAL[n]: z = max(.5, min(-p.z for p in pts) - .1)     # dalganın öne yayılan eteği zemine gömülmesin: kart en öndeki noktada durur
+        if DAL[n] or J["elde"][n][0].get("esya", "").startswith(("kedi_", "domuz_")): z = max(.5, min(-p.z for p in pts) - .1)     # dalganın eteği, hayvanın öndeki patisi zemine gömülmesin: kart en öndeki noktada durur
         yaz(f"{ad}_e{n}.bin", im, [motora(K_ @ V(((2 * a - 1) * tx * KAT * z, (2 * b - 1) * ty * KAT * z, -z))) for b in (b1, b0) for a in (a0, a1)], 2, 2)
     s.render.use_border = s.render.use_crop_to_border = False; s.render.resolution_percentage = 100; s.render.resolution_x, s.render.resolution_y = W, H; print("PLAKA", ad, "plan", round(t1 - t0), "sn, toplam", round(time.time() - t0), "sn", flush=True)
 def dusen(i):
