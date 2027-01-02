@@ -55,7 +55,7 @@ void kasketCiz(Canvas& c, double yaw, double pitch) {
   piece(c, [&] { curve(c, {{-104, y + 4, 1}, {-128, y - 26}, {-112, y - 62}, {-46, y - 84}, {x * 0.3 + 16, y - 88}, {104, y - 66}, {128, y - 28}, {104, y + 4, 1}, {x * 0.6, y + 13}}); }, t, ink, 4.5, 7); for (double k : {-0.6, 0., 0.6}) penStroke(c, {{x * 0.4 + k * 30, y - 84}, {x * 0.6 + k * 90, y - 44}, {x * 0.7 + k * 104, y + 4}}, d, 3.4, 0.5);
   piece(c, [&] { curve(c, {{x - 76, y + 1, 1}, {x, y - 9}, {x + 76, y + 1, 1}, {x + 60, y + 18}, {x, y + 26}, {x - 60, y + 18}}); }, d, ink, 3, 5); ell(c, x * 0.3 + 8, y - 88, 9, 5, 0, bothInk(t, ink, 4));
 }
-constexpr double BACAK_H = 256, BACAK_F = 226, OTUR = 120;
+constexpr double BACAK_H = 256, BACAK_F = 226, OTUR = 40;
 void uygula(const Hal& h) { HAL = h; const_cast<people::Cast&>(people::castOf("max")).legs = h.hasanOturur ? OTUR : BACAK_H; const_cast<people::Cast&>(people::castOf("gus")).legs = h.ferhatOturur ? OTUR : BACAK_F; }
 void giydir() {
   static bool oldu = false; if (oldu) return; oldu = true; auto al = [](const char* n) -> people::Cast& { return const_cast<people::Cast&>(people::castOf(n)); };

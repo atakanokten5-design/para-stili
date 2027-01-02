@@ -145,6 +145,7 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 47. **El eşyayı tutan yerden görünür.** El aynası önlüğün arkasında kalmış, sonra da yüzü kapatmıştı. Eşya konduktan sonra üç şeye bakılır: el görünüyor, eşya yüzü kapatmıyor, başka eşyanın arkasında kalmıyor.
 48. **Saç ve şapka kesilmez.** Çok yüksek çizilen saçın tepesi düz kesik çıkmıştı. Kafadan yukarı en çok yarım kafa boyu çizilir, daha yükseği kütüphane eşyası olur.
 49. **Dönen ve konumunu değiştiren parça ayrı denetlenir.** Pervanede siyah lekeler vardı. Hareketli her parçanın tek başına görüntüsüne bakılır.
+50. **Kumaş gerçekten düşürülür.** İlk berber örtüsü elle çizilmiş bir çan gibiydi, kullanıcı "örtü kötü duruyor" dedi. Önlük, perde, çarşaf, pelerin gibi kumaşlar Blender'da kumaş benzetimiyle altındaki bedenin ya da eşyanın üstüne bırakılır (`kutuphane/kumas.py`). Altta ne olduğu belli olur: omuz, kol, diz.
 
 ---
 

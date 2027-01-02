@@ -62,7 +62,7 @@ Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyan�
 | ad | ne | köken ve ölçü |
 |---|---|---|
 | berber_koltugu | kırmızı deri, krom ayaklı berber koltuğu | dibi; oturak 0.56 m |
-| onluk | oturanı örten mavi berber önlüğü | koltuk merkezinin 0.76 m önü, zemin; `elde()` ile, karakterin önünde |
+| onluk | oturanı örten mavi berber önlüğü, gerçek kumaş düşüşü (`kumas.py`) | koltuk merkezinin 0.76 m önü, zemin; `elde()` ile, karakterin önünde |
 | berber_aynasi | ampullü kemerli ayna (gerçekten yansıtır) | cam ortası, duvar arkada |
 | berber_tezgahi | mermer üstlü çekmeceli tezgâh, şişeler, havlular | dibi, arkası z = 0; 2.9 m, üstü 0.90 |
 | berber_cephe | dükkân cephesi: tuğla, tente, vitrin, kapı; tabelası boş | dibi, ön yüz; tabela yazısı (-0.45, 3.28, z + 0.166), 3.44 x 0.48 |
@@ -104,6 +104,7 @@ Blender yoksa: `apt-get install -y --no-install-recommends blender python3-numpy
 
 ## Dosyalar
 - `esyalar.py`, `mekanlar.py`: bütün modellerin tarifi, `blend/`: Blender dosyaları, `model/`: motorun okuduğu dosyalar
+- `kumas.py`, `kumas/`: kumaş benzetimi ve sonucu (`blender -b -P kumas.py`)
 - `kutuphane.h`: model okuyucu, `ortak.h`: karakter kıyafetleri, mekânlar, tutma ve çakışma kuralları
 - `ses/`: müzik ve ses karışımı, `ornek/`: 10 sahnenin kodu, `STYLE.md`: ölçüler ve kurallar
 - Sahneleri render etmek için ayrıca `cartoon-shorts` skill'i gerekir, bu pakette yok.

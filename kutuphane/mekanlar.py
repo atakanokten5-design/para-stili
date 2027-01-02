@@ -336,19 +336,15 @@ def peruk():
     for i in range(420):   # öne kabaran kâkül
         x = rnd.uniform(-.2, .2); z = rnd.random(); y0 = -.262 + .075 * (x / .2) ** 2; w = rnd.uniform(-.012, .012); tube([(x + w, y0 + .01, .15 + .05 * z), (x * 1.08 + .012, y0 - .075 - .025 * z, .235 + .035 * z), (x * 1.07 + .032, y0 - .03 + .03 * z, .345 + .05 * z - .9 * x * x), (x * .95 + .05, y0 + .12, .378 + .03 * z - 1.2 * x * x), (x * .85 + .045, y0 + .27, .32 - .8 * x * x)], rnd.uniform(.0032, .0068), rnd.choice((b, b, b2)), 6)
 def onluk():
-    """Koltukta oturanın üstünü örten berber önlüğü. Köken: koltuk merkezinin 0.76 m önü, zemin. Yaka üstü 1.12, etek 0.13; örttüğü genişlik 0.98."""
-    c, w = mat("#2f5f8a"), mat("#f4ecd6"); S = [(1.125, .125, .12, .09), (1.10, .14, .13, .10), (1.07, .19, .155, .115), (1.03, .255, .18, .13), (.97, .32, .205, .14), (.88, .385, .24, .145), (.79, .43, .295, .15), (.72, .447, .37, .15), (.66, .455, .465, .15), (.61, .46, .56, .15), (.54, .465, .625, .15), (.42, .472, .655, .15), (.28, .482, .675, .15), (.13, .492, .69, .15)]
-    bm = bmesh.new(); R = []; n = 220; m = 72
-    for i in range(m + 1):
-        u = i / m * (len(S) - 1); k = min(len(S) - 2, int(u)); f = u - k; z, a, d, b = (S[k][q] + (S[k + 1][q] - S[k][q]) * f for q in range(4)); g = max(0, (1.06 - z) / .93); row = []
-        for j in range(n):
-            t = 2 * PI * j / n; s, q = math.sin(t), -math.cos(t); fr = max(0, math.cos(t)); ry = d if q < 0 else b; e = 1 if z > .95 else 1 - .16 * min(1, (.95 - z) / .3); sg = lambda v: math.copysign(abs(v) ** e, v)
-            o = 1 + g ** .7 * (.040 * math.sin(11 * t + 1.3 * math.sin(3 * t) + .9 * g) + .024 * math.sin(23 * t + 2 - 1.2 * g) + .010 * math.sin(41 * t)); sag = -.03 * g * (1 - g) * 4 * math.exp(-((s * 2.4) ** 2)) * fr
-            row.append(bm.verts.new((a * sg(s) * o, .76 + ry * sg(q) * o, z + sag + .006 * g * math.sin(11 * t))))
-        R.append(row)
-    arka = lambda j: math.cos(2 * PI * (j + .5) / n) < -.05     # yakanın arkası açık: üstten bakınca içi siyah görünmez, baş yakanın içinden çıkar
-    for i, (A, B) in enumerate(zip(R, R[1:])): [bm.faces.new((A[j], A[(j + 1) % n], B[(j + 1) % n], B[j])) for j in range(n) if not (A[j].co.z > .93 and arka(j))]
-    P = [tuple(v.co) for v in R[-1]]; Q = [tuple(R[0][j % n].co) for j in range(-n // 4, n // 4 + 1)]; [bm.verts.remove(v) for v in list(bm.verts) if not v.link_faces]; ob(fix(bm), c, crease=180); tube(P + [P[0]], .0075, w, 6); tube(Q, .014, w, 10); ball(.012, (0, .625, 1.11), w, sub=2)
+    """Koltukta oturanın üstündeki berber önlüğü: gerçek kumaş düşüşü (kumas.py), omuz, kollar, kucak ve dizler belli olur.
+    Köken: koltuk merkezinin 0.76 m önü, zemin. Yaka üstü 1.13, arkası açık."""
+    import numpy as np, pathlib; K = np.load(pathlib.Path(__file__).resolve().parent / "kumas" / "onluk.npy"); k, n, _ = K.shape; c, w = mat("#2f5f8a"), mat("#f4ecd6")
+    def incelt(P):     # Catmull-Rom ile iki kat sık örgü
+        Q = np.concatenate([2 * P[:1] - P[1:2], P, 2 * P[-1:] - P[-2:-1]]); M = (9 * (Q[1:-2] + Q[2:-1]) - Q[:-3] - Q[3:]) / 16; R = np.empty((2 * len(P) - 1,) + P.shape[1:], P.dtype); R[::2] = P; R[1::2] = M; return R
+    K = incelt(incelt(K).transpose(1, 0, 2)).transpose(1, 0, 2); K[..., 1] += .76; k, n, _ = K.shape; bm = bmesh.new(); R = [[bm.verts.new(p) for p in r] for r in K.tolist()]
+    for i, (A, B) in enumerate(zip(R, R[1:])): [bm.faces.new((A[j], A[j + 1], B[j + 1], B[j])) for j in range(n - 1) if not (abs(j / (n - 1) * 2 - 1) * 2.25 > 1.5 and K[i, j, 2] > 1.0)]     # ense tarafı açık: yakanın içinden kumaş görünmez
+    [bm.verts.remove(v) for v in list(bm.verts) if not v.link_faces]; ob(fix(bm), c, crease=180); tube([tuple(p) for p in K[-1].tolist()], .0045, w, 8, smooth=False)
+    tube([(.116 * math.sin(a), .83 - .116 * math.cos(a), 1.118) for a in [-1.5 + 3 * i / 40 for i in range(41)]], .013, w, 10); ball(.011, (0, .698, 1.10), w, sub=2)
 def kasket():
     """Tüvit kasket; köken alt ortası, siperi -y, genişlik 0.5."""
     t, t2, d = mat("#8a7a64"), mat("#6e604e"), mat("#4a3f34"); Pr = [(.235, 0), (.243, .01), (.24, .045), (.262, .078), (.25, .125), (.18, .165), (.08, .18), (.004, .183)]; cr4 = lambda a, b, c, d, u: .5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3); Q = [(.004 if k == 6 and u == 1 else cr4(*(Pr[max(0, min(7, k + o))][0] for o in (-1, 0, 1, 2)), u), cr4(*(Pr[max(0, min(7, k + o))][1] for o in (-1, 0, 1, 2)), u)) for k in range(7) for u in (0, .17, .33, .5, .67, .83)] + [Pr[-1]]; lathe(Q + [(0, .183)], t, seg=72); lathe([(0, .02), (.225, .02), (.235, 0)], d, seg=72)
