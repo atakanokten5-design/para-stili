@@ -311,7 +311,8 @@ def export(name):
     print(f"OK {name}: {tot} üçgen, {len(parts)} malzeme")
 ALL = [kova, cam, kozalak, bot, valiz, takvim, pano, cetvel, tabak, saat, ranza, fener, supurge, kazan, kelebek_kanat, kelebek_govde, tabela, direk, direk_dip, cay, kavanoz, agac,
        kisla, zemin_tas, zemin_tahta, oda_duvar, pencere, tezgah, raf, ilan_panosu, kenar_tasi, sokak_lambasi, bank, cop_kovasi, cuval, rulo, duvar, radyator, tavan_lambasi, saksi, cimen,
-       berber_koltugu, berber_aynasi, berber_tezgahi, vantilator, vantilator_kanat, vantilator_kafes, berber_diregi, makas_acik, makas_kapali, tarak, el_aynasi, peruk, bez, para, zemin_dama, berber_cephe, onluk, kasket, vantilator_ayak, vantilator_bas]
+       berber_koltugu, berber_aynasi, berber_tezgahi, vantilator, vantilator_kanat, vantilator_kafes, berber_diregi, makas_acik, makas_kapali, tarak, el_aynasi, peruk, bez, para, zemin_dama, berber_cephe, onluk, kasket, vantilator_ayak, vantilator_bas,
+       ahsap_evler, arnavut_kaldirimi, tahta_sahne, trampet, tokmak, zurna, kepce, cekic, ekmek, fici, mese_masa, meclis_duvari, tahta_araba, araba_tekeri, dag_yolu]
 want = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 for f in ALL:
     if want and f.__name__ not in want: continue

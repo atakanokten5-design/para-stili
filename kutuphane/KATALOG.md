@@ -76,6 +76,23 @@ Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyan�
 | peruk, kasket | siyah kabarık peruk, yünlü kasket | baş ortası / dip ortası |
 | bez, para | sarı cam bezi, dört kâğıt para | tutma yeri |
 
+### 1518, Strazburg (dönem filmi; örnek: `stories/dans-vebasi-1518`)
+
+| ad | ne | köken ve ölçü |
+|---|---|---|
+| ahsap_evler | ahşap karkaslı, cumbalı üç ev, kurşunlu pencereler, kiremit çatı | dibi, ön duvar z = 0; 13.4 x 7.4 m; kapılar x = -3.35, 1.05, 4.9; gece `{"#3f74b0", "#e08a30!"}`, fenerler `{"#ffe6a8", "#e8983c!"}` |
+| arnavut_kaldirimi | taş kaldırım, ot ve saman | üstü y = 0; 12.6 x 11 m |
+| tahta_sahne | flamalı meydan sahnesi | dip ortası; 3.9 x 2.0 m, üstü 0.55 |
+| meclis_duvari | meşe lambrili oda duvarı, kemerli pencere, kitaplık, tavan kirişleri | yüz z = 0; 9.6 m; `zemin_tahta` ile |
+| mese_masa | kitaplı, hokkalı, şamdanlı meclis masası | zemin ortası; 1.9 m, üstü 0.80 |
+| dag_yolu | toprak yol, çit, çayır, ormanlı tepeler | yolun ortası; `cimen` ve `cam` ile |
+| tahta_araba, araba_tekeri | saman yüklü at arabası, tekeri ayrı döner | zemin ortası, taban 0.66 / göbek; teker yeri (0.05, 0.5, +0.68) |
+| trampet, tokmak | ipli davul, tokmağı | ortası / tutma yeri, baş +x |
+| zurna | ahşap zurna, ağızlık yukarıda | ortası; 46 cm; karakterin en az 0.3 m önünde, yoksa kararır |
+| kepce, cekic, ekmek, fici | çorba kepçesi, marangoz tokmağı, köy ekmeği, meşe fıçı | sap ortası / tutma yeri / ortası / dibi |
+
+Kalabalık: aynı motor kişisi her çizimden önce başka kıyafetle giydirilir (`dans.cpp`, `kadro()` ve `Sahne::bitir`). Dans: `dans(...)`, vuruş 8 kare.
+
 Hazır avlunun tamamı tek satır: `kutuphane::avlu(s, gece)` ya da `yard(...)`. Hazır oda: `room(...)`, `window(...)`, `bunk(...)`.
 
 Önizleme: `onizleme/katalog1.png`, `katalog2.png`, `katalog3.png`

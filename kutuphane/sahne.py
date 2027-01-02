@@ -54,16 +54,16 @@ def bvh(me):
 def cek(ad):
     t0 = time.time(); tk = lambda a: print('   ', ad, a, round(time.time() - t0, 1), flush=True); J = json.loads((P / f"{ad}.json").read_text()); s = bpy.context.scene
     for o in list(s.collection.objects): bpy.data.objects.remove(o)
-    s = motor(W, H, SPP, .04); s.render.use_persistent_data = True; dis = any(d.get("esya") in ("kisla", "berber_cephe") for d in J["duran"]); ayna = any(d.get("esya") == "berber_aynasi" for d in J["duran"]); gece = J["isik"] in ("night", "street") and dis; sun, se, sd, c1, c2, sk, ex = ISIK["gece" if gece else J["isik"]]; s.view_settings.exposure = ex
+    s = motor(W, H, SPP, .04); s.render.use_persistent_data = True; dis = any(d.get("esya") in ("kisla", "berber_cephe", "ahsap_evler", "dag_yolu") for d in J["duran"]); eski = any(d.get("esya") in ("ahsap_evler", "dag_yolu") for d in J["duran"]); ayna = any(d.get("esya") == "berber_aynasi" for d in J["duran"]); gece = J["isik"] in ("night", "street") and dis; sun, se, sd, c1, c2, sk, ex = ISIK["gece" if gece else J["isik"]]; s.view_settings.exposure = ex + (({"cityDay": .6, "dusk": .65, "night": .8}.get(J["isik"], 0) if eski else 0) + (.7 if any(d.get("esya") == "meclis_duvari" for d in J["duran"]) else 0))
     w = s.world or bpy.data.worlds.new("w"); s.world = w; gok(w, c1, c2, sk, .85 if dis and not gece else 0)
     KO = [(d, koy(d, i)) for i, d in enumerate(J["duran"])]
     if dis:
         r = random.Random(3); PARTS.clear(); G["rbox"]((120, 90, .1), (0, 20, -.16), special("toprak", "#5a4a30"), 0); L = list(PARTS); PARTS.clear(); lf = [dusen(i) for i in range(4)]
-        for i in range(70): x, y = r.uniform(-6, 6), r.uniform(.6, 7); o = bpy.data.objects.new("yaprak", r.choice(lf)); o.matrix_world = Matrix.Translation((x, y, .006)) @ Euler((r.uniform(-.25, .25), r.uniform(-.25, .25), r.uniform(0, 6))).to_matrix().to_4x4() @ Matrix.Scale(r.uniform(.7, 1.2), 4); s.collection.objects.link(o)
+        for i in range(0 if eski else 70): x, y = r.uniform(-6, 6), r.uniform(.6, 7); o = bpy.data.objects.new("yaprak", r.choice(lf)); o.matrix_world = Matrix.Translation((x, y, .006)) @ Euler((r.uniform(-.25, .25), r.uniform(-.25, .25), r.uniform(0, 6))).to_matrix().to_4x4() @ Matrix.Scale(r.uniform(.7, 1.2), 4); s.collection.objects.link(o)
     if se: o = light("SUN", "gunes", (0, 0, 9), se, sun, angle=.018); o.rotation_euler = pt(sd).to_track_quat("Z", "Y").to_euler()
     if not dis:
         g = J["isik"] == "roomNight"; o = light("AREA", "pencere", (-3.4, -3.4, 4.2), 60 if g else 420, (.55, .66, 1) if g else (1, .95, .88), size=.7); aim(o, (.2, .6, .9)); o = light("AREA", "dolgu", (3.2, -4.6, 2.6), 60 if g else 90, (1, .78, .55) if g else (.8, .88, 1), size=3.); aim(o, (0, .8, 1)); light("POINT", "ampul", (.35, 1.3, 3.4), 150 if g else 50, (1, .74, .45), shadow_soft_size=.1)
-    if J["isik"] == "dusk" or gece:
+    if (J["isik"] == "dusk" or gece) and not eski:
         for x in (-5.6, 3.55): light("POINT", "sokak", (x, 6.2, 3.27), 130, (1, .68, .36), shadow_soft_size=.12)
         light("POINT", "kapi", (1.04, 6.9, 2.5), 60, (1, .68, .36), shadow_soft_size=.1)
     if J["isik"] == "dusk":
@@ -71,7 +71,7 @@ def cek(ad):
             if d.get("esya") == "berber_cephe": [light("POINT", "tabela", pt((d["M"][12] + x, 3.8, d["M"][14] + .62)), 45, (1, .68, .36), shadow_soft_size=.07) for x in (-1.75, .85)]
     if gece:
         for l in J["lambalar"]: light("POINT", "lamba", pt(l["yer"]), 38 * l["k"], l["renk"][:3], shadow_soft_size=.07)
-    if gece: o = light("AREA", "projektor", (-2.5, -5, 4.2), 340, (1, .84, .62), size=1.2); aim(o, (0, .5, .9))
+    if gece: o = light("AREA", "projektor", (-2.5, -5, 4.2), 120 if eski else 340, (.62, .74, 1) if eski else (1, .84, .62), size=1.2); aim(o, (0, .5, .9))
     K_ = CV @ mm(J["kamera"]); kd = bpy.data.cameras.new("k"); kd.sensor_fit = "VERTICAL"; kd.angle_y = math.radians(J["fov"] + PAY); kd.clip_end = 400; kd.clip_start = .05; kam = bpy.data.objects.new("k", kd); kam.matrix_world = K_; s.collection.objects.link(kam); s.camera = kam; kd.dof.use_dof = True; kd.dof.focus_distance = -K_.translation.y + .1 if J["kisiler"] or not J["elde"] else abs(-K_.translation.y - J["elde"][0][0]["M"][14]); kd.dof.aperture_fstop = 1.6
     tk('kuruldu')
     # derinlik ızgarası (gölge bedenleri ve eldeki eşyalar yokken)
