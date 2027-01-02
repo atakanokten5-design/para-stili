@@ -3,7 +3,6 @@
 #include "kit.h"
 #include "kit/people_int.h"
 #include "kutuphane.h"
-#include "yuz.h"
 using namespace rk;
 
 namespace {
@@ -39,10 +38,11 @@ void faceExtra(Canvas& c, double yaw, double pitch) {
 void dress() {
   static bool done = false; if (done) return; done = true;
   for (std::string n : {"max", "leo", "gus", "ivy"}) {
-    auto& c = const_cast<people::Cast&>(people::castOf(n)); const bool s = n == "gus"; const bool m = n == "max"; auto before = n == "ivy" ? nullptr : c.extra; if (n == "ivy") { c.body = people::castOf("leo").body; c.legs = people::castOf("leo").legs; c.hair.col = "#2c2530"; } c.body.col = s ? "#66713a" : "#74803f";
+    auto& c = const_cast<people::Cast&>(people::castOf(n)); const bool s = n == "gus"; const bool m = n == "max"; auto before = n == "ivy" ? nullptr : c.extra; if (n == "ivy") { c.body = people::castOf("leo").body; c.legs = people::castOf("leo").legs; c.hair = people::castOf("leo").hair; c.hair.col = "#2c2530"; }   // hazır saçı uzun: kepin altında türban gibi duruyordu, kısa asker saçı
+    c.body.col = s ? "#66713a" : "#74803f";
     c.hair.locks.clear(); c.hair.strands.clear(); c.hair.closeStrands.clear(); c.hair.closeShine.clear(); c.hair.bumps = 0; c.hair.volume = 2; c.hair.top = 2;
     c.outfit = [s](Canvas& k, const people::Body& b, double y) { uniform(k, b, y, s); };
-    c.extra = [s, m, before, &c](Canvas& k, double y, double p) { yuz::cizgisiz(k, c, y); if (before) before(k, y, p); if (m) faceExtra(k, y, p); cap(k, y, p, s); };
+    c.extra = [s, m, before](Canvas& k, double y, double p) { if (before) before(k, y, p); if (m) faceExtra(k, y, p); cap(k, y, p, s); };
   }
 }
 
