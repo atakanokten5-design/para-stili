@@ -317,7 +317,7 @@ ALL = [kova, cam, kozalak, bot, valiz, takvim, pano, cetvel, tabak, saat, ranza,
        domuz_yer, domuz_cigne, domuz_bak, patates, patates_bahcesi, kutuk_ev, sahil, cadir, top, savas_gemisi, guverte,
        telefon, telefon_kapali, ahize, ahize_ev, ahize_yatik, mudur_masasi, cagri_masasi, ofis_koltugu, cicek, sulama_kabi, cerceve, zemin_hali, su_sebili, bolme_sirasi, modem, priz, fis, berjer, sehpa,
        okul_sirasi, okul_oturagi, kara_tahta, ogretmen_masasi, kitaplar, ders_kitabi, kagit, kalem, masa_lambasi, yerkure, askilik, sinif_dolabi,
-       taksi, taksi_ic, taksi_on, taksi_arka, taksi_koltuk, taksi_yan, taksi_tekeri, direksiyon, taksimetre, cadde]
+       taksi, taksi_ic, taksi_on, taksi_arka, taksi_kabin, bebek_koltugu, taksi_koltuk, taksi_yan, taksi_tekeri, direksiyon, taksimetre, cadde]
 want = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 for f in ALL:
     if want and f.__name__ not in want: continue

@@ -67,7 +67,7 @@ def dalgalar(ad, s, tur, DO, GR, gx, gy, eye):
 def cek(ad):
     t0 = time.time(); tk = lambda a: print('   ', ad, a, round(time.time() - t0, 1), flush=True); J = json.loads((P / f"{ad}.json").read_text()); s = bpy.context.scene
     for o in list(s.collection.objects): bpy.data.objects.remove(o)
-    DU, EE = [d.get("esya") for d in J["duran"]], [d.get("esya") for e in J["elde"] for d in e]; taksi_ek = 0 if J["isik"] != "night" else (.6 if "taksi_on" in EE else .85) if "taksi_arka" in DU else (.75 if "taksi_yan" in EE else .25) if "cadde" in DU else 0     # gece taksi sahneleri: ortalama parlaklık 0,40 altına inmesin
+    DU, EE = [d.get("esya") for d in J["duran"]], [d.get("esya") for e in J["elde"] for d in e]; KAB = "taksi_arka" in DU or "taksi_kabin" in DU; taksi_ek = 0 if J["isik"] != "night" else (.75 if "taksi_on" in EE else .85) if KAB else (.75 if "taksi_yan" in EE else .25) if "cadde" in DU else 0     # gece taksi sahneleri: ortalama parlaklık 0,40 altına inmesin
     s = motor(W, H, SPP, .04); s.render.use_persistent_data = True; dis = any(d.get("esya") in ("kisla", "berber_cephe", "ahsap_evler", "dag_yolu", "tugla_evler", "melas_deposu", "sahil", "guverte", "cadde") for d in J["duran"]); eski = any(d.get("esya") in ("ahsap_evler", "dag_yolu", "tugla_evler", "melas_deposu", "sahil", "guverte") for d in J["duran"]); ayna = any(d.get("esya") == "berber_aynasi" for d in J["duran"]); gece = J["isik"] in ("night", "street") and dis; sun, se, sd, c1, c2, sk, ex = ISIK["gece" if gece else J["isik"]]; s.view_settings.exposure = ex + (({"cityDay": .6, "taxiDay": .6, "dusk": 1.25, "night": .8}.get(J["isik"], 0) if eski else 0) + (.7 if any(d.get("esya") == "meclis_duvari" for d in J["duran"]) else 0) + taksi_ek)
     w = s.world or bpy.data.worlds.new("w"); s.world = w; gok(w, c1, c2, sk, .85 if dis and not gece else 0)
     KO = [(d, koy(d, i)) for i, d in enumerate(J["duran"])]; DEN = next((d["esya"] for d in J["duran"] if d.get("esya") in DENIZ), None); DO = deniz(DEN) if DEN else None; DO and s.collection.objects.link(DO)
@@ -87,8 +87,8 @@ def cek(ad):
         if d.get("esya") == "masa_lambasi": q = CV @ mm(d["M"]) @ CI; light("POINT", "masa", q @ V((-.13, 0, .30)), 16, (1, .70, .38), shadow_soft_size=.04)
     if gece:
         for l in J["lambalar"]: light("POINT", "lamba", pt(l["yer"]), 38 * l["k"], l["renk"][:3], shadow_soft_size=.07)
-    if gece and "taksi_arka" in DU: o = light("AREA", "tavanlamba", (0, .25, 1.72), 26 if "taksi_on" not in EE else 20, (1, .80, .58), size=.7); aim(o, (0, .35, .8))     # taksinin tavan lambası
-    if gece: o = light("AREA", "projektor", (-2.5, -5, 4.2), 120 if eski else 90 if any(d.get("esya") == "taksi_arka" for d in J["duran"]) else 200 if any(d.get("esya") == "cadde" for d in J["duran"]) else 340, (.62, .74, 1) if eski else (1, .84, .62), size=1.2); aim(o, (0, .5, .9))
+    if gece and KAB: o = light("AREA", "tavanlamba", (0, .25, 1.72), 26 if "taksi_on" not in EE else 20, (1, .80, .58), size=.7); aim(o, (0, .35, .8)); o.visible_glossy = False     # taksinin tavan lambası
+    if gece: o = light("AREA", "projektor", (-2.5, -5, 4.2), 120 if eski else 90 if KAB else 200 if any(d.get("esya") == "cadde" for d in J["duran"]) else 340, (.62, .74, 1) if eski else (1, .84, .62), size=1.2); aim(o, (0, .5, .9))
     if any(d.get('esya') == 'melas_dalgasi' for e in J['elde'] for d in e) and -pt(J['kamera'][12:15]).y > 3.55 and any(d.get('esya') == 'tugla_evler' for d in J['duran']):     # gölgeli caddede dalgaya önden gök ışığı
         for y_, e_ in ((-1.5, 260), (6, 340)): o = light("AREA", "dalga", (0, y_, 5.6), e_, (1, .93, .84), size=3.5); aim(o, (0, y_ + 7, 1))
     K_ = CV @ mm(J["kamera"]); kd = bpy.data.cameras.new("k"); kd.sensor_fit = "VERTICAL"; kd.angle_y = math.radians(J["fov"] + PAY); kd.clip_end = 2000 if DEN else 400; kd.clip_start = .05; kam = bpy.data.objects.new("k", kd); kam.matrix_world = K_; s.collection.objects.link(kam); s.camera = kam; kd.dof.use_dof = True; kd.dof.focus_distance = (-K_.translation.y + .1 if -K_.translation.y > 1.3 or not J["kisiler"] else max(.4, -K_.translation.y - J["kisiler"][0]["yer"][2] + .1)) if J["kisiler"] or not J["elde"] else abs(-K_.translation.y - J["elde"][0][0]["M"][14]); kd.dof.aperture_fstop = 1.6
@@ -113,7 +113,10 @@ def cek(ad):
     DAL = [e[0].get("esya") == "melas_dalgasi" for e in J["elde"]]; [setattr(o, "hide_render", True) for L, d_ in zip(EL, DAL) if d_ for o in L]
     if len(EL) > 2:     # kelebeğin beş duruşundan biri gölge atsın, kalanı atmasın
         for L, e in list(zip(EL, J["elde"]))[-4:]: e[0].get("esya") in ONDE or [setattr(o, "visible_shadow", False) for o in L]
-    for k in [] if "taksi_arka" in DU else J["kisiler"]:     # araba içinde gölge bedeni kara bölmeyi deler, siyah delik görünür
+    if KAB:     # arabada oturanlar: koltuğa düşen gölge için alçak gövde ve baş
+        for k in J["kisiler"]:
+            b_ = k["ad"].startswith("max"); PARTS.clear(); at = pt((k["yer"][0], 0, k["yer"][2])); G["ball"](.085 if b_ else .14, at + V((0, 0, .98 if b_ else .93)), special("kumas", "#6a7a70"), (1, .5, 1.1 if b_ else 1.4)); G["ball"](.15 if b_ else .22, at + V((0, 0, 1.17 if b_ else 1.43)), special("duvarboya", "#e8e2d8"), (1, .5, 1)); [gizle(o) for o in PARTS]; OTURAN += PARTS; PARTS.clear()
+    for k in [] if KAB else J["kisiler"]:
         for o in golge_kisi(k, s):
             ayna and setattr(o, "visible_glossy", False)     # gölge bedeni aynada görünmesin
             if k["yer"][1] < 0: OTURAN.append(o)

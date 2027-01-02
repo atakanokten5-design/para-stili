@@ -169,12 +169,16 @@ Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanl
 | taksi_ic | Yandan görünüşte karakterlerin arkasında kalan kabin: koltuklar, direksiyon, tavan, öbür yanın direkleri. Dış gövde yok: gövde yalnız taksi_yan'da, yoksa araba kayarken burun çift görünür. |
 | taksi_on | Taksinin ön yarısı (burun, ön cam çerçevesi, torpido, ön tavan): karakterlerin önünde durur. |
 | taksi_arka | Taksinin arka yarısı ve koltuklar: karakterlerin arkasında kalır. |
-| taksi_koltuk | Taksinin sürücü koltuğu, yerinde (x = 0.36). |
+| taksi_kabin | Arka koltuk çekimleri: kamera ön camın yerinde (y = -1.15, z = 1.42), arkaya bakar. Gövdenin arka yarısı, bütün iç döşeme ve tavanın tamamı; ön koltuk yok. |
+| bebek_koltugu | Bebek oto koltuğu, yüzü -y; 0.38 en, 0.62 boy; köken altı, oturağın üstü 0.15, oturağın ön kenarı y = -0.17. |
+| taksi_koltuk | Taksinin iki ön koltuğu, yerinde: şoför (x = 0.36) başlıklı, yanı alçak. |
 | taksi_yan | Yandan görünüşte karakterlerin önünde duran kabuk: gövde, kapı çizgileri, iki yanın direkleri. Tekersiz (taksi_tekeri ayrı döner). |
 | taksi_tekeri | Dönen teker, ortası köken, yüzü -y. |
 | direksiyon | Direksiyon simidi, ortası köken, yüzü -y, 0.40 m; iki kollu. |
 | taksimetre | Taksimetre 0.24 x 0.15, ekranı -y (yüz y = -0.046, ortası (0, 0.012), 0.19 x 0.075); köken dibi değil ortası. Bayrağı inik. |
 | cadde | Cadde parçası: önde 12.6 x 3.6 m asfalt (üstü y = 0), arkada bordür ve 2.4 m kaldırım (üstü 0.12). Köken kaldırım kenarının altı; yol -y yönünde. |
+
+Arabada oturan: gövde alt ucu 0,72 m (minder 0,75), karakter düzlemi minderin ön kenarının hemen önünde (z = -0,725), bacak 100 birim; bacak koltuğun kenarından sarkar. Bebek `bebek_koltugu`na oturur.
 
 Yandan geçen araba üç karttır: `taksi_ic` (karakterlerin arkası), `taksi_yan` (önü) ve iki `taksi_tekeri`; `taksi.cpp` içindeki `yanTaksi` kurar. Dış gövde yalnız `taksi_yan`'dadır. Kartın düzlemi `sahne.py` içindeki `DUZLEM`, karakterin önünde duran büyük eşya `ONDE` listesindedir.
 
