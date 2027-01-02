@@ -50,6 +50,12 @@ Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyan�
 |---|---|---|
 | kisla | iki katlı kışla: kiremit çatı, panjur, perde, çiçeklik, kapı, tente | ön duvar z = 0, kapı x = 1.04; `{"#3f74b0", "#ffc45a!"}` ile pencereler yanar |
 | zemin_tas | avlu taşı, 21.6 x 14.4 m, çatlak ve otlarla | üstü y = 0 |
+| yemekhane | 27 m tek katlı yemekhane cephesi: boş sıvalı duvar, kapı, yağmur borusu, kiremit | ön yüz z = 0, boş duvar x -3,2..3,6, kapı x = -5,6 |
+| islak_boya | duvara sürülmüş sarı ıslak boya şeritleri | sol alt köşe, duvar yüzünde |
+| boya_kovasi | sarı boya dolu, kenarından akmış kova | dibi y = -0,16, sap y = 0,34 |
+| el_arabasi | çuval yüklü el arabası, +x yönüne gider | tutma yerleri x = 0, y = 0,74, z = ±0,26 |
+| soyacak | sebze soyacağı, elde | ortası |
+| patates_yigini | patates yığını, çap 1,3 m | dibi |
 | zemin_tahta | ahşap döşeme | `room()` rengini kendisi verir |
 | oda_duvar | lambrili iç duvar, priz ve silmeler | `room()` rengini kendisi verir |
 | pencere | perdeli iç pencere | cam ortası; `window()` radyatörle birlikte koyar |
