@@ -4,7 +4,8 @@ import math, random, bpy
 from mathutils import Matrix, Vector as V
 EVLER = ("apartman_a", "apartman_c", "apartman_d", "apartman_b"); EN = dict(apartman_a=8.4, apartman_b=7.4, apartman_c=9.0, apartman_d=8.0)
 RENK = ("#3a6ea5", "#b8382c", "#e8e2d2", "#3f7a4f", "#2f3a48", "#8a4a7a", "#c9ced2")
-Y0, Y1 = -26., 96.
+Y0, Y1 = -46., 92.
+ORTAK_F = 156      # paylaşılan sokak çekiminin uzunluğu (kare)
 def hazirla(kur):
     """Parçaları boş sahnede kurar (dolu sahnede kurmak dakikalar sürer)."""
     for a in (*EVLER, "sokak_yolu", "sokak_lambasi", "agac", "cop_kovasi"): kur(a, {})
@@ -18,9 +19,9 @@ class Sokak:
         for s, x, j in ((-1, -5.45, 0), (1, 6.25, 2)):
             y = Y0 - kay + (0 if s < 0 else -3.5); k = j
             while y < Y1: ad = EVLER[k % 4]; koy(ad, uc((x, y + EN[ad] / 2, .14)) @ Matrix.Rotation(-s * math.pi / 2, 4, "Z")); y += EN[ad] + .06; k += 1
-        for i in range(13):      # lambalar ve ağaçlar: iki kaldırımda sırayla
+        for i in range(15):      # lambalar ve ağaçlar: iki kaldırımda sırayla
             s = -1 if i % 2 else 1; y = Y0 + 2 + i * 9.43 - kay % 18.86; x = -4.25 if s < 0 else 5.05; koy("sokak_lambasi", uc((x, y, .14)) @ Matrix.Scale(1.25, 4))
-            if gece and -14 < y < 70: L = bpy.data.lights.new("l", "POINT"); L.energy = 210; L.color = (1, .70, .38); L.shadow_soft_size = .16; o = bpy.data.objects.new("l", L); o.location = (x, y, 4.15); bpy.context.scene.collection.objects.link(o); self.isik.append(o)
+            if gece and -44 < y < 60: L = bpy.data.lights.new("l", "POINT"); L.energy = 210; L.color = (1, .70, .38); L.shadow_soft_size = .16; o = bpy.data.objects.new("l", L); o.location = (x, y, 4.15); bpy.context.scene.collection.objects.link(o); self.isik.append(o)
             koy("agac", uc((-4.5 if s > 0 else 5.35, y + 1.2, .14)) @ Matrix.Rotation(i * 1.3, 4, "Z") @ Matrix.Scale(.62 + .05 * (i % 3), 4))
             if i % 3 == 0: koy("cop_kovasi", uc((x + s * .35, y + 3.1, .14)))
         y = Y0 - kay % 7

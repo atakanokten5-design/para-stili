@@ -97,15 +97,37 @@ def denetle(ad, J):
             var += any(j != i and (h := ag(j).ray_cast(p, V((0, 0, -1)), .075))[0] is not None for j in sabit)
         if var < 4: hata.append(f"{n} boşlukta: altının {var}/5 noktası dolu")
     if hata: raise SystemExit(f"Error: DENETİM {ad}: " + "; ".join(hata))
+def sokak_f():
+    import sokak; return sokak.ORTAK_F
 def akis(ad, s, SO, yol, ON, top, K_, kam, tx, ty, gece):
-    """Arka katman: sokağın her karesi, yarı çözünürlükte (kamera odağı arabada, sokak zaten bulanık). <çekim>_s000.bin ..."""
+    """Arka katman: sokağın her karesi, yarı çözünürlükte (odak arabada, sokak zaten bulanık). <çekim>_s000.bin ...
+    Sabit hızla giden ya da duran çekimler tek bir uzun sokak çekimini paylaşır (plaka/ortak_<gece|gun><hız>/): her çekim başka yerinden başlar, kare kendi kamerasının bakışına çevrilir. Hızı değişen çekim kendi karelerini çizer."""
     for f in P.glob(f"{ad}_s[0-9]*"): f.unlink()
-    sn = next(float(l.split()[1]) for l in next(P.parent.glob("*_timing.txt")).read_text().splitlines() if l.split()[:1] == [ad]); n = min(len(yol), round(sn * 30) + 1); n = min(n, int(os.environ.get("AKIS", n)))
+    sn = next(float(l.split()[1]) for l in next(P.parent.glob("*_timing.txt")).read_text().splitlines() if l.split()[:1] == [ad]); n = min(len(yol), round(sn * 30) + 1); n = min(n, int(os.environ.get("AKIS", n))); hiz = (yol[1] - yol[0]) * 30; esit = all(abs(yol[i] - yol[0] - hiz * i / 30) < 1e-3 for i in range(len(yol)))
     [setattr(o, "hide_render", False) for o in SO.o + SO.isik]; SO.goster(True); [setattr(o, "hide_render", True) for o in ON]; [setattr(o, "hide_render", False) or setattr(o, "visible_camera", True) for o in top]; PR = [o for o in s.collection.objects if o.type == "LIGHT" and o.data.name.startswith(("projektor", "tavanlamba"))]; [setattr(o, "hide_render", True) for o in PR]
-    eski = s.cycles.samples, s.render.resolution_percentage; s.view_settings.exposure += .55 if gece else 0; s.render.film_transparent = False; s.cycles.samples = 16 if HIZLI else 40; s.cycles.use_denoising = True; s.render.resolution_percentage = 50; g = [motora(K_ @ V(((2 * a - 1) * tx * 60, (2 * b - 1) * ty * 60, -60))) for b in (1, 0) for a in (0, 1)]; t0 = time.time()
-    for i in range(n):
-        d = yol[i] - yol[0]; SO.kare(i / 30, d); kam.matrix_world = Matrix.Translation((0, -d, 0)) @ K_; f = P / f"{ad}_s.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); yaz(f"{ad}_s{i:03d}.bin", Image.open(f), g, 2, 2)
-    kam.matrix_world = K_; SO.kare(0, 0); [setattr(o, "hide_render", False) for o in ON + PR]; SO.goster(False); [setattr(o, "visible_camera", False) for o in top]; s.cycles.samples, s.render.resolution_percentage = eski; s.view_settings.exposure -= .55 if gece else 0; print("   ", ad, "sokak", n, "kare", round(time.time() - t0), "sn", flush=True)
+    c = s.cycles; kd = kam.data; eski = c.samples, s.render.resolution_percentage, s.view_settings.exposure, c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.use_light_tree, kd.angle_y, kd.dof.focus_distance, s.render.resolution_x, s.render.resolution_y; s.render.film_transparent = False; c.samples = 12 if HIZLI else 22; c.use_denoising = True; c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 3, 1, 1; c.use_light_tree = False; s.view_settings.exposure = ISIK["gece" if gece else "cityDay"][6] + (1.15 if gece else .35); g = [motora(K_ @ V(((2 * a - 1) * tx * 60, (2 * b - 1) * ty * 60, -60))) for b in (1, 0) for a in (0, 1)]; t0 = time.time(); OW, OH = (270, 480) if HIZLI else (560, 996)
+    if esit:
+        D = P / f"ortak_{'gece' if gece else 'gun'}{round(hiz * 10)}{'h' if HIZLI else ''}"; D.mkdir(exist_ok=True); f0 = sum(map(ord, ad)) * 7 % max(1, sokak_f() - n); K2 = Matrix.Translation((.05, -2.5, 1.5)) @ Euler((math.radians(88), 0, 0)).to_matrix().to_4x4(); FY = math.radians(80); kd.angle_y = FY; kd.dof.focus_distance = 2.5; s.render.resolution_x, s.render.resolution_y = (360, 640) if HIZLI else (648, 1152); s.render.resolution_percentage = 100; cizilen = 0
+        for i in range(f0, f0 + n):
+            f = D / f"{i:03d}.png"; kilit = D / f"{i:03d}.kilit"
+            if f.exists(): continue
+            try: os.close(os.open(kilit, os.O_CREAT | os.O_EXCL))
+            except FileExistsError: continue
+            d = hiz * i / 30; SO.kare(i / 30, d); kam.matrix_world = Matrix.Translation((0, -d, 0)) @ K2; s.render.filepath = str(D / f"{i:03d}_.png"); bpy.ops.render.render(write_still=True); (D / f"{i:03d}_.png").rename(f); kilit.unlink(); cizilen += 1
+        uy, ux = np.mgrid[0:OH, 0:OW]; r = np.stack([((ux + .5) / OW * 2 - 1) * tx, (1 - (uy + .5) / OH * 2) * ty, -np.ones_like(ux, float)], -1) @ np.array((K2.to_3x3().inverted() @ K_.to_3x3()).transposed()); T = math.tan(FY / 2); U, W2 = r[..., 0] / -r[..., 2] / (T * W / H), r[..., 1] / -r[..., 2] / T
+        for k, i in enumerate(range(f0, f0 + n)):
+            f = D / f"{i:03d}.png"; bek = time.time()
+            while not f.exists():
+                time.sleep(1)
+                if time.time() - bek > 900: raise SystemExit(f"Error: ortak sokak karesi gelmedi: {f}")
+            a = np.asarray(Image.open(f).convert("RGB"), np.float32); h_, w_ = a.shape[:2]; X = np.clip((U + 1) / 2 * w_ - .5, 0, w_ - 1.001); Y = np.clip((1 - W2) / 2 * h_ - .5, 0, h_ - 1.001); x0, y0 = X.astype(int), Y.astype(int); fx, fy = (X - x0)[..., None], (Y - y0)[..., None]; b = (a[y0, x0] * (1 - fx) + a[y0, x0 + 1] * fx) * (1 - fy) + (a[y0 + 1, x0] * (1 - fx) + a[y0 + 1, x0 + 1] * fx) * fy; yaz(f"{ad}_s{k:03d}.bin", Image.fromarray(b.astype(np.uint8)), g, 2, 2)
+        print("   ", ad, "ortak sokak", n, "kare,", cizilen, "yeni", round(time.time() - t0), "sn", flush=True)
+    else:
+        s.render.resolution_x, s.render.resolution_y = OW, OH; s.render.resolution_percentage = 100
+        for i in range(n): d = yol[i] - yol[0]; SO.kare(i / 30, d); kam.matrix_world = Matrix.Translation((0, -d, 0)) @ K_; f = P / f"{ad}_s.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); yaz(f"{ad}_s{i:03d}.bin", Image.open(f), g, 2, 2)
+        print("   ", ad, "sokak", n, "kare", round(time.time() - t0), "sn", flush=True)
+    c.samples, s.render.resolution_percentage, s.view_settings.exposure, c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.use_light_tree, kd.angle_y, kd.dof.focus_distance, s.render.resolution_x, s.render.resolution_y = eski
+    kam.matrix_world = K_; SO.kare(0, 0); [setattr(o, "hide_render", False) for o in ON + PR]; SO.goster(False); [setattr(o, "visible_camera", False) for o in top]
 def cek(ad):
     t0 = time.time(); tk = lambda a: print('   ', ad, a, round(time.time() - t0, 1), flush=True); J = json.loads((P / f"{ad}.json").read_text()); s = bpy.context.scene
     for o in list(s.collection.objects): bpy.data.objects.remove(o)
@@ -115,7 +137,7 @@ def cek(ad):
     s.view_settings.exposure = ex + (({"cityDay": .6, "taxiDay": .6, "dusk": 1.25, "night": .8}.get(J["isik"], 0) if eski else 0) + (.7 if any(d.get("esya") == "meclis_duvari" for d in J["duran"]) else 0) + taksi_ek)
     w = s.world or bpy.data.worlds.new("w"); s.world = w; gok(w, c1, c2, sk, .85 if dis and not gece else 0)
     if SOK:     # giden araba: çevresinde akan sokak (sokak.py)
-        import sokak; yol = J["yol"]; SO = sokak.Sokak(kur, yerlestir, gece, sum(map(ord, ad)) * 2.37, (yol[1] - yol[0]) * 30)
+        import sokak; yol = J["yol"]; SO = sokak.Sokak(kur, yerlestir, gece, 40., (yol[1] - yol[0]) * 30)
     KO = [(d, koy(d, i)) for i, d in enumerate(J["duran"])]; DEN = next((d["esya"] for d in J["duran"] if d.get("esya") in DENIZ), None); DO = deniz(DEN) if DEN else None; DO and s.collection.objects.link(DO)
     if dis and not any(d.get("esya") in ("sahil", "guverte") for d in J["duran"]):      # deniz setlerinde alt toprak yok, denizi örterdi
         r = random.Random(3); PARTS.clear(); G["rbox"]((120, 90, .1), (0, 20, -.16), special("toprak", "#5a4a30"), 0); L = list(PARTS); PARTS.clear(); lf = [dusen(i) for i in range(4)]
