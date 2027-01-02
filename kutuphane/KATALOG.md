@@ -76,7 +76,7 @@ Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyan�
 | peruk, kasket | siyah kabarık peruk, yünlü kasket | baş ortası / dip ortası |
 | bez, para | sarı cam bezi, dört kâğıt para | tutma yeri |
 
-### 1518, Strazburg (dönem filmi; örnek: `stories/dans-vebasi-1518`)
+### 1518, Strazburg (dönem filmi; örnek: `claude/festive-turing-ftkna3` dalında `stories/dans-vebasi-1518`)
 
 | ad | ne | köken ve ölçü |
 |---|---|---|
