@@ -106,6 +106,20 @@ Kalabalık: aynı motor kişisi her çizimden önce başka kıyafetle giydirilir
 | gazete, buyutec | katlı gazete, pirinç büyüteç | tutma yeri |
 | percin_parca, sac_levha | fırlayan perçin ve levha | ortası |
 
+### 1859, San Juan Adası (dönem filmi; örnek: `claude/festive-turing-ftkna3` dalında `stories/domuz-savasi`)
+
+| ad | ne | köken ve ölçü |
+|---|---|---|
+| domuz_yer, domuz_cigne, domuz_bak | pembe domuz, üç duruş: yerde, çiğner, kameraya bakar; gerçek kıl ve deri | ayaklarının ortası, başı +x; 1.5 m; `elde()` ile (örnek: `domuz(...)`) |
+| patates_bahcesi, patates | karıklı tarla, fideler, yarma çit / elde patates | tarlanın ortası, yüzey 0.06; 6.4 x 3.2 m / tutma yeri |
+| kutuk_ev | kütük yerleşimci evi, taş baca | ön duvarın dibi, kapı x = -0.9; 5.2 x 4 m |
+| sahil | çayır düzlüğü, kumsal, **dalgalı deniz**, ormanlı adalar | düzlüğün ortası, yüzey 0; deniz z < -11 |
+| cadir, top | ordu çadırı (kumaş benzetimli), sahra topu | ön yüzün dibi / dingilin altı, namlu +x |
+| savas_gemisi | üç direkli, yelkenli savaş gemisi | su hattının ortası, y = -0.98; 11 birim, pruva +x |
+| guverte | gemi güvertesi, küpeşte, direk, çarmıh, arkada dalgalı deniz | güvertenin ortası, yüzey 0 |
+
+Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanlar.py` ve `gercek.py` (OZEL) içine ekle.
+
 ## Ortak araçlar (dönem filmi)
 
 - `cizgi.h`: kadro (`KADRO["ad"] = {motor kişisi, Cast}`), dönem kıyafetleri (elbise, tunik, takim, tulum, palto, asker), şapkalar (bone, bere, hasir, kasket, fotr, kep), `Sahne` (kim / bitir), `kamera`, `tut`, `duruslar`, `salla`. Örnek: `pekmez.cpp`.

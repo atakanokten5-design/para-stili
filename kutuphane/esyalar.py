@@ -313,7 +313,8 @@ ALL = [kova, cam, kozalak, bot, valiz, takvim, pano, cetvel, tabak, saat, ranza,
        kisla, zemin_tas, zemin_tahta, oda_duvar, pencere, tezgah, raf, ilan_panosu, kenar_tasi, sokak_lambasi, bank, cop_kovasi, cuval, rulo, duvar, radyator, tavan_lambasi, saksi, cimen,
        berber_koltugu, berber_aynasi, berber_tezgahi, vantilator, vantilator_kanat, vantilator_kafes, berber_diregi, makas_acik, makas_kapali, tarak, el_aynasi, peruk, bez, para, zemin_dama, berber_cephe, onluk, kasket, vantilator_ayak, vantilator_bas,
        ahsap_evler, arnavut_kaldirimi, tahta_sahne, trampet, tokmak, zurna, kepce, cekic, ekmek, fici, mese_masa, meclis_duvari, tahta_araba, araba_tekeri, dag_yolu,
-       tugla_evler, melas_deposu, boyaci_iskelesi, boya_fircasi, melas_bakraci, melas_dalgasi, melas_golu, kursu, gazete, percin_parca, sac_levha, buyutec]
+       tugla_evler, melas_deposu, boyaci_iskelesi, boya_fircasi, melas_bakraci, melas_dalgasi, melas_golu, kursu, gazete, percin_parca, sac_levha, buyutec,
+       domuz_yer, domuz_cigne, domuz_bak, patates, patates_bahcesi, kutuk_ev, sahil, cadir, top, savas_gemisi, guverte]
 want = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 for f in ALL:
     if want and f.__name__ not in want: continue

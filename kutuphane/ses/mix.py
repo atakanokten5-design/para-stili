@@ -172,6 +172,11 @@ def fx(c):
     elif k == 'patlama': put(sfx, t, boom(1.6, 88, 28, .95)); n = int(.9 * SR); tt = np.arange(n) / SR; put(sfx, t, band(rng.normal(0, 1, n), 60, 1400) * np.exp(-tt * 5) * .22)
     elif k == 'ugultu':    # yaklaşan dalga: kalın, giderek büyüyen uğultu
         n = int(max(d, 1) * SR); tt = np.arange(n) / SR; x = band(rng.normal(0, 1, n), 35, 240) * 1.5 + .35 * np.sin(2 * np.pi * 46 * tt + 2 * np.sin(2 * np.pi * 1.7 * tt)); put(sfx, t, x * (.25 + .75 * tt / tt[-1]) * np.minimum(1, (n / SR - tt) / .35).clip(0, 1) * np.minimum(1, tt / .2) * .2)
+    elif k == 'kemir':     # patates kemirme: düzensiz kısa çıtırtı (d saniye)
+        q = t
+        while q < t + max(d, .5): n = int(.07 * SR); put(sfx, q, band(rng.normal(0, 1, n), 500, 3200) * np.exp(-np.arange(n) / SR * 55) * rng.uniform(.1, .17)); q += rng.uniform(.13, .24)
+    elif k == 'deniz':     # kıyıya vuran dalga: yavaş kabarıp çekilen hışırtı (d saniye)
+        n = int(max(d, 1.) * SR); tt = np.arange(n) / SR; put(sfx, t, band(rng.normal(0, 1, n), 250, 2600) * np.sin(np.pi * tt / tt[-1]) ** 1.5 * .035)
     elif k == 'davul': put(sfx, t, boom(.7, 90, 45, .7)); put(sfx, t + .02, click(20, 150, 2000, .3))
     elif k == 'gulus':     # a short crowd laugh
         n = int(1.4 * SR); tt = np.arange(n) / SR; x = np.zeros(n)

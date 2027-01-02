@@ -87,9 +87,22 @@ void fotr(Canvas& c, double yaw, double pitch, const char* col, const char* seri
 }
 /** Askerî kep: silindir gövde, önde siper, kokart. */
 void kep(Canvas& c, double yaw, double pitch, const char* col, const char* serit, const char* tepe) {
-  const double y = -52 + clamp(pitch, -0.22, 0.3) * 60, x = std::sin(yaw) * 50; piece(c, [&] { curve(c, {{-94, y + 2, 1}, {-88, y - 44}, {-70, y - 62, 1}, {x * 0.3, y - 68}, {76, y - 58, 1}, {90, y - 40}, {94, y + 2, 1}, {x * 0.5, y + 12}}); }, Rgba(col), MUREKKEP, 4, 6.5); penStroke(c, {{-91, y - 8}, {x * 0.5, y + 2}, {91, y - 8}}, Rgba(serit), 13, 0.95); ell(c, x * 0.25 + 2, y - 60, 66, 8, 0, bothInk(Rgba(tepe), MUREKKEP, 2.4));
+  const double y = -54 + clamp(pitch, -0.22, 0.1) * 60, x = std::sin(yaw) * 50; piece(c, [&] { curve(c, {{-94, y + 2, 1}, {-88, y - 44}, {-70, y - 62, 1}, {x * 0.3, y - 68}, {76, y - 58, 1}, {90, y - 40}, {94, y + 2, 1}, {x * 0.5, y + 12}}); }, Rgba(col), MUREKKEP, 4, 6.5); penStroke(c, {{-91, y - 8}, {x * 0.5, y + 2}, {91, y - 8}}, Rgba(serit), 13, 0.95); ell(c, x * 0.25 + 2, y - 60, 66, 8, 0, bothInk(Rgba(tepe), MUREKKEP, 2.4));
   piece(c, [&] { curve(c, {{x - 74, y + 3, 1}, {x, y - 5}, {x + 74, y + 3, 1}, {x + 60, y + 19}, {x, y + 27}, {x - 60, y + 19}}); }, Rgba("#1f1a1e"), MUREKKEP, 3, 4.6); ell(c, x * 1.05, y - 30, 13, 13, 0, bothInk(Rgba("#e6c35a"), MUREKKEP, 2.8));
 }
+/** İki köşe amiral şapkası: kokart, sırma kenar. */
+void ikikose(Canvas& c, double yaw, double pitch, const char* col, const char* sirma) {
+  const double y = -50 + clamp(pitch, -0.22, 0.3) * 60, x = std::sin(yaw) * 46; piece(c, [&] { curve(c, {{-132, y + 20, 1}, {-112, y - 16}, {-62, y - 58}, {x * 0.3, y - 76}, {62, y - 58}, {112, y - 16}, {132, y + 20, 1}, {80, y + 9}, {x * 0.6, y + 13}, {-80, y + 9}}); }, Rgba(col), MUREKKEP, 4, 6.5);
+  penStroke(c, {{-118, y + 7}, {-62, y - 44}, {x * 0.3, y - 62}, {62, y - 44}, {118, y + 7}}, Rgba(sirma), 7, 0.9); penStroke(c, {{x * 0.9, y - 52}, {x * 0.9, y - 6}}, Rgba(sirma), 9, 0.9); ell(c, x * 0.9, y - 34, 15, 15, 0, bothInk(Rgba("#f4efe2"), MUREKKEP, 2.8)); ell(c, x * 0.9, y - 34, 7, 7, 0, bothInk(Rgba("#a8342a"), MUREKKEP, 1.6));
+}
+/** Sivri tepeli Prusya miğferi. */
+void migfer(Canvas& c, double yaw, double pitch) {
+  const double y = -50 + clamp(pitch, -0.22, 0.3) * 60, x = std::sin(yaw) * 48; piece(c, [&] { curve(c, {{x * 0.3 - 15, y - 70, 1}, {x * 0.3 - 5, y - 92}, {x * 0.3, y - 126, 1}, {x * 0.3 + 5, y - 92}, {x * 0.3 + 15, y - 70, 1}}); }, Rgba("#e6c35a"), MUREKKEP, 2.6, 4.4);
+  piece(c, [&] { curve(c, {{-100, y + 4, 1}, {-98, y - 34}, {-60, y - 68}, {x * 0.3, y - 78}, {60, y - 68}, {98, y - 34}, {100, y + 4, 1}, {x * 0.5, y + 12}}); }, Rgba("#26222a"), MUREKKEP, 4, 6.5); penStroke(c, {{-74, y - 46}, {-44, y - 62}}, rgba(Rgba("#ffffff"), 0.3), 6, 0.2); penStroke(c, {{-97, y - 6}, {x * 0.5, y + 3}, {97, y - 6}}, Rgba("#e6c35a"), 8, 0.9);
+  piece(c, [&] { curve(c, {{x - 26, y - 34, 1}, {x - 8, y - 30}, {x, y - 44, 1}, {x + 8, y - 30}, {x + 26, y - 34, 1}, {x + 16, y - 14}, {x, y - 6}, {x - 16, y - 14}}); }, Rgba("#e6c35a"), MUREKKEP, 2, 3); piece(c, [&] { curve(c, {{x - 72, y + 3, 1}, {x, y - 4}, {x + 72, y + 3, 1}, {x + 56, y + 17}, {x, y + 24}, {x - 56, y + 17}}); }, Rgba("#1a161c"), MUREKKEP, 3, 4.6);
+}
+/** Yanaklardan inen favori; biyik ile birlikte. */
+void favori(Canvas& c, double yaw, double pitch, const char* col) { const double x = std::sin(yaw) * 40, y = pitch * 30; for (int s : {-1, 1}) piece(c, [&] { curve(c, {{x * 0.5 + s * 92, y - 20, 1}, {x * 0.6 + s * 76, y + 6}, {x * 0.7 + s * 70, y + 34}, {x * 0.9 + s * 44, y + 54, 1}, {x * 0.8 + s * 58, y + 78}, {x * 0.6 + s * 84, y + 66}, {x * 0.5 + s * 100, y + 28}}); }, Rgba(col), MUREKKEP, 2.4, 3.6); biyik(c, yaw, pitch, col); }
 /** Motor kişisinden türetilmiş erkek gövdesi. */
 Cast erkekCast(const char* kim, const char* renk, double uzat = 22) { Cast c = people::castOf(kim); c.body.col = renk; c.body.h += uzat; c.legs -= uzat * 0.75; c.glasses.on = false; c.hair.locks.clear(); c.hair.strands.clear(); c.hair.top = 2; c.hair.volume = 7; c.hair.closeStrands.clear(); c.hair.closeShine.clear(); return c; }
 /** Saçı alnı açık, yanlardan inen kadın gövdesi; h gövde boyu. */
