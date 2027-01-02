@@ -11,6 +11,8 @@ Sayar (`kanallar/safak-sayar.md`, yayın 13:00). Profilde sesler, karakterler, s
 Bütün yeni bölümler ve filmler bu stille yapılır. Aşağıdaki "cizgi-hikaye" bölümü ve 5, 6, 7'nin araç notları yalnız eski
 videoları düzeltmek içindir. Konu, metin, süre, ses bütçesi, lisanslı sesler, stok, saat ve yükleme kuralları aynen geçerlidir.
 
+- **Önce analiz, sonra metin (kullanıcı, 2027-01-02).** Her çalışma, konu ve metinden önce `analiz/AKIS.md` dosyasını okur ve
+  adımlarını uygular: kanal verisi, niş taraması, kanca seçimi, başlık ve açıklama denetimi (`yt-*` ve `ig-*` skill'leri).
 - **Skill.** `cartoon-shorts` kullanıcının hesabında özel bir eklentidir. Lisansı paylaşmaya izin vermez: dosyaları bu depoya
   (herkese açık) ya da başka yere **asla** konmaz. Oturumda yoksa dur: kredi harcama, eski stille film yapma, kullanıcıya
   "cartoon-shorts eklentisini hesabına kaydet" de.
