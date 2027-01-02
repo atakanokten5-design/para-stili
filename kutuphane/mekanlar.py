@@ -982,6 +982,9 @@ def _ahize():
 def ahize():
     """Telefon ahizesi, ortası köken, boyu z yönünde 0.23, kulaklık yukarıda, iç yüzü -x; altında 0.75 m spiral kablo (ucu masanın arkasına iner)."""
     _ahize(); _kivrim([(.014, 0, -.118), (.016, .004, -.16), (.03, .012, -.28), (.05, .03, -.45), (.06, .05, -.75)], .0085, 34, .0026, mat("#2f3338"))
+def ahize_sade():
+    """Kablosuz ahize gövdesi, ortası köken, kulaklık yukarıda, iç yüzü -x. Kablosu sahnede ilkgun.h `kablo` ile telefona gerçekten bağlanır."""
+    _ahize(); tube([(.014, 0, -.112), (.014, 0, -.124)], .0062, mat("#2f3338"), 10, smooth=False)
 def ahize_ev():
     """Ahize, kablosu yana ve aşağı sarkıp telefon sehpasına uzanır (ev sahnesi, ahize 180 derece çevrili)."""
     _ahize(); _kivrim([(.014, 0, -.118), (.03, -.015, -.20), (.08, -.05, -.36), (.18, -.12, -.52), (.29, -.20, -.60), (.385, -.26, -.565)], .0085, 36, .0026, mat("#2f3338"))
@@ -992,9 +995,14 @@ def ahize_yatik():
     _kivrim([(.118, 0, .03), (.16, .01, .013), (.22, .05, .012), (.25, .11, .012), (.32, .14, .012)], .0085, 16, .0026, mat("#2f3338"))
 def telefon_kapali():
     """Ahizesi yerinde duran masa telefonu; köken telefonun dibi."""
-    telefon(); once = set(bpy.data.objects); _ahize(); R = Matrix.Translation((-.082, -.002, .125)) @ Matrix.Rotation(.175, 4, 'X') @ Matrix.Rotation(PI / 2, 4, 'X') @ Matrix.Rotation(PI / 2, 4, 'Z')
+    telefon_yatak(); ahize_yatakta()
+def ahize_yatakta():
+    """Yatağında duran ahize; kökeni telefonun dibi. Çalan telefonda yalnız bu oynar, gövde masada sabit kalır."""
+    once = set(bpy.data.objects); _ahize(); R = Matrix.Translation((-.082, -.002, .125)) @ Matrix.Rotation(.175, 4, 'X') @ Matrix.Rotation(PI / 2, 4, 'X') @ Matrix.Rotation(PI / 2, 4, 'Z')
     for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = R @ o.matrix_basis
-    _kivrim([(-.085, -.125, .095), (-.10, -.165, .05), (-.17, -.17, .014), (-.21, -.10, .012), (-.20, .02, .012), (-.13, .09, .02)], .0085, 24, .0026, mat("#2f3338"))
+def telefon_yatak():
+    """Ahizesi ayrı çizilen masa telefonu, kablosu takılı; köken dibi."""
+    telefon(); _kivrim([(-.085, -.125, .095), (-.10, -.165, .05), (-.17, -.17, .014), (-.21, -.10, .012), (-.20, .02, .012), (-.13, .09, .02)], .0085, 24, .0026, mat("#2f3338"))
 def mudur_masasi(): cagri_masasi(False)     # çağrı masası, ekransız
 def cagri_masasi(ekran=True):
     """Çağrı merkezi masası 1.5 x 0.72, üstü 0.74; ön yüzü kumaş perde (-y). Köken: ön kenarın dibi; masa arkaya (+y) uzar. Ekran sağda, arkası kameraya."""

@@ -65,6 +65,38 @@ def dalgalar(ad, s, tur, DO, GR, gx, gy, eye):
         s.render.use_border = s.render.use_crop_to_border = False
     for o in [*L, *IC]: o.is_holdout = False
     DO.hide_render = True; s.render.film_transparent = False; s.cycles.samples = eski; print("   ", ad, "deniz", round(float(a.mean()), 3), flush=True)
+MASAUSTU = ("telefon", "telefon_kapali", "telefon_yatak", "cicek", "kitaplar", "ders_kitabi", "yerkure", "masa_lambasi", "modem", "cay", "saat", "kavanoz", "sehpa", "saksi", "berjer", "ogretmen_masasi", "okul_sirasi", "okul_oturagi", "cagri_masasi", "mudur_masasi", "ofis_koltugu", "su_sebili", "sinif_dolabi", "bank", "cop_kovasi")      # altında yer, masa ya da raf olmalı
+IZINLI = {("telefon", "ahize_yatik"), ("telefon_yatak", "ahize_yatakta"), ("cicek", "cerceve"), ("cicek", "tabela"), ("bebek_koltugu", "taksi_kabin"), ("taksi_koltuk", "taksi_arka")}      # bilerek birleşen çiftler
+def denetle(ad, J):
+    """Çizmeden önce (STYLE 56): küçük eşyalar birbirinin içine girmiş mi, masaüstü eşyanın altı dolu mu? Hata varsa çizim durur."""
+    G_, TU = [], []; hata = []
+    for kart, L in [(-1, J["duran"])] + list(enumerate(J["elde"])):
+        for d in L:
+            if "esya" not in d: continue
+            C = kur(d["esya"], d["boya"]); o = next((x for x in C.objects if x.type == "MESH"), None)
+            if o is None: continue
+            M_ = CV @ mm(d["M"]) @ CI; b = bvh(o.data); K = [V(c) for c in o.bound_box]; sc = M_.to_scale(); lo, hi = [min(k[i] for k in K) for i in range(3)], [max(k[i] for k in K) for i in range(3)]; boy = max((hi[i] - lo[i]) * abs(sc[i]) for i in range(3)); G_.append((d["esya"], M_, b, lo, hi, boy, kart, o.data)); TU.append(d.get("tut", 0))
+    from mathutils.bvhtree import BVHTree; dun = {}
+    def ag(i):
+        if i not in dun: n, M_, b, lo, hi, boy, k, me = G_[i]; me.calc_loop_triangles(); dun[i] = BVHTree.FromPolygons([M_ @ v.co for v in me.vertices], [tuple(t.vertices) for t in me.loop_triangles], all_triangles=True)
+        return dun[i]
+    sabit = [i for i, g in enumerate(G_) if g[6] < 0 or len(J["elde"][g[6]]) > 1 or g[0] in MASAUSTU or TU[i]]; kucuk = [i for i in sabit if G_[i][5] < .95]
+    for a_, i in enumerate(kucuk):
+        for j in kucuk[a_ + 1:]:
+            if {(G_[i][0], G_[j][0]), (G_[j][0], G_[i][0])} & IZINLI: continue
+            if G_[i][6] != G_[j][6] and G_[i][0] == G_[j][0]: continue      # aynı eşyanın iki duruşu
+            n = len(ag(i).overlap(ag(j)))
+            if n > 6: hata.append(f"{G_[i][0]} ile {G_[j][0]} iç içe ({n} üçgen)")
+    for i in sabit:
+        n, M_, b, lo, hi, boy, k, me = G_[i]
+        if n not in MASAUSTU or TU[i]: continue
+        t_ = [v.co for v in me.vertices if v.co.z < lo[2] + .03]; tb = min(v.x for v in t_), max(v.x for v in t_), min(v.y for v in t_), max(v.y for v in t_); var = 0     # oturduğu taban
+        for fx, fy in ((.5, .5), (.25, .25), (.75, .25), (.25, .75), (.75, .75)):
+            p = M_ @ V((tb[0] + (tb[1] - tb[0]) * fx, tb[2] + (tb[3] - tb[2]) * fy, lo[2])); p.z += .03
+            if p.z < .06: var += 1; continue
+            var += any(j != i and (h := ag(j).ray_cast(p, V((0, 0, -1)), .075))[0] is not None for j in sabit)
+        if var < 4: hata.append(f"{n} boşlukta: altının {var}/5 noktası dolu")
+    if hata: raise SystemExit(f"Error: DENETİM {ad}: " + "; ".join(hata))
 def akis(ad, s, SO, yol, ON, top, K_, kam, tx, ty, gece):
     """Arka katman: sokağın her karesi, yarı çözünürlükte (kamera odağı arabada, sokak zaten bulanık). <çekim>_s000.bin ..."""
     for f in P.glob(f"{ad}_s[0-9]*"): f.unlink()
@@ -175,5 +207,12 @@ temiz(); bpy.context.scene.world = None
 for a in SHOTS:      # önce bütün eşyalar boş sahnede kurulur (dolu sahnede kurmak çok yavaş)
     J = json.loads((P / f"{a}.json").read_text()); [kur(d["esya"], d["boya"]) for d in J["duran"] + [d for e in J["elde"] for d in e] if "esya" in d]
     if J.get("yol"): import sokak; sokak.hazirla(kur)
+if "--denetle" in sys.argv:      # sahne.py plaka çekim... --denetle : yalnız denetim, çizim yok
+    kotu = 0
+    for a in SHOTS:
+        try: denetle(a, json.loads((P / f"{a}.json").read_text()))
+        except SystemExit as e: kotu += 1; print(e, flush=True)
+    print(f"DENETİM: {len(SHOTS)} çekim, {kotu} hatalı", flush=True); sys.exit(0)
+for a in SHOTS: denetle(a, json.loads((P / f"{a}.json").read_text()))
 print("KURULUM", flush=True)
 for a in SHOTS: cek(a)

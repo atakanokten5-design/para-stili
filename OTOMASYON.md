@@ -31,9 +31,11 @@ videoları düzeltmek içindir. Konu, metin, süre, ses bütçesi, lisanslı ses
 - **Altyazı.** Var: en çok 2 kelime, STYLE.md 22, 23 ve 42. Rozet ve kartlar tabela ya da 2B yazı olarak.
 - **Yapım sırası** (`kutuphane/film.sh`, uzun komutlar arka planda):
   1. `film.sh kur`
+  1b. `denetle.sh <film.cpp>`: iç içe geçen ve boşlukta duran eşyayı bulur; 0 hatalı olmadan çizime geçilmez (STYLE 56).
   2. `film.sh plaka <film.cpp> --hizli`, sonra `film.sh kare <film.cpp> plan:0,plan:orta,plan:son`. Kareler tek tek incelenir,
      düzeltilir. Kompozisyon oturmadan tam kaliteye geçilmez.
   3. `film.sh plaka <film.cpp>` (tam kalite; iki kuyrukta toplam ~3 dk/plan), `film.sh video <film.cpp>` (~1,5 kare/sn).
+  3b. Planlamadan önce `yakin.sh` ile her çekimin başı, ortası ve sonu büyütülür, temas yerleri tek tek kontrol edilir (STYLE 57 ve 58).
   4. `film.sh bitir <film.cpp> <mix.wav> "out/<Başlık>.mp4"`. Çıkan `kontrol/` sayfalarının **hepsine** bakılır (STYLE.md 40).
      Hata varsa yalnız o planın 3. adımı yinelenir. Kontrolden geçmeyen film yayınlanmaz.
 - Aynı mekânda geçen planlar az sayıda set kullanır; 55 sn'lik film yaklaşık 2-3 saat sürer. Bir çalışmada en fazla 2 film;

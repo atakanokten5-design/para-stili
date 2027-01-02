@@ -151,6 +151,10 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 53. **Deniz hiçbir zaman düz mavi zemin olmaz, dalgalıdır ve kıpırdar** (kullanıcı, 2027-01-02). Suyun yüzeyi gerçek dalga geometrisidir; tepede açık renk, kırılan dalgada köpük, kumsalda köpük sırası, üstünde gök yansıması vardır. `sahil` ve `guverte` setlerinde kendiliğinden gelir (`gercek.py`, `deniz`; `sahne.py`, `dalgalar`, 16 duruşluk dikişsiz döngü). Yeni su seti de aynı işlevi kullanır.
 54. **Ölçek gerçeğe yakın olur** (kullanıcı, 2027-01-02). Karakter yaklaşık 1,75 m sayılır; eldeki eşya gerçek boyunda durur: dosya 0,25 x 0,33 m, gazete en çok gövde eni, oturan kedi 0,48 m. Yazı okunsun diye eşya büyütülmez, yazı büyütülür. Hayvanın gözleri birbirine ve öne bakar, göz kapağı görünür; araç tekeri oyulmuş çamurluğun içinde durur.
 55. **Denetlenmeyen model sahneye girmez** (kullanıcı, 2027-01-02: "modelleri kontrol etmeden ekleme yapma"). Minibüsün kapısı yerine çizgi çizilmişti. Her yeni model önce en az iki açıdan ve bir yakın çekimde çizilir (`onizleme/denet.py <ad> "x,y,z" "kamera>hedef"`). Bakılacaklar: kapı, pencere ve çekmece gerçek parça mı (aralık, kol, menteşe, derinlik); arkası ve altı boş mu; havada ya da yere gömülü parça var mı; doğru yüz doğru tarafa mı bakıyor; yakından köşeli mi; ölçüsü gerçek mi.
+56. **Hiçbir eşya bir başkasının içine girmez, hiçbir şey boşlukta durmaz** (kullanıcı, 2027-01-02: "çiçekle telefon iç içe girmiş, telefon masada değil"). Telefon saksının içindeydi, bir başka çekimde masanın önünde havadaydı. Çizmeden önce `kutuphane/denetle.sh <film.cpp>` çalışır ve **0 hatalı** der; `film.sh plaka` da hata bulursa çizmeyi reddeder. Eşya masaya, rafa, yere tabanının tamamıyla oturur; raf duvarın dışında durur. Denetim yalnız duran eşyayı ve başlangıç anını görür, hareketin ortası ve sonu gözle bakılır.
+57. **Kablo, ip, hortum, kemer iki ucundan da bağlıdır** (kullanıcı, 2027-01-02: "telefon kablosu telefona bağlı değil, alttan geliyor"). Ahizenin kablosu havada bitiyordu. `ilkgun.h` içindeki `kablo(...)` bir ucu harekete, öbür ucu yerine takar; kablo bir eşyanın içinden geçmez, masanın altına sarkmaz.
+58. **Küçük kontrol sayfasına bakmak yetmez, temas yerleri büyütülür.** Yukarıdaki hatalar sayfada küçük kaldığı için gözden kaçtı ve film paylaşıma girdi. Her çekimin başı, ortası ve sonu `kutuphane/yakin.sh` ile tam boy büyütülür; sırayla sorulur: eşya neyin üstünde duruyor, elde mi, ucu nereye bağlı, yanındakine değiyor mu, kenarında beyaz ya da siyah iz var mı? Bu bitmeden film planlanmaz.
+59. **Araç gerçek bir araçtır ve boşlukta gitmez** (kullanıcı, 2027-01-02). Tekerlek kesik çamurluğa oturur, yola basar; krom, kapı ve kaput çizgileri tek gövde eğrisinden hesaplanır (`_hatlar`). İçinde koltuk, döşeme, kemer, tavan vardır, yolcu koltukta oturur. Giderken çevresinde evler, lambalar, park edenler ve karşıdan gelen arabalar akar (`sokak.py`).
 
 ---
 
@@ -171,6 +175,10 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 - [ ] Kaptan çıkan nesne ağzından çıkıyor (43)
 - [ ] Hayvan gerçekçi: kıl, kas, göz, toynak yakından görüldü (52)
 - [ ] Deniz dalgalı, köpüklü ve kıpırdıyor (53)
+- [ ] `denetle.sh` 0 hatalı: iç içe ya da boşlukta eşya yok (56)
+- [ ] Her kablo ve ip iki ucundan bağlı (57)
+- [ ] Her çekimin başı, ortası, sonu `yakin.sh` ile büyütülüp temas yerlerine bakıldı (58)
+- [ ] Araç: teker, çizgi, iç döşeme, akan sokak (59)
 - [ ] Ses sonu kısılıyor, parlaklık ölçüldü (45)
 - [ ] Arka planda en az 3 küçük şaka yazısı
 

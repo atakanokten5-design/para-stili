@@ -58,10 +58,21 @@ std::vector<Stop> kamera(vec3 p, vec3 l, double fov = 62, double creep = 0.12, d
 void tut(Sahne& s, const A& a, std::vector<N> es, bool sol, std::function<vec3(double)> at, vec3 kavra, std::function<double(double)> don = {}, std::function<int(double)> sec = {}) {
   auto yer = [a, at](double t) { return a->placeAt(t) + at(t); }; const double uz = length(at(0) + kavra - vec3{0, a->headAbove() - 0.35, 0}); if (uz > 0.88) throw std::runtime_error(kutuphane::CEKIM + ": esya koldan uzak " + std::to_string(uz));
   std::vector<Key> ks; for (double t = 0; t <= 3.1; t += 1 / 30.) { const double r = don ? don(t) : 0; const vec3 q = quat(euler(0, 0, r)) * kavra; Key k; k.t = t <= 0 ? 0 : t - 0.002; k.dur = 0; (sol ? k.gripL : k.gripR) = yer(t) + q; ks.push_back(k); } for (auto& k : ks) a->key(k);
-  for (size_t i = 0; i < es.size(); i++) { N e = es[i]; const quat q0 = e->rot; e->pos = yer(0); kutuphane::elde(*s.w, e); s.w->tick([=](double t, World&) { e->pos = yer(t); if (don) e->rot = euler(0, 0, don(t)) * q0; if (sec) e->visible = sec(t) == int(i); }); }
+  for (size_t i = 0; i < es.size(); i++) { N e = es[i]; const quat q0 = e->rot; e->pos = yer(0); kutuphane::TUTULAN = true; kutuphane::elde(*s.w, e); kutuphane::TUTULAN = false; s.w->tick([=](double t, World&) { e->pos = yer(t); if (don) e->rot = euler(0, 0, don(t)) * q0; if (sec) e->visible = sec(t) == int(i); }); }
 }
 /** tut gibi, ama yer dünya koordinatında verilir (oturan oyuncu için). */
 void tutD(Sahne& s, const A& a, std::vector<N> es, bool sol, std::function<vec3(double)> yer, vec3 kavra, std::function<double(double)> don = {}, std::function<int(double)> sec = {}) { tut(s, a, es, sol, [a, yer](double t) { return yer(t) - a->placeAt(t); }, kavra, don, sec); }
+/** Spiral kablo: bir ucu hareketli eşyanın (uc1, eşyanın kendi ölçüsünde), öbür ucu dünyada uc2 noktasında; ikisine de gerçekten bağlı. cikis: uc2'den çıkış yönü ve uzaklığı, sark: aşağı sarkma, taban: altına inmediği yükseklik. */
+void kablo(Sahne& s, const N& e, vec3 uc1, vec3 uc2, vec3 cikis, double sark = 0.30, double taban = -9, int tur = 38, vec3 ara1 = {0, -99, 0}) {
+  const int K = tur * 9; auto m = surf("#26282c", {.pattern = Pat::None, .rough = 0.5, .local = true}); m->s.offset = -20000; auto B = std::make_shared<std::vector<N>>(); Geo g = cylinderGeo(0.0032, 0.0032, 1, 7);
+  for (int i = 0; i < K; i++) { N n = mesh(g, m); n->order = 150; n->cast = false; s.w->add(n); B->push_back(n); }
+  for (int i : {0, 1}) { N n = mesh(sphereGeo(0.0095, 12, 8), m); n->order = 151; n->cast = false; s.w->add(n); B->push_back(n); (void)i; }
+  s.w->tick([=](double, World&) { const vec3 a = e->pos + e->rot * (uc1 * e->scl.x), d = e->rot * vec3{0, -1, 0}, p1 = ara1.y > -50 ? ara1 : a + d * sark, p2 = uc2 + cikis; const int M = 160; std::vector<vec3> P; std::vector<double> L{0};
+    for (int i = 0; i <= M; i++) { const double u = double(i) / M, v = 1 - u; vec3 q = a * (v * v * v) + p1 * (3 * v * v * u) + p2 * (3 * v * u * u) + uc2 * (u * u * u); q.y = std::max(q.y, std::min(taban, i == M ? uc2.y : taban)); P.push_back(q); if (i) L.push_back(L.back() + length(P[i] - P[i - 1])); }
+    auto nokta = [&](double f) { const double l = f * L.back(); int i = int(std::lower_bound(L.begin(), L.end(), l) - L.begin()); i = std::clamp(i, 1, M); const double k = (l - L[i - 1]) / std::max(1e-9, L[i] - L[i - 1]); const vec3 t = normalize(P[i] - P[i - 1]), x = normalize(cross(t, vec3{0, 0, 1})), y = cross(t, x); const double r = 0.0108 * std::min(1., std::min(f, 1 - f) * 22), an = f * tur * 2 * PI; return P[i - 1] + (P[i] - P[i - 1]) * k + (x * std::cos(an) + y * std::sin(an)) * r; };
+    vec3 o = nokta(0); for (int i = 0; i < K; i++) { const vec3 q = nokta(double(i + 1) / K), w = q - o; const double l = std::max(1e-5, length(w)); (*B)[i]->pos = (o + q) * 0.5; (*B)[i]->rot = quat::between({0, 1, 0}, w * (1 / l)); (*B)[i]->scl = {1, l * 1.12, 1}; o = q; }
+    (*B)[K]->pos = a; (*B)[K + 1]->pos = uc2; });
+}
 /** Masa arkasında ya da sırada oturan: başın ortası basY yüksekliğinde; bacak boyu durum() içinde OTUR olmalı. Bacakları öndeki masa kartı örter. */
 A otur(Sahne& s, const std::string& n, vec3 yer, Key ilk, double basY = 1.34) { Actor olc(n, {}); olc.key(ilk); A a = s.kim(n, {yer.x, basY - olc.headAbove(), yer.z}, {yer.x, -0.05, yer.z}); a->key(ilk); return a; }
 }  // namespace

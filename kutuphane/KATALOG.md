@@ -140,6 +140,8 @@ Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanl
 | telefon | Masa telefonu, ahizesiz; köken dibi, 0.26 x 0.24, yüzü -y. Yatak üstü 0.085. |
 | telefon_kapali | Ahizesi yerinde duran masa telefonu; köken telefonun dibi. |
 | ahize | Telefon ahizesi, ortası köken, boyu z yönünde 0.23, kulaklık yukarıda, iç yüzü -x; altında 0.75 m spiral kablo (ucu masanın arkasına iner). |
+| ahize_sade | Kablosuz ahize; kablosu sahnede `kablo(...)` ile telefona bağlanır. Yeni sahnede bu kullanılır. |
+| telefon_yatak, ahize_yatakta | Çalan telefon: gövde masada sabit, yalnız ahize kartı titrer (`dugum->name = "onde"`). |
 | ahize_ev | Ahize, kablosu yana ve aşağı sarkıp telefon sehpasına uzanır (ev sahnesi, ahize 180 derece çevrili). |
 | ahize_yatik | Masaya yatırılmış ahize, boyu x yönünde, iç yüzü aşağı; kablosu masada kıvrılır. Köken altı. |
 | cagri_masasi | Çağrı merkezi masası 1.5 x 0.72, üstü 0.74; ön yüzü kumaş perde (-y). Köken: ön kenarın dibi; masa arkaya (+y) uzar. Ekran sağda, arkası kameraya. |
@@ -178,6 +180,9 @@ Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanl
 
 | ad | ne, köken ve ölçü |
 |---|---|
+| araba | Sıradan sokak arabası, farları ve stopları yanar; boya #f2b51e değiştirilir. Köken zemin ortası, burnu -y. |
+| apartman_a, _b, _c, _d | Mahalle apartmanları (8.4, 7.4, 9.0, 8.0 m; 4, 5, 3, 4 kat): dükkân, balkon, çamaşır, ışıklı pencere. Ön yüz y = 0, köken dip ortası. |
+| sokak_yolu | On metrelik yol parçası: asfalt, bordür, kaldırım, şerit. |
 | taksi | Sarı taksi, tamamı; 3.9 m, tavanı 1.86 m, burnu -y. Köken zemin ortası. Tavan lambası yazısı (0, -0.137, 2.015), 0.44 x 0.11; plaka yazısı (0, -2.072, 0.41). |
 | taksi_ic | Yandan görünüşte karakterlerin arkasında kalan kabin: koltuklar, direksiyon, tavan, öbür yanın direkleri. Dış gövde yok: gövde yalnız taksi_yan'da, yoksa araba kayarken burun çift görünür. |
 | taksi_on | Taksinin ön yarısı (burun, ön cam çerçevesi, torpido, ön tavan): karakterlerin önünde durur. |
@@ -194,6 +199,8 @@ Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanl
 Taksinin bütün çizgileri (omuz kromu, kapı altı kromu, çamurluk çıtası, kapı aralığı, dama şeridi) `_hatlar` ile gövde eğrisinden hesaplanır; önden ve yandan modeller aynı hattı kullanır. Yeni çizgi oraya eklenir, elle koordinat verilmez. `taksi_tekeri` gövdedeki kesik boşluğa (`_camurluk`) oturur.
 
 Arabada oturan: gövde alt ucu 0,72 m (minder 0,75), karakter düzlemi minderin ön kenarının hemen önünde (z = -0,725), bacak 100 birim; bacak koltuğun kenarından sarkar. Bebek `bebek_koltugu`na oturur.
+
+Giden arabanın çevresi: `kutuphane::YOL` doluysa `sahne.py` arkaya `sokak.py` mahallesini kare kare çizer (`taksi.cpp` içindeki `araba`).
 
 Yandan geçen araba üç karttır: `taksi_ic` (karakterlerin arkası), `taksi_yan` (önü) ve iki `taksi_tekeri`; `taksi.cpp` içindeki `yanTaksi` kurar. Dış gövde yalnız `taksi_yan`'dadır. Kartın düzlemi `sahne.py` içindeki `DUZLEM`, karakterin önünde duran büyük eşya `ONDE` listesindedir.
 
