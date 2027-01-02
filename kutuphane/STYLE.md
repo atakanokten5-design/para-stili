@@ -155,6 +155,8 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 57. **Kablo, ip, hortum, kemer iki ucundan da bağlıdır** (kullanıcı, 2027-01-02: "telefon kablosu telefona bağlı değil, alttan geliyor"). Ahizenin kablosu havada bitiyordu. `ilkgun.h` içindeki `kablo(...)` bir ucu harekete, öbür ucu yerine takar; kablo bir eşyanın içinden geçmez, masanın altına sarkmaz.
 58. **Küçük kontrol sayfasına bakmak yetmez, temas yerleri büyütülür.** Yukarıdaki hatalar sayfada küçük kaldığı için gözden kaçtı ve film paylaşıma girdi. Her çekimin başı, ortası ve sonu `kutuphane/yakin.sh` ile tam boy büyütülür; sırayla sorulur: eşya neyin üstünde duruyor, elde mi, ucu nereye bağlı, yanındakine değiyor mu, kenarında beyaz ya da siyah iz var mı? Bu bitmeden film planlanmaz.
 59. **Araç gerçek bir araçtır ve boşlukta gitmez** (kullanıcı, 2027-01-02). Tekerlek kesik çamurluğa oturur, yola basar; krom, kapı ve kaput çizgileri tek gövde eğrisinden hesaplanır (`_hatlar`). İçinde koltuk, döşeme, kemer, tavan vardır, yolcu koltukta oturur. Giderken çevresinde evler, lambalar, park edenler ve karşıdan gelen arabalar akar (`sokak.py`).
+60. **Şapkanın altından inen koyu saç türban gibi durur.** Kepli askerin yüzünün iki yanından inen uzun koyu saç için kullanıcı "türban takmış gibi" dedi. Şapkalı erkeğe kısa saç verilir; şapkalı kadının saçı çizgi renginden açık olur. Yüzün çevresindeki çizgi kalır, kullanıcı onu öyle istiyor.
+61. **Yaklaşan kamera tabelayı kaybettirmez.** Kamera yaklaşınca kep tabelayı kapatıyor ya da tabela kenardan kesiliyordu. Her çekimin son karesine bakılır: tabela tam okunur, karakterler kenardan kesilmez, yazılı kâğıdın üstünde model ayrıntısı olmaz.
 
 ---
 

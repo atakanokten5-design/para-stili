@@ -147,8 +147,6 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 49. **Dönen ve konumunu değiştiren parça ayrı denetlenir.** Pervanede siyah lekeler vardı. Hareketli her parçanın tek başına görüntüsüne bakılır.
 50. **Kumaş gerçekten düşürülür.** İlk berber örtüsü elle çizilmiş bir çan gibiydi, kullanıcı "örtü kötü duruyor" dedi. Önlük, perde, çarşaf, pelerin gibi kumaşlar Blender'da kumaş benzetimiyle altındaki bedenin ya da eşyanın üstüne bırakılır (`kutuphane/kumas.py`). Altta ne olduğu belli olur: omuz, kol, diz.
 51. **Yaka çenenin altında kalır.** Yuvarlak beyaz halka yaka çeneye takılmış simit gibi duruyordu. Yaka yassı kumaş bandı olur, kafa onun üstüne oturur, çene çizgisi tam görünür. Örtünün altındaki çizgi beden daraltılır, yanlardan taşmaz.
-52. **Şapkanın altından inen koyu saç türban gibi durur.** Kepli askerin yüzünün iki yanından inen uzun koyu saç için kullanıcı "türban takmış gibi" dedi. Şapkalı erkeğe kısa saç verilir; şapkalı kadının saçı çizgi renginden açık olur. Yüzün çevresindeki çizgi kalır, kullanıcı onu öyle istiyor.
-53. **Yaklaşan kamera tabelayı kaybettirmez.** Kamera yaklaşınca kep tabelayı kapatıyor ya da tabela kenardan kesiliyordu. Her çekimin son karesine bakılır: tabela tam okunur, karakterler kenardan kesilmez, yazılı kâğıdın üstünde model ayrıntısı olmaz.
 
 ---
 
