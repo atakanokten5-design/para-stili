@@ -146,6 +146,7 @@ Türkçe kelimeler uzun olduğu için karşılaştırmada 25 esas alınmalı, 26
 48. **Saç ve şapka kesilmez.** Çok yüksek çizilen saçın tepesi düz kesik çıkmıştı. Kafadan yukarı en çok yarım kafa boyu çizilir, daha yükseği kütüphane eşyası olur.
 49. **Dönen ve konumunu değiştiren parça ayrı denetlenir.** Pervanede siyah lekeler vardı. Hareketli her parçanın tek başına görüntüsüne bakılır.
 50. **Kumaş gerçekten düşürülür.** İlk berber örtüsü elle çizilmiş bir çan gibiydi, kullanıcı "örtü kötü duruyor" dedi. Önlük, perde, çarşaf, pelerin gibi kumaşlar Blender'da kumaş benzetimiyle altındaki bedenin ya da eşyanın üstüne bırakılır (`kutuphane/kumas.py`). Altta ne olduğu belli olur: omuz, kol, diz.
+51. **Yaka çenenin altında kalır.** Yuvarlak beyaz halka yaka çeneye takılmış simit gibi duruyordu. Yaka yassı kumaş bandı olur, kafa onun üstüne oturur, çene çizgisi tam görünür. Örtünün altındaki çizgi beden daraltılır, yanlardan taşmaz.
 
 ---
 

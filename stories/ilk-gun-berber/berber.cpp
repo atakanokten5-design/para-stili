@@ -56,7 +56,9 @@ void kasketCiz(Canvas& c, double yaw, double pitch) {
   piece(c, [&] { curve(c, {{x - 76, y + 1, 1}, {x, y - 9}, {x + 76, y + 1, 1}, {x + 60, y + 18}, {x, y + 26}, {x - 60, y + 18}}); }, d, ink, 3, 5); ell(c, x * 0.3 + 8, y - 88, 9, 5, 0, bothInk(t, ink, 4));
 }
 constexpr double BACAK_H = 256, BACAK_F = 226, OTUR = 40;
-void uygula(const Hal& h) { HAL = h; const_cast<people::Cast&>(people::castOf("max")).legs = h.hasanOturur ? OTUR : BACAK_H; const_cast<people::Cast&>(people::castOf("gus")).legs = h.ferhatOturur ? OTUR : BACAK_F; }
+/** Oturanın bedeni örtünün altında kalsın diye daralır; görünen omuz ve kollar kumaşındır. */
+void daralt(const char* n, bool otur, double wt, double wm, double wb) { auto& b = const_cast<people::Cast&>(people::castOf(n)).body; b.wt = otur ? 26 : wt; b.wm = otur ? 40 : wm; b.wb = otur ? 44 : wb; }
+void uygula(const Hal& h) { HAL = h; daralt("max", h.hasanOturur, 56, 62, 65); daralt("gus", h.ferhatOturur, 60, 80, 84); const_cast<people::Cast&>(people::castOf("max")).legs = h.hasanOturur ? OTUR : BACAK_H; const_cast<people::Cast&>(people::castOf("gus")).legs = h.ferhatOturur ? OTUR : BACAK_F; }
 void giydir() {
   static bool oldu = false; if (oldu) return; oldu = true; auto al = [](const char* n) -> people::Cast& { return const_cast<people::Cast&>(people::castOf(n)); };
   auto& a = al("leo"); a.body.col = "#f3ead8"; a.outfit = cirak; a.hair.locks.clear(); a.extra = kirmiziSapka; a.hair.top = 2; a.hair.volume = 7;
@@ -108,7 +110,7 @@ void tut(Sahne& s, const A& a, std::vector<N> es, bool sol, std::function<vec3(d
 }
 /** Koltukta oturan: bacakları önlüğün altında, başı yakanın üstünde. */
 A otur(Sahne& s, const std::string& n, Key ilk) {
-  Actor olc(n, {}); olc.key(ilk); const double kalk = 1.325 - olc.headAbove() ; A a = s.kim(n, {0, kalk, 0}, {0, -0.05, 0}); a->key(ilk);
+  Actor olc(n, {}); olc.key(ilk); const double kalk = 1.37 - olc.headAbove() ; A a = s.kim(n, {0, kalk, 0}, {0, -0.05, 0}); a->key(ilk);
   N o = esya("onluk"); o->pos = {0, 0, 0.76}; kutuphane::elde(*s.w, o); return a;
 }
 const vec3 KES{0.75, 1.74, 0.02};   // havayı kesen makasın yeri (Atakan'a göre)

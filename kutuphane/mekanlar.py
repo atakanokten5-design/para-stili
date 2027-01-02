@@ -344,7 +344,15 @@ def onluk():
     K = incelt(incelt(K).transpose(1, 0, 2)).transpose(1, 0, 2); K[..., 1] += .76; k, n, _ = K.shape; bm = bmesh.new(); R = [[bm.verts.new(p) for p in r] for r in K.tolist()]
     for i, (A, B) in enumerate(zip(R, R[1:])): [bm.faces.new((A[j], A[j + 1], B[j + 1], B[j])) for j in range(n - 1) if not (abs(j / (n - 1) * 2 - 1) * 2.25 > 1.5 and K[i, j, 2] > 1.0)]     # ense tarafı açık: yakanın içinden kumaş görünmez
     [bm.verts.remove(v) for v in list(bm.verts) if not v.link_faces]; ob(fix(bm), c, crease=180); tube([tuple(p) for p in K[-1].tolist()], .0045, w, 8, smooth=False)
-    tube([(.116 * math.sin(a), .83 - .116 * math.cos(a), 1.118) for a in [-1.5 + 3 * i / 40 for i in range(41)]], .013, w, 10); ball(.011, (0, .698, 1.10), w, sub=2)
+    def bant(prof, m, W, kal):     # boyun çevresinde yassı kumaş bandı: prof (yarıçap, yükseklik), uçlara doğru alçalır
+        bm = bmesh.new(); R = []; N = 72
+        for r, z in prof + [(r - kal, z) for r, z in prof[::-1]]:
+            R.append([bm.verts.new((r * math.sin(a), .83 - r * math.cos(a), z - .024 * (a / W) ** 4 + .0012 * math.sin(9 * a))) for a in [-W + 2 * W * i / N for i in range(N + 1)]])
+        for A, B in zip(R, R[1:] + R[:1]): [bm.faces.new((A[i], A[i + 1], B[i + 1], B[i])) for i in range(N)]
+        for i in (0, N): bm.faces.new([r[i] for r in R])
+        ob(fix(bm), m, crease=50)
+    bant([(.1525, 1.070), (.151, 1.073), (.1465, 1.083), (.141, 1.098), (.138, 1.109), (.1365, 1.112), (.134, 1.113)], mat("#1f4468"), 1.35, .006)     # dik yaka
+    bant([(.130, 1.085), (.128, 1.112), (.127, 1.121)], w, 1.3, .002)     # içinde ince boyun kâğıdı
 def kasket():
     """Tüvit kasket; köken alt ortası, siperi -y, genişlik 0.5."""
     t, t2, d = mat("#8a7a64"), mat("#6e604e"), mat("#4a3f34"); Pr = [(.235, 0), (.243, .01), (.24, .045), (.262, .078), (.25, .125), (.18, .165), (.08, .18), (.004, .183)]; cr4 = lambda a, b, c, d, u: .5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3); Q = [(.004 if k == 6 and u == 1 else cr4(*(Pr[max(0, min(7, k + o))][0] for o in (-1, 0, 1, 2)), u), cr4(*(Pr[max(0, min(7, k + o))][1] for o in (-1, 0, 1, 2)), u)) for k in range(7) for u in (0, .17, .33, .5, .67, .83)] + [Pr[-1]]; lathe(Q + [(0, .183)], t, seg=72); lathe([(0, .02), (.225, .02), (.235, 0)], d, seg=72)
