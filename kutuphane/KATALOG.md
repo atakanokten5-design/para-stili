@@ -182,6 +182,7 @@ Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanl
 |---|---|
 | araba | Sıradan sokak arabası, farları ve stopları yanar; boya #f2b51e değiştirilir. Köken zemin ortası, burnu -y. |
 | apartman_a, _b, _c, _d | Mahalle apartmanları (8.4, 7.4, 9.0, 8.0 m; 4, 5, 3, 4 kat): dükkân, balkon, çamaşır, ışıklı pencere. Ön yüz y = 0, köken dip ortası. |
+| cephe_penceresi, _b, _c | Boş tuğla duvarı dolduran ev pencereleri: ışıklı kırmızı ve krem perdeli, karanlık mavi perdeli; çiçeklikli, 1.15 x 1.45. |
 | sokak_yolu | On metrelik yol parçası: asfalt, bordür, kaldırım, şerit. |
 | taksi | Sarı taksi, tamamı; 3.9 m, tavanı 1.86 m, burnu -y. Köken zemin ortası. Tavan lambası yazısı (0, -0.137, 2.015), 0.44 x 0.11; plaka yazısı (0, -2.072, 0.41). |
 | taksi_ic | Yandan görünüşte karakterlerin arkasında kalan kabin: koltuklar, direksiyon, tavan, öbür yanın direkleri. Dış gövde yok: gövde yalnız taksi_yan'da, yoksa araba kayarken burun çift görünür. |

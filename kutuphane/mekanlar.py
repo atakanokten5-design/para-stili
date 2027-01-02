@@ -1590,6 +1590,23 @@ def apartman_c():
 def apartman_d():
     """Mavi gri apartman 8.0 m, dört katlı, sağı balkonlu; altı kahve."""
     _ev(8.0, 4, "KAHVE", 22, (1, 2))
+def _cephePenceresi(isik, perde, tohum):
+    """Tuğla cepheye ev penceresi 1.15 x 1.45: söve, pervaz, perde, çiçeklik. Köken camın alt kenarının ortası, duvar yüzü y = 0."""
+    R = random.Random(tohum); sv, cv, c, pd, dm, ks, tr, yp, kr = mat("#f0e6d2"), mat("#f7f2e6"), mat("#ffe2a0", .9, 0, 0, 1.) if isik else mat("#3f74b0", .6), mat(perde), mat("#2f3338"), mat("#8a5a34"), mat("#a8482f"), mat("#4f8f3a"), mat("#c8503a"); w, h = 1.15, 1.45
+    rbox((w + .26, .12, h + .24), (0, -.02, h / 2), cv, .02); rbox((w, .03, h), (0, -.075, h / 2), c, .004); rbox((w + .44, .26, .08), (0, -.13, -.13), sv, .025); rbox((w + .40, .14, .15), (0, -.08, h + .19), sv, .03); rbox((w + .54, .22, .06), (0, -.11, h + .29), sv, .02)
+    for q in (-1, 0, 1): rbox((.06 if q else .08, .05, h), (q * (w / 2 - .02), -.10, h / 2), cv, .012)
+    for z in (.03, h * .72, h - .03): rbox((w, .05, .055), (0, -.10, z), cv, .012)
+    for q in (-1, 1): cw = .27; [tube([(q * (w / 2 - .05 - i * .038), -.096, h - .06), (q * (w / 2 - .05 - i * (.036 if i < 4 else .030)), -.096, h * .45), (q * (w / 2 - .05 - i * .030), -.096, .07)], .024, pd, 8) for i in range(int(cw / .038) + 2)]
+    rbox((w * .92, .20, .17), (0, -.27, .0), ks, .025); [tube([(q * .36, -.02, -.22), (q * .36, -.30, -.10)], .012, dm, 8, smooth=False) for q in (-1, 1)]; [ball(R.uniform(.045, .075), (R.uniform(-.46, .46), -.27 + R.uniform(-.07, .07), .12 + R.uniform(0, .07)), yp, (1, 1, .8), 1) for _ in range(34)]; [ball(R.uniform(.028, .04), (-.44 + i * .068 + R.uniform(-.02, .02), -.30 + R.uniform(-.06, .05), .20 + R.uniform(-.02, .05)), kr if i % 3 else mat("#f2c43a"), sub=2) for i in range(14)]
+def cephe_penceresi():
+    """Işıklı ev penceresi, kırmızı perdeli, çiçeklikli; 1.15 x 1.45, köken camın alt kenarının ortası, duvar yüzü y = 0."""
+    _cephePenceresi(True, "#c8503a", 4)
+def cephe_penceresi_b():
+    """Işıklı ev penceresi, krem perdeli; ölçüler cephe_penceresi gibi."""
+    _cephePenceresi(True, "#e8dcc2", 9)
+def cephe_penceresi_c():
+    """Karanlık ev penceresi, mavi perdeli; ölçüler cephe_penceresi gibi."""
+    _cephePenceresi(False, "#6fa8c8", 13)
 def sokak_yolu():
     """On metrelik sokak parçası, yol y boyunca: asfalt x = -3.9 .. 4.7 (üstü 0), iki yanda bordür ve 1.5 m kaldırım (üstü 0.14); şerit çizgisi x = 1.35."""
     a, c, k, t, dm, yk = mat("#4a4c50"), mat("#f3eee2"), mat("#c9bda8"), [mat("#b0a89a"), mat("#a39a8b"), mat("#bdb4a4")], mat("#2f3338"), mat("#5c4c40"); R = random.Random(5); rbox((8.7, 10.02, .10), (.4, 0, -.05), a, 0)
