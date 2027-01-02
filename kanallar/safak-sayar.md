@@ -50,7 +50,7 @@ Koğuş: zeytin yeşili duvar, şafak takvimi, "İÇTİMA 07.00" panosu, pencere
 | 17 | Boş Kova | (zamanlanmış görev) | YouTube 2026-12-29 17:00 (Windsor geçmişi) |
 | 18 | Sağa Dön | (zamanlanmış görev) | YouTube 2026-12-30 17:00 (Windsor geçmişi) |
 | 19 | Bir Şey Soracağım | (zamanlanmış görev) | YouTube 2026-12-31 17:00 (Windsor geçmişi) |
-| 20 | Yetenek (eski deneme, yanlışlıkla yayımlandı) | (depoda değil) | GERİ ÇEKİLDİ: YouTube gizli, Instagram ve TikTok kopyasını kullanıcı silecek. Yerine gerçekçi sürüm: `stories/safak-yetenek-gercekci`, kullanıcı onayı bekliyor. Eski kayıt: 2027-01-02 13:00: YouTube https://www.youtube.com/watch?v=fVU0-tOEe0E, Instagram https://www.instagram.com/reel/DhsHUsDKLbz/, TikTok https://www.tiktok.com/@safak.sayar/video/7726148546595966209; uploadId 17466e7b-73e8-4941-951f-5228fb075330 |
+| 20 | Yetenek (eski deneme, yanlışlıkla yayımlandı) | (depoda değil) | GERİ ÇEKİLDİ: YouTube gizli; Instagram ve TikTok kopyasını kullanıcı sildiğini söyledi (2 Ocak 2027). Yerine gerçekçi sürüm: `stories/safak-yetenek-gercekci`, kullanıcı onayı bekliyor. Eski kayıt: 2027-01-02 13:00: YouTube https://www.youtube.com/watch?v=fVU0-tOEe0E, Instagram https://www.instagram.com/reel/DhsHUsDKLbz/, TikTok https://www.tiktok.com/@safak.sayar/video/7726148546595966209; uploadId 17466e7b-73e8-4941-951f-5228fb075330 |
 | – | Tıraş (yayınlanmadı) | `stories/safak-tiras` (festive dalı) | iptal 2027-01-01: kullanıcı diğer oturumdaki videoyu seçti; YouTube sgEQPRW69Wo özel, planı 2028'e atıldı, Studio'dan silinmeli |
 
 ## Konu (her gün yeni)
