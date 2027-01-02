@@ -236,3 +236,12 @@ Blender yoksa: `apt-get install -y --no-install-recommends blender python3-numpy
 - `kutuphane.h`: model okuyucu, `ortak.h`: karakter kıyafetleri, mekânlar, tutma ve çakışma kuralları
 - `ses/`: müzik ve ses karışımı, `ornek/`: 10 sahnenin kodu, `STYLE.md`: ölçüler ve kurallar
 - Sahneleri render etmek için ayrıca `cartoon-shorts` skill'i gerekir, bu pakette yok.
+
+### Patates nöbeti (örnek: `stories/safak-patates`)
+
+| ad | ne | köken ve ölçü |
+|---|---|---|
+| kabuk_dagi, kabuk_tepesi | kalın kesilmiş patates kabuğu yığını, içinde atılmış bütün patatesler | zemin ortası; 1.5 x 0.82 m / 0.9 x 0.34 m |
+| kabuk_kalin, kabuk_serit | tek kalın kabuk parçası (kabuklu yüzü -y); tül gibi sarkan sarmal kabuk | ortası, 14 cm / üst ucu, 0.62 m |
+| patates_soyuk, patates_zar, patates_copu | soyulmuş bütün patates; zar kadar küp; kibrit çöpü kadar | ortası / ortası, 3.2 cm / alt ucu, 7.5 cm |
+| kazan_bos, kazan_kapak | dibinde üç küp patates olan boş kazan; kulplu kapağı | dibi, kazan ile aynı ölçü / kenar hizası, kulp +0.10; kapak yeri dip + 0.41 |

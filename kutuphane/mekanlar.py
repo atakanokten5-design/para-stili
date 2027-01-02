@@ -1700,3 +1700,62 @@ def patates_yigini():
         a = rnd.uniform(0, 2 * PI); q = rnd.uniform(.66, 1.05); x, y, h, t = q * math.cos(a), q * math.sin(a), rnd.uniform(0, 6), rnd.uniform(.9, 1.9); P = [(k / 9 - .5) * t for k in range(10)]
         for o, m in ((0, pe), (.0016, ins)):
             bm = bmesh.new(); Q = [[bm.verts.new((x + math.cos(h) * .055 * math.sin(p * 1.5) - math.sin(h) * w, y + math.sin(h) * .055 * math.sin(p * 1.5) + math.cos(h) * w, .004 + .034 * (1 - math.cos(p * 1.5)) + o)) for w in (-.011, 0, .011)] for p in P]; [bm.faces.new((A[j], A[j + 1], B[j + 1], B[j])) for A, B in zip(Q, Q[1:]) for j in (0, 1)]; ob(fix(bm), m, crease=180)
+# ------------------------------------------------------------------ patates nöbeti (stories/safak-patates)
+def _dilim(rnd, loc, r, rot, sk, fl, k=.45, sub=3):
+    """Patatesten kesilmiş kalın parça: bir yüzü kabuklu kubbe, öbür yüzü düz ve açık renk et. k: kesim düzlemi (yarıçapın katı)."""
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1); sd = rnd.uniform(0, 50); sc = (rnd.uniform(1.15, 1.45), rnd.uniform(.85, 1.), 1.)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, k), plane_no=(0, 0, 1), clear_inner=True); R = Euler(rot).to_matrix(); L = V(loc)
+    kn = [v.co.copy() for v in bm.verts if abs(v.co.z - k) < 1e-4]; kn.sort(key=lambda c: math.atan2(c.y, c.x))
+    w = lambda c, q=1.: L + R @ V((c.x * sc[0] * r * q * (1 + .12 * noise.noise(c * 1.6 + V((sd, 0, 0)))), c.y * sc[1] * r * q * (1 + .12 * noise.noise(c * 1.6 + V((sd, 0, 0)))), (c.z - k) * r + .0))
+    K = [w(c) for c in kn]; K2 = [w(c, .93) + R @ V((0, 0, -.06 * r)) for c in kn]
+    for v in bm.verts: v.co = w(v.co)
+    ob(fix(bm), sk, crease=60)
+    bm = bmesh.new(); A = [bm.verts.new(p) for p in K]; B = [bm.verts.new(p) for p in K2]; n = len(A); [bm.faces.new((A[i], A[(i + 1) % n], B[(i + 1) % n], B[i])) for i in range(n)]; bm.faces.new(B); ob(fix(bm), fl, crease=50)
+def _serit(P, en, sk, fl, d=.0016):
+    """Uzun ince kabuk şeridi: P orta çizgi noktaları, en genişlik. Dışı kabuk, içi et."""
+    P = [V(p) for p in P]; L = []
+    for i, p in enumerate(P):
+        t = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized(); y = t.cross(V((0, 0, 1)) if abs(t.z) < .9 else V((1, 0, 0))).normalized(); nn = y.cross(t).normalized(); q = math.sin(PI * min(1, .12 + .88 * min(i, len(P) - 1 - i) / 6)) if min(i, len(P) - 1 - i) < 3 else 1; L.append((p, y * en / 2 * q, nn))
+    for s, m in ((-1, sk), (1, fl)):
+        bm = bmesh.new(); R = [[bm.verts.new(p + y * u + nn * (s * d / 2 + .0012 * (1 - u * u))) for u in (-1, -.5, 0, .5, 1)] for p, y, nn in L]; [bm.faces.new((a[j], a[j + 1], b[j + 1], b[j])) for a, b in zip(R, R[1:]) for j in range(4)]; ob(fix(bm), m, crease=180)
+def _pat(): return mat("#a9824a"), mat("#ead9a0", two=1)
+def patates_soyuk():
+    """Soyulmuş bütün patates, 13 cm. Köken ortası."""
+    sk, fl = _pat(); ball(.054, (0, 0, 0), fl, (1.28, .94, .98), 4, .22, 1.3, seed=3); rnd = random.Random(4); [ball(.0035, (.06 * math.cos(a), .046 * math.sin(a), .012 * math.sin(5 * a)), sk, (1, 1, .6), 1) for a in (.5, 2.1, 3.9)]
+def patates_zar():
+    """Dört hamlede zara dönmüş patates: 3.2 cm küp, iki köşesinde kabuk kalmış. Köken ortası."""
+    sk, fl = _pat(); rbox((.032, .032, .032), (0, 0, 0), fl, .004, (0, 0, 0), 4); rbox((.010, .010, .004), (.0115, -.0115, .0150), sk, .0015, (0, 0, .4)); rbox((.011, .004, .009), (-.010, -.0150, -.010), sk, .0015, (0, .3, 0))
+def patates_copu():
+    """İki hamlede kibrit çöpüne dönmüş patates: 7.5 cm x 7 mm, boyu z yönünde. Köken alt ucu."""
+    sk, fl = _pat(); rbox((.0075, .0075, .075), (0, 0, .0375), fl, .0015, (0, .02, 0), 3); rbox((.0078, .0078, .012), (.0008, 0, .070), sk, .0015, (0, .02, 0), 3)
+def kabuk_serit():
+    """Tül gibi, kopmadan soyulmuş kabuk: yukarıdan aşağı sarkan 0.62 m sarmal. Köken üst ucu."""
+    sk, fl = _pat(); _serit([(.034 * math.cos(t * 1.0) * min(1, t / 2 + .15), .034 * math.sin(t * 1.0) * min(1, t / 2 + .15), -.62 * (t / 26) ** 1.0) for t in [26 * i / 130 for i in range(131)]], .020, sk, fl)
+def kabuk_kalin():
+    """Murat'ın tek hamlede kestiği kalın kabuk parçası, 14 cm. Köken ortası."""
+    sk, fl = _pat(); _dilim(random.Random(2), (0, 0, 0), .075, (PI / 2, 0, .2), sk, fl, .25, 5)
+def _tepe(R, H, n, seed, butun, ins_k=.45):
+    sk, fl = _pat(); rnd = random.Random(seed); h = lambda q: H * (1 - (q / R) ** 1.35) if q < R else 0
+    bm = bmesh.new(); seg = 48; rr = [i / 9 for i in range(10)]; C = [[bm.verts.new((R * .93 * q * math.cos(a), R * .93 * q * math.sin(a), max(0, h(R * q) - .055) + .02 * noise.noise(V((3 * q * math.cos(a), 3 * q * math.sin(a), seed))))) for a in [2 * PI * j / seg for j in range(seg)]] for q in rr[1:]]; top = bm.verts.new((0, 0, H - .055))
+    [bm.faces.new((top, C[0][j], C[0][(j + 1) % seg])) for j in range(seg)]; [bm.faces.new((a[j], b[j], b[(j + 1) % seg], a[(j + 1) % seg])) for a, b in zip(C, C[1:]) for j in range(seg)]; ob(fix(bm), mat("#6a4d2c"), crease=180)
+    for i in range(n):
+        q = R * math.sqrt((i + .5) / n); a = i * 2.39996 + rnd.uniform(-.15, .15); x, y = q * math.cos(a), q * math.sin(a); eg = math.atan(1.35 * H / R * (q / R) ** .35); z = h(q)
+        if i in butun: ball(.056, (x, y, z + .012), sk, (1.3, .95, .97), 3, .28, 1.4, (rnd.uniform(-.5, .5), rnd.uniform(-.5, .5), rnd.uniform(0, 3)), i); continue
+        ters = rnd.random() < .5; N_ = Euler((0, eg * .8, a)).to_matrix(); M_ = (N_ @ Euler((rnd.uniform(-.55, .55) + (PI if ters else 0), rnd.uniform(-.55, .55), rnd.uniform(0, 6))).to_matrix()).to_euler(); _dilim(rnd, (x, y, max(.02, z) + (.022 if ters else -.004)), rnd.uniform(.052, .072), M_, sk, fl, rnd.uniform(.3, .55))
+    for i in range(int(n * .10)): a = rnd.uniform(0, 2 * PI); q = R * rnd.uniform(1.02, 1.22); _dilim(rnd, (q * math.cos(a), q * math.sin(a), .034 if i % 2 else .004), rnd.uniform(.05, .065), (PI + rnd.uniform(-.1, .1) if i % 2 else rnd.uniform(-.1, .1), rnd.uniform(-.1, .1), rnd.uniform(0, 6)), sk, fl, .4)
+def kabuk_dagi():
+    """Kalın kesilmiş patates kabuklarından dağ: 1.5 m çap, 0.82 m yükseklik, içinde atılmış bütün patatesler. Köken zemin ortası."""
+    _tepe(.75, .82, 620, 5, {7, 24, 41, 77, 103, 140, 166, 201, 233, 270, 322, 365})
+def kabuk_tepesi():
+    """Küçük kabuk yığını: 0.9 m çap, 0.34 m yükseklik. Köken zemin ortası."""
+    _tepe(.45, .34, 210, 9, {12, 50, 88})
+def kazan_bos():
+    """Çorbasız kazan: dibinde üç küp patates, kenarları su izli. Ölçüler kazan ile aynı, kepçesiz."""
+    m, md, br = mat("#aeb7bd", .35, 0, .3), mat("#87929a", .4, 0, .25), mat("#e8b93a", .35, 0, .3); sk, fl = _pat()
+    lathe([(0, 0), (.26, 0), (.285, .015), (.292, .04), (.296, .3), (.3, .375), (.31, .385), (.314, .397), (.308, .408), (.296, .406), (.288, .39), (.28, .05), (.262, .032), (0, .03)], m, seg=72); ring(.298, .006, md, (0, 0, .07), seg=72); ring(.301, .005, md, (0, 0, .32), seg=72); ring(.2835, .0016, md, (0, 0, .17), seg=72)
+    for s in (-1, 1): tube([(s * .296, -.06, .27), (s * .345, -.055, .285), (s * .36, 0, .29), (s * .345, .055, .285), (s * .296, .06, .27)], .012, br, 10); [rbox((.014, .05, .045), (s * .298, y, .268), md, .005) for y in (-.06, .06)]
+    for x, y, a in ((-.052, .012, .4), (.045, -.035, 1.1), (.022, .066, .1)): rbox((.046, .046, .046), (x, y, .0535), fl, .005, (0, 0, a), 4); rbox((.013, .013, .004), (x + .012, y - .010, .0765), sk, .0015, (0, 0, a))
+def kazan_kapak():
+    """Kazan kapağı: 0.64 m çap, ortası bombeli, üstte kulp. Köken kenar hizası, ortası; kulp z = 0.10."""
+    m, md, k = mat("#aeb7bd", .35, 0, .3), mat("#87929a", .4, 0, .25), mat("#2f3338"); lathe([(0, .046), (.12, .043), (.22, .030), (.285, .010), (.312, .006), (.322, .0), (.318, -.008), (.306, -.006), (.282, .002), (.22, .022), (.12, .035), (0, .038)], m, seg=72); ring(.235, .004, md, (0, 0, .0275), seg=72)
+    tube([(-.055, 0, .040), (-.055, 0, .085), (-.040, 0, .100), (.040, 0, .100), (.055, 0, .085), (.055, 0, .040)], .010, k, 12); [bolt((s * .055, 0, .044), md, .016, 'z') for s in (-1, 1)]

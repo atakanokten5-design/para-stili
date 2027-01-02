@@ -1,0 +1,112 @@
+[
+ {
+  "id": "C1",
+  "kim": "cavus",
+  "text": "Bitmeden uyku yok!"
+ },
+ {
+  "id": "N1",
+  "kim": "anlatici",
+  "text": "Askerde patates en hızlı nasıl soyulur?"
+ },
+ {
+  "id": "N2",
+  "kim": "anlatici",
+  "text": "Mutfak nöbeti."
+ },
+ {
+  "id": "N3",
+  "kim": "anlatici",
+  "text": "Kemal'le Murat'a üç çuval patates düştü."
+ },
+ {
+  "id": "C2",
+  "kim": "cavus",
+  "text": "Akşama bu kazan dolacak!"
+ },
+ {
+  "id": "N4",
+  "kim": "anlatici",
+  "text": "Kemal kabuğu tül gibi soyuyor."
+ },
+ {
+  "id": "M1",
+  "kim": "murat",
+  "text": "Sen dantel mi örüyorsun?"
+ },
+ {
+  "id": "M2",
+  "kim": "murat",
+  "text": "Bak, dört hamlede bitti!"
+ },
+ {
+  "id": "N5",
+  "kim": "anlatici",
+  "text": "Patates zara döndü."
+ },
+ {
+  "id": "M3",
+  "kim": "murat",
+  "text": "İkincisi, iki hamle!"
+ },
+ {
+  "id": "M4",
+  "kim": "murat",
+  "text": "Buna bıçak bile lazım değil!"
+ },
+ {
+  "id": "N6",
+  "kim": "anlatici",
+  "text": "Kemal bir çuvalı bitirene kadar, Murat iki çuvalı bitirdi."
+ },
+ {
+  "id": "M5",
+  "kim": "murat",
+  "text": "Hız, yetenek işi."
+ },
+ {
+  "id": "N7",
+  "kim": "anlatici",
+  "text": "Çavuş kazanın kapağını açtı."
+ },
+ {
+  "id": "C3",
+  "kim": "cavus",
+  "text": "Nerede bu patates?"
+ },
+ {
+  "id": "M6",
+  "kim": "murat",
+  "text": "Küçük çıktılar komutanım."
+ },
+ {
+  "id": "N8",
+  "kim": "anlatici",
+  "text": "Önce kazana baktı."
+ },
+ {
+  "id": "N9",
+  "kim": "anlatici",
+  "text": "Sonra Murat'ın kabuk dağına baktı."
+ },
+ {
+  "id": "C4",
+  "kim": "cavus",
+  "text": "Patates buradaymış."
+ },
+ {
+  "id": "C5",
+  "kim": "cavus",
+  "text": "Soy bakalım kabukları!"
+ },
+ {
+  "id": "N10",
+  "kim": "anlatici",
+  "text": "Kemal çoktan uyudu."
+ },
+ {
+  "id": "N11",
+  "kim": "anlatici",
+  "text": "Murat hâlâ, kabuğun kabuğunu soyuyor."
+ }
+]

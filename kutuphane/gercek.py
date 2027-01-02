@@ -394,6 +394,7 @@ def deniz(tur, faz=0., genis=.95):
     fa = 2 * np.pi * faz; q = me.attributes.new("akis", "FLOAT_VECTOR", "POINT"); oc = 1 / np.maximum(1, Y / 30); q.data.foreach_set("vector", np.stack([X * oc + .22 * np.cos(fa), Y * oc * .6 + .22 * np.sin(fa), Z * 1.5 + .25 * np.sin(fa + 1)], -1).astype(np.float32).ravel()); me.materials.append(deniz_malzeme()); return bpy.data.objects.new("deniz", me)
 def guverte_gercek(C): G["guverte"]()
 _KD = dict(kalin=.00017, kabar=.62, kilr=((.235, .150, .088), (.86, .80, .71)), serit=(.030, .021, .015), goz=(.0112, "#7f9a3c"), ceki=True)
+_pt = {"#a9824a": ("yumru", "#8a6334", {}), "#ead9a0": ("sulu", "#dcc888", {}), "#6a4d2c": ("yumru", "#5f4426", {})}; T.update({**{a: _pt for a in ("patates_soyuk", "patates_zar", "patates_copu", "kabuk_serit", "kabuk_kalin", "kabuk_dagi", "kabuk_tepesi")}, "kazan_bos": {**T["kazan"], **_pt}, "kazan_kapak": T["kazan"]})
 OZEL = {**{"kedi_" + a: hayvan_gercek("kedi_" + a, (.10, .065, .045, 1), (.60, .45, .38, 1), (.58, .27, .25, 1), 420000, **_KD) for a in ("otur", "bak", "bak2", "uyur", "yuru1", "yuru2", "yuru3", "yuru4")}, "domuz_yer": hayvan_gercek("domuz_yer", *_DM, 150000, **_DK), "domuz_cigne": hayvan_gercek("domuz_cigne", *_DM, 150000, **_DK), "domuz_bak": hayvan_gercek("domuz_bak", *_DM, 150000, **_DK), "patates_bahcesi": bahce_gercek, "sahil": sahil_gercek, "cam": cam_gercek, "agac": agac_gercek, "cimen": cimen_gercek}; HAZIR = {}
 def kur(name, boya=None):
     """Eşyayı gerçek malzemeyle kurar, koleksiyon döndürür (bir kez kurulur, sonra hazırı verilir)."""
@@ -417,7 +418,8 @@ ADLAR = ["kova", "cam", "kozalak", "bot", "valiz", "takvim", "pano", "pano_bos",
          "okul_sirasi", "okul_oturagi", "kara_tahta", "ogretmen_masasi", "kitaplar", "ders_kitabi", "kagit", "kalem", "masa_lambasi", "yerkure", "askilik", "sinif_dolabi",
          "araba", "apartman_a", "apartman_b", "apartman_c", "apartman_d", "cephe_penceresi", "cephe_penceresi_b", "cephe_penceresi_c", "sokak_yolu", "taksi", "taksi_ic", "taksi_on", "taksi_arka", "taksi_kabin", "bebek_koltugu", "taksi_koltuk", "taksi_yan", "taksi_tekeri", "direksiyon", "taksimetre", "cadde",
          "buro_masa", "banker_lambasi", "makara_teyp", "dosya_dolabi", "ayakli_tahta", "minibus", "kedi_sepeti", "dosya", "mama_kabi",
-         "yemekhane", "islak_boya", "boya_kovasi", "el_arabasi", "soyacak", "patates_yigini"]
+         "yemekhane", "islak_boya", "boya_kovasi", "el_arabasi", "soyacak", "patates_yigini",
+         "patates_soyuk", "patates_zar", "patates_copu", "kabuk_serit", "kabuk_kalin", "kabuk_dagi", "kabuk_tepesi", "kazan_bos", "kazan_kapak"]
 def motor(w, h, samples=64, thr=.03):
     s = bpy.context.scene; s.render.engine = "CYCLES"; c = s.cycles; c.device = "CPU"; c.samples = samples; c.use_adaptive_sampling = True; c.adaptive_threshold = thr; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 12; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"; s.render.use_persistent_data = False; return s
 if __name__ == "__main__":
