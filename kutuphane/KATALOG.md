@@ -120,6 +120,66 @@ Kalabalık: aynı motor kişisi her çizimden önce başka kıyafetle giydirilir
 
 Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanlar.py` ve `gercek.py` (OZEL) içine ekle.
 
+### Çağrı merkezi ve ev (örnek: `stories/ilk-gun-cagri-merkezi`)
+
+| ad | ne, köken ve ölçü |
+|---|---|
+| telefon | Masa telefonu, ahizesiz; köken dibi, 0.26 x 0.24, yüzü -y. Yatak üstü 0.085. |
+| telefon_kapali | Ahizesi yerinde duran masa telefonu; köken telefonun dibi. |
+| ahize | Telefon ahizesi, ortası köken, boyu z yönünde 0.23, kulaklık yukarıda, iç yüzü -x; altında 0.75 m spiral kablo (ucu masanın arkasına iner). |
+| ahize_ev | Ahize, kablosu yana ve aşağı sarkıp telefon sehpasına uzanır (ev sahnesi, ahize 180 derece çevrili). |
+| ahize_yatik | Masaya yatırılmış ahize, boyu x yönünde, iç yüzü aşağı; kablosu masada kıvrılır. Köken altı. |
+| cagri_masasi | Çağrı merkezi masası 1.5 x 0.72, üstü 0.74; ön yüzü kumaş perde (-y). Köken: ön kenarın dibi; masa arkaya (+y) uzar. Ekran sağda, arkası kameraya. |
+| mudur_masasi | Çağrı masasının ekransız hali; köken ön kenarın dibi. |
+| ofis_koltugu | Tekerlekli ofis koltuğu, yüzü -y; oturak 0.50, sırt üstü 1.06. |
+| cicek | Filmin yıldızı: terakota saksıda kırmızı sardunya, 0.46 m; köken dibi. |
+| sulama_kabi | Galvaniz sulama kabı, emziği -x; tutma noktası köken (üst sap). |
+| cerceve | Yaldızlı fotoğraf çerçevesi, içi 0.40 x 0.50, ortası köken, duvar arkada; fotoğraf yüzü y = -0.006. |
+| zemin_hali | Karo halı 9.6 x 8.6 m, üstü y = 0. #5a6a78 / #50606e karolar. |
+| su_sebili | Damacanalı su sebili, 1.35 m; yüzü -y, köken dibi. |
+| bolme_sirasi | Arka sıra: 4.4 m uzunluğunda kumaş ofis bölmesi, 1.35 m; iğneli notlar, arkasında iki ekran tepesi. Köken dip ortası, yüzü -y. |
+| modem | İnternet modemi, iki antenli; köken dibi, 0.24 m. #4f9a5a! ile ışıkları yanar. |
+| priz | Duvar prizi, ortası köken, yüzü -y, 0.10 m. |
+| fis | Elektrik fişi, pimleri +y; köken gövde ortası, kablosu aşağı sarkar. |
+| berjer | Kulaklı berjer koltuk, çiçek düğmeli, yüzü -y; oturak 0.46, sırt 1.12. #b8674a döşeme. |
+| sehpa | Yuvarlak ahşap sehpa, dantel örtülü; 0.52 çap, üstü 0.56. |
+
+### Sınıf (örnek: `stories/ilk-gun-ogretmen`)
+
+| ad | ne, köken ve ölçü |
+|---|---|
+| okul_sirasi | İki kişilik okul sırası masası 1.25 x 0.44, üstü 0.70; ön yüzü ahşap panel (-y). Köken: ön kenarın dibi, masa arkaya uzar. |
+| okul_oturagi | Sıranın oturağı, sırtlıklı; 1.15 m, oturak 0.42. Köken dip ortası, yüzü -y. |
+| kara_tahta | Yeşil yazı tahtası 2.5 x 1.2 (iç), ahşap çerçeveli, tebeşirli. Köken iç yüzün ortası, duvar arkada; yazı yüzü y = -0.012. |
+| ogretmen_masasi | Çekmeceli ahşap masa 1.35 x 0.62, üstü 0.76; ön yüzü (-y) oymalı panel. Köken: ön kenarın dibi, masa arkaya uzar. |
+| kitaplar | Altı kitaplık yığın, 0.30 m; köken dibi. |
+| ders_kitabi | Dik duran kalın ders kitabı 0.24 x 0.32 x 0.065, kapağı -y; ortası köken, kapak yüzü y = -0.034. |
+| kagit | Kıvrık kenarlı kâğıt 0.21 x 0.297, ortası köken, yüzü -y (y = -0.001). |
+| kalem | Kurşun kalem 0.19 m, ucu aşağıda (-z); köken tutma yeri. |
+| masa_lambasi | Mafsallı masa lambası, 0.44 m; köken dibi, ışığı -x yönüne ve aşağı. |
+| yerkure | Ayaklı yerküre, 0.40 m; köken dibi. |
+| askilik | Sınıf askılığı 1.9 m: beş kanca, iki okul çantası, mont ve atkı. Köken rayın ortası, duvar arkada. |
+| sinif_dolabi | Alçak sınıf dolabı 1.6 x 0.36, üstü 0.82: kitaplar, kavanozlar, oyuncak küpler. Köken dip ortası, arkası duvarda (y = 0). |
+
+### Taksi ve cadde (örnek: `stories/ilk-gun-taksici`)
+
+| ad | ne, köken ve ölçü |
+|---|---|
+| taksi | Sarı taksi, tamamı; 3.9 m, tavanı 1.86 m, burnu -y. Köken zemin ortası. Tavan lambası yazısı (0, -0.137, 2.015), 0.44 x 0.11; plaka yazısı (0, -2.072, 0.41). |
+| taksi_ic | Yandan görünüşte karakterlerin arkasında kalan kabin: koltuklar, direksiyon, tavan, öbür yanın direkleri. Dış gövde yok: gövde yalnız taksi_yan'da, yoksa araba kayarken burun çift görünür. |
+| taksi_on | Taksinin ön yarısı (burun, ön cam çerçevesi, torpido, ön tavan): karakterlerin önünde durur. |
+| taksi_arka | Taksinin arka yarısı ve koltuklar: karakterlerin arkasında kalır. |
+| taksi_koltuk | Taksinin sürücü koltuğu, yerinde (x = 0.36). |
+| taksi_yan | Yandan görünüşte karakterlerin önünde duran kabuk: gövde, kapı çizgileri, iki yanın direkleri. Tekersiz (taksi_tekeri ayrı döner). |
+| taksi_tekeri | Dönen teker, ortası köken, yüzü -y. |
+| direksiyon | Direksiyon simidi, ortası köken, yüzü -y, 0.40 m; iki kollu. |
+| taksimetre | Taksimetre 0.24 x 0.15, ekranı -y (yüz y = -0.046, ortası (0, 0.012), 0.19 x 0.075); köken dibi değil ortası. Bayrağı inik. |
+| cadde | Cadde parçası: önde 12.6 x 3.6 m asfalt (üstü y = 0), arkada bordür ve 2.4 m kaldırım (üstü 0.12). Köken kaldırım kenarının altı; yol -y yönünde. |
+
+Yandan geçen araba üç karttır: `taksi_ic` (karakterlerin arkası), `taksi_yan` (önü) ve iki `taksi_tekeri`; `taksi.cpp` içindeki `yanTaksi` kurar. Dış gövde yalnız `taksi_yan`'dadır. Kartın düzlemi `sahne.py` içindeki `DUZLEM`, karakterin önünde duran büyük eşya `ONDE` listesindedir.
+
+`ilkgun.h`: İlk Gün serisinin ortak karakterleri (kırmızı kep, Ferhat'ın bıyığı), kıyafet giydirme (`giy`), oturtma (`otur`), elde tutma (`tut`, `tutD`) ve sahne kurma (`bos`, `kamera`).
+
 ## Ortak araçlar (dönem filmi)
 
 - `cizgi.h`: kadro (`KADRO["ad"] = {motor kişisi, Cast}`), dönem kıyafetleri (elbise, tunik, takim, tulum, palto, asker), şapkalar (bone, bere, hasir, kasket, fotr, kep), `Sahne` (kim / bitir), `kamera`, `tut`, `duruslar`, `salla`. Örnek: `pekmez.cpp`.

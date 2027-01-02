@@ -926,3 +926,338 @@ def guverte():
     alan = lambda x0, x1, nx, P, m: loft([[(x0 + (x1 - x0) * i / nx, y, z) for y, z in P(x0 + (x1 - x0) * i / nx)] for i in range(nx + 1)], m, caps=False, crease=180); rbox((900, 600, .1), (0, 304, -3.2), de, 0)
     alan(-90, 20, 110, lambda x: [(88, -4), (92, -3.2 + (3.5 + 4.5 * nz(x, .05, 2) + 1.2 * nz(x, .3, 5)) * min(1, (20 - x) / 30, (x + 90) / 20)), (110, -4)], hl); alan(-260, 260, 160, lambda x: [(250, -6), (262, 12 + 18 * nz(x, .014, 4) + 4 * nz(x, .08, 7)), (300, -6)], hl2)
     lathe([(0, 0), (.2, 0), (.23, .2), (.2, .42), (.17, .42), (.17, .36), (0, .36)], w2, (3.4, 1.7, 0), seg=28); [ring(.216, .012, ir, (3.4, 1.7, z), (0, 0, 0), 30, 8) for z in (.1, .32)]
+# ------------------------------------------------------------------ çağrı merkezi ve ev (film: ilk-gun-cagri-merkezi)
+def _kivrim(pts, R, tur, r, m, n=14):
+    """Spiral telefon kablosu: pts yolu boyunca R yarıçaplı, tur kadar sarım."""
+    P = [V(p) for p in pts]; L = [0]
+    for a, b in zip(P, P[1:]): L.append(L[-1] + (b - a).length)
+    def yer(s):
+        i = max(0, min(len(P) - 2, next((k for k in range(len(L) - 1) if L[k + 1] >= s), len(P) - 2))); return P[i].lerp(P[i + 1], (s - L[i]) / max(1e-6, L[i + 1] - L[i])), (P[i + 1] - P[i]).normalized()
+    Q = []
+    for k in range(tur * n + 1):
+        c, d = yer(L[-1] * k / (tur * n)); u = d.cross(V((0, 1, .01))).normalized(); w = d.cross(u); a = 2 * PI * k / n; Q.append(tuple(c + (u * math.cos(a) + w * math.sin(a)) * R))
+    tube(Q, r, m, 6, smooth=False)
+def telefon():
+    """Masa telefonu, ahizesiz; köken dibi, 0.26 x 0.24, yüzü -y. Yatak üstü 0.085."""
+    k, k2, g, s, l, w = mat("#c8402f", .3), mat("#8f2a20", .4), mat("#f4ecd6", .4), mat("#2f3338"), mat("#8fc8a0", .9, 0, 0, 1.2), mat("#d8dde0", .3, 0, .3)
+    loft([[(x * sx, y, z) for x, y, z in P] for sx, P in ()] or [[(-.13, -.12, 0), (.13, -.12, 0), (.13, .12, 0), (-.13, .12, 0)], [(-.13, -.12, .028), (.13, -.12, .028), (.13, .12, .07), (-.13, .12, .07)], [(-.12, -.108, .036), (.12, -.108, .036), (.12, .108, .078), (-.12, .108, .078)]], k)
+    eg = .175
+    for i in range(3):
+        for j in range(4): x, y = .0 + i * .036, -.075 + j * .034; rbox((.027, .024, .014), (x, y, .046 + (y + .108) * eg), g, .004, (eg, 0, 0)); rbox((.009, .010, .002), (x, y, .0535 + (y + .108) * eg), s, .0008, (eg, 0, 0))
+    rbox((.108, .034, .01), (.036, .078, .078), s, .004, (eg, 0, 0)); rbox((.094, .024, .004), (.036, .0775, .0835), l, .002, (eg, 0, 0))
+    for y in (-.07, .07): rbox((.06, .05, .022), (-.082, y, .056 + (y + .108) * eg), k2, .010, (eg, 0, 0))
+    for i in range(3): bolt((.112, -.06 + i * .03, .049 + i * .005), w if i else mat("#e8b93a", .35, 0, .3), .006, 'z')
+    tube([(-.12, .115, .03), (-.16, .16, .008), (-.1, .24, .006), (.05, .28, .006)], .004, s, 6)
+def _ahize():
+    k, k2, s = mat("#c8402f", .3), mat("#8f2a20", .4), mat("#2f3338"); R = []
+    for i in range(25):
+        u = i / 24 * 2 - 1; z = u * .105; b = .020 - .020 * (1 - u * u); w = .021 + .010 * abs(u) ** 5; d = .013 + .006 * abs(u) ** 5; R.append([(-b + .018 + d * math.cos(a) * (abs(math.cos(a)) ** -.25 if abs(math.cos(a)) > .01 else 1), w * math.sin(a), z) for a in [2 * PI * j / 20 for j in range(20)]])
+    loft(R, k, crease=60)
+    for q in (-1, 1): lathe([(0, .0), (.030, 0), (.034, .006), (.034, .020), (.029, .027), (0, .027)], k, (.012, 0, q * .094), (0, -PI / 2, 0), 32); lathe([(0, .026), (.024, .026), (.024, .030), (0, .030)], k2, (.012, 0, q * .094), (0, -PI / 2, 0), 32); [bolt((-.0185, .012 * math.cos(a), q * .094 + .012 * math.sin(a)), s, .0028) for a in [i * PI / 3 for i in range(6)]]
+def ahize():
+    """Telefon ahizesi, ortası köken, boyu z yönünde 0.23, kulaklık yukarıda, iç yüzü -x; altında 0.75 m spiral kablo (ucu masanın arkasına iner)."""
+    _ahize(); _kivrim([(.014, 0, -.118), (.016, .004, -.16), (.03, .012, -.28), (.05, .03, -.45), (.06, .05, -.75)], .0085, 34, .0026, mat("#2f3338"))
+def ahize_ev():
+    """Ahize, kablosu yana ve aşağı sarkıp telefon sehpasına uzanır (ev sahnesi, ahize 180 derece çevrili)."""
+    _ahize(); _kivrim([(.014, 0, -.118), (.03, -.015, -.20), (.08, -.05, -.36), (.18, -.12, -.52), (.29, -.20, -.60), (.385, -.26, -.565)], .0085, 36, .0026, mat("#2f3338"))
+def ahize_yatik():
+    """Masaya yatırılmış ahize, boyu x yönünde, iç yüzü aşağı; kablosu masada kıvrılır. Köken altı."""
+    once = set(bpy.data.objects); _ahize(); R = Matrix.Translation((0, 0, .036)) @ Matrix.Rotation(-PI / 2, 4, 'Y')
+    for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = R @ o.matrix_basis
+    _kivrim([(.118, 0, .03), (.16, .01, .013), (.22, .05, .012), (.25, .11, .012), (.32, .14, .012)], .0085, 16, .0026, mat("#2f3338"))
+def telefon_kapali():
+    """Ahizesi yerinde duran masa telefonu; köken telefonun dibi."""
+    telefon(); once = set(bpy.data.objects); _ahize(); R = Matrix.Translation((-.082, -.002, .125)) @ Matrix.Rotation(.175, 4, 'X') @ Matrix.Rotation(PI / 2, 4, 'X') @ Matrix.Rotation(PI / 2, 4, 'Z')
+    for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = R @ o.matrix_basis
+    _kivrim([(-.085, -.125, .095), (-.10, -.165, .05), (-.17, -.17, .014), (-.21, -.10, .012), (-.20, .02, .012), (-.13, .09, .02)], .0085, 24, .0026, mat("#2f3338"))
+def mudur_masasi(): cagri_masasi(False)     # çağrı masası, ekransız
+def cagri_masasi(ekran=True):
+    """Çağrı merkezi masası 1.5 x 0.72, üstü 0.74; ön yüzü kumaş perde (-y). Köken: ön kenarın dibi; masa arkaya (+y) uzar. Ekran sağda, arkası kameraya."""
+    t, e, st, f, f2, dk, g, sc, w = mat("#d8b07a", .4), mat("#a8804c"), mat("#4f5660", .4), mat("#3f7f9a"), mat("#2f6278"), mat("#2f3338"), mat("#c9ced2", .35, 0, .3), mat("#f2c43a"), mat("#f4ecd6")
+    rbox((1.5, .72, .032), (0, .36, .724), t, .008); rbox((1.504, .012, .034), (0, .002, .724), e, .004)
+    for s in (-1, 1): rbox((.05, .6, .03), (s * .69, .38, .69), st, .006); rbox((.05, .05, .68), (s * .69, .36, .35), st, .01); rbox((.07, .62, .035), (s * .69, .37, .018), st, .012); [lathe([(0, 0), (.02, 0), (.02, .012), (0, .012)], dk, (s * .69, y, -.0), seg=16) for y in (.1, .64)]
+    rbox((1.34, .03, .42), (0, .05, .47), f, .012, seg=3); rbox((1.36, .034, .014), (0, .05, .68), st, .004); rbox((1.36, .034, .014), (0, .05, .257), st, .004); [tube([(-.66 + i * .22, .034, .27), (-.66 + i * .22, .034, .67)], .0025, f2, 4, smooth=False) for i in range(1, 6)]
+    if ekran:
+        a = .5; c, s_ = math.cos(a), math.sin(a); E = lambda x, y, z: (.50 + x * c - y * s_, .36 + x * s_ + y * c, z)     # ekran
+        rbox((.5, .022, .31), E(0, 0, 1.02), dk, .01, (0, 0, a)); rbox((.34, .03, .2), E(0, -.02, 1.0), dk, .02, (0, 0, a), seg=4); rbox((.05, .02, .22), E(0, -.045, .87), g, .006, (0, 0, a)); rbox((.22, .16, .012), E(0, -.03, .746), g, .006, (0, 0, a)); [rbox((.22, .004, .005), E(0, -.036, .955 + i * .014), st, .001, (0, 0, a)) for i in range(4)]
+        rbox((.09, .002, .09), E(-.15, -.0125, 1.1), sc, .001, (0, .12, a)); rbox((.08, .002, .08), E(.17, -.0125, .94), mat("#e9a0a0"), .001, (0, -.15, a))
+    rbox((.36, .13, .016), (-.06, .5, .748), dk, .006); [rbox((.019, .019, .008), (-.222 + i * .0235, .456 + j * .024, .758), st, .003) for i in range(14) for j in range(5)]
+    for i in range(5): rbox((.21, .297, .003), (-.56 + .004 * (i % 3), .24 + .003 * (i % 2), .7425 + i * .0035), w, .0005, (0, 0, .2 + .05 * (i % 3 - 1)))
+    tube([(-.50, .10, .768), (-.58, .26, .765)], .0045, mat("#2f5fb0", .3), 8, smooth=False)
+    lathe([(0, 0), (.036, 0), (.038, .004), (.038, .1), (.034, .1), (.034, .01), (0, .01)], st, (-.66, .52, .74), seg=32)
+    for i, k in enumerate(("#d8352a", "#2f5fb0", "#f2c43a", "#4f9a5a")): x = -.67 + .008 * i; tube([(x, .52 + .006 * i, .752), (x - .03 + .02 * i, .53, .90 + .01 * i)], .004, mat(k, .35), 6, smooth=False)
+def ofis_koltugu():
+    """Tekerlekli ofis koltuğu, yüzü -y; oturak 0.50, sırt üstü 1.06."""
+    f, f2, dk, cr = mat("#3a4650"), mat("#2b353d"), mat("#2f3338"), mat("#d8dde0", .3, 0, .3)
+    for i in range(5):
+        a = i * 2 * PI / 5 + .3; x, y = math.cos(a), math.sin(a); tube([(x * .03, y * .03, .12), (x * .18, y * .18, .105), (x * .28, y * .28, .075)], .017, cr, 10); tube([(x * .28, y * .28, .08), (x * .28, y * .28, .055)], .009, dk, 8, smooth=False); [lathe([(0, 0), (.027, 0), (.030, .005), (.030, .014), (.027, .019), (0, .019)], dk, (x * .28 - y * q, y * .28 + x * q, .030), (PI / 2, 0, a), 24) for q in (-.016, .016 + .004)]
+    lathe([(0, .09), (.04, .09), (.04, .2), (.028, .21), (.028, .4), (0, .4)], dk, seg=32); lathe([(.0285, .24), (.0285, .36)], cr, seg=32); rbox((.24, .22, .035), (0, 0, .415), dk, .012)
+    pillow((.52, .5, .13), (0, -.01, .475), f, .35, wr=.006); rbox((.5, .48, .03), (0, -.01, .44), dk, .014)
+    tube([(0, .18, .42), (0, .30, .46), (0, .31, .62), (0, .275, .78)], .018, dk, 10); pillow((.46, .52, .09), (0, .245, .81), f, .35, (PI / 2 - .12, 0, 0), .005, 4); rbox((.42, .03, .46), (0, .285, .81), dk, .014, (-.12, 0, 0))
+    for s in (-1, 1): tube([(s * .2, .02, .43), (s * .31, .02, .45), (s * .315, .02, .6), (s * .315, .0, .66)], .012, dk, 10); rbox((.07, .27, .03), (s * .315, -.01, .675), f2, .013, seg=4)
+def cicek():
+    """Filmin yıldızı: terakota saksıda kırmızı sardunya, 0.46 m; köken dibi."""
+    t, t2, s, G, st, R_, y = mat("#c8623a"), mat("#a84e2c"), mat("#4a3424"), [mat("#4f9a3a", .92, 0, 0, 0, 1), mat("#3f8230", .92, 0, 0, 0, 1)], mat("#6fa84a"), [mat("#e0302a", .92, 0, 0, 0, 1), mat("#c8221f", .92, 0, 0, 0, 1)], mat("#f2c43a"); rnd = random.Random(8)
+    lathe([(0, 0), (.070, 0), (.073, .006), (.098, .125), (.108, .128), (.111, .165), (.101, .168), (.094, .142), (0, .142)], t, seg=56); lathe([(.0825, .050), (.0855, .054), (.0875, .062), (.0855, .063)], t2, seg=56); lathe([(0, .0), (.10, 0), (.118, .012), (.121, .022), (.114, .022), (.10, .008), (0, .008)], t2, (0, 0, -.001), seg=56); ball(.095, (0, 0, .146), s, (1, 1, .12), 4, .25, 9)
+    def yaprak(p, n, r, m):
+        n = V(n).normalized(); u = n.cross(V((0, 0, 1)) if abs(n.z) < .95 else V((1, 0, 0))).normalized(); w = n.cross(u); bm = bmesh.new(); c0 = bm.verts.new(V(p)); H = []; N = 40
+        for k in (.5, 1.):
+            row = []
+            for i in range(N): a = .25 + (2 * PI - .5) * i / (N - 1); q = r * k * (1 + .07 * math.cos(7 * a) * k) * (1 - .15 * math.cos(a) * 0); row.append(bm.verts.new(V(p) + u * math.cos(a) * q + w * math.sin(a) * q + n * (.22 * r * k * k + .05 * r * math.sin(7 * a) * k)))
+            H.append(row)
+        [bm.faces.new((c0, H[0][i], H[0][i + 1])) for i in range(N - 1)]; [bm.faces.new((H[0][i], H[1][i], H[1][i + 1], H[0][i + 1])) for i in range(N - 1)]; ob(fix(bm), m, crease=180)
+    for i in range(30):
+        a = i * 2.4 + .2; h = .18 + .15 * ((i * 7) % 11) / 11; q = .05 + .105 * (1 - ((i * 7) % 11) / 16); p = (math.cos(a) * q, math.sin(a) * q, h); tube([(math.cos(a) * .015, math.sin(a) * .015, .145), (p[0] * .5, p[1] * .5, h * .72 + .04), p], .0026, st, 6); yaprak(p, (math.cos(a) * .8, math.sin(a) * .8, .75), rnd.uniform(.036, .05), G[i % 2])
+    for bx, by, bz, br in ((-.045, -.02, .405, .052), (.058, -.03, .375, .046), (.01, .05, .43, .046), (.005, -.07, .33, .036)):
+        tube([(bx * .2, by * .2, .15), (bx * .6, by * .6, .3), (bx, by, bz - br * .6)], .0036, st, 8)
+        for k in range(26):
+            z = 1 - 2 * (k + .5) / 32; a = k * 2.4; rr = math.sqrt(max(0, 1 - z * z)); n = V((rr * math.cos(a), rr * math.sin(a), z)); c = V((bx, by, bz)) + n * br * .8; u = n.cross(V((.3, .1, 1))).normalized(); w = n.cross(u); tube([(bx, by, bz - br * .5), tuple(c)], .0011, st, 4, smooth=False)
+            for j in range(5): b = j * 2 * PI / 5 + k; d = u * math.cos(b) + w * math.sin(b); bm = bmesh.new(); e = n.cross(d); L = .0165; Q = [c + d * L * v + e * L * .55 * math.sin(PI * min(1, v * .92 + .05)) ** .7 * q + n * (.006 * v - .003 * abs(q)) for v in (0, .35, .7, 1) for q in (-1, 0, 1)]; VV = [bm.verts.new(x) for x in Q]; [bm.faces.new((VV[r * 3 + q], VV[r * 3 + q + 1], VV[r * 3 + q + 4], VV[r * 3 + q + 3])) for r in range(3) for q in range(2)]; ob(fix(bm), R_[k % 2], crease=180)
+            ball(.0028, tuple(c + n * .002), y, sub=1)
+def sulama_kabi():
+    """Galvaniz sulama kabı, emziği -x; tutma noktası köken (üst sap)."""
+    c, c2, br = mat("#6fa8a0", .35), mat("#4f857e", .4), mat("#e8b93a", .35, 0, .3); z0 = -.27
+    lathe([(0, 0), (.095, 0), (.098, .006), (.098, .17), (.092, .176), (.090, .168), (.090, .012), (0, .012)], c, (0, 0, z0), seg=56); [ring(.0985, .004, c2, (0, 0, z0 + h), seg=56) for h in (.02, .085, .168)]
+    lathe([(0, 0), (.086, 0), (.086, .004), (0, .004)], mat("#3f7fa8", .1), (0, 0, z0 + .135), seg=40); tube([(-.085, 0, z0 + .04), (-.17, 0, z0 + .10), (-.25, 0, z0 + .215)], .013, c, 12); lathe([(.011, 0), (.030, .028), (.031, .034), (0, .038)], br, (-.25, 0, z0 + .215), (0, -.62, 0), 32)
+    tube([(-.065, 0, z0 + .172), (-.07, 0, -.03), (0, 0, 0), (.07, 0, -.03), (.065, 0, z0 + .172)], .008, c2, 10); tube([(.092, 0, z0 + .15), (.16, 0, z0 + .14), (.155, 0, z0 + .05), (.092, 0, z0 + .03)], .007, c2, 10)
+def cerceve():
+    """Yaldızlı fotoğraf çerçevesi, içi 0.40 x 0.50, ortası köken, duvar arkada; fotoğraf yüzü y = -0.006."""
+    g, g2, b = mat("#e8b93a", .35, 0, .3), mat("#a87f28", .4, 0, .3), mat("#f4ecd6")
+    rbox((.44, .012, .54), (0, .012, 0), mat("#4a3424"), .002); rbox((.42, .006, .52), (0, .0, 0), b, .001)
+    for s in (-1, 1): rbox((.045, .034, .59), (s * .2225, -.006, 0), g, .012, seg=4); rbox((.49, .034, .045), (0, -.006, s * .2725), g, .012, seg=4); tube([(s * .202, -.02, -.25), (s * .202, -.02, .25)], .004, g2, 8, smooth=False); tube([(-.2, -.02, s * .252), (.2, -.02, s * .252)], .004, g2, 8, smooth=False)
+    for s in (-1, 1):
+        for q in (-1, 1): ball(.020, (s * .2225, -.018, q * .2725), g, (1, .6, 1), 3); [ball(.010, (s * .2225 - s * k * .022 * (1 - o), -.018, q * .2725 - q * k * .022 * o), g, (1, .6, 1), 2) for k in (1, 2) for o in (0, 1)]
+    rbox((.20, .01, .045), (0, -.026, -.2725), g2, .004); rbox((.18, .004, .032), (0, -.032, -.2725), b, .002)
+def zemin_hali():
+    """Karo halı 9.6 x 8.6 m, üstü y = 0. #5a6a78 / #50606e karolar."""
+    a, b, c, g = mat("#5a6a78"), mat("#50606e"), mat("#c98a4a"), mat("#3a444e"); rnd = random.Random(2); rbox((9.7, 8.7, .05), (0, -2.1, -.0285), g, 0); q = .6
+    for i in range(16):
+        for j in range(15): rbox((q - .003, q - .003, .02), (-4.5 + i * q, 1.9 - j * q, -.0102 - rnd.uniform(0, .0006)), c if (i * 5 + j * 3) % 13 == 0 else (a, b)[(i + j) % 2], .003, seg=1)
+def su_sebili():
+    """Damacanalı su sebili, 1.35 m; yüzü -y, köken dibi."""
+    w, g, b, bw, dk, r = mat("#e8e6e0", .35), mat("#b9bcc0", .4), mat("#a8d0e8", .05), mat("#5f9fd0", .1), mat("#2f3338"), mat("#d8352a", .35)
+    rbox((.32, .32, .92), (0, 0, .47), w, .03, seg=4); rbox((.27, .02, .2), (0, -.155, .68), g, .012); rbox((.25, .1, .02), (0, -.19, .575), g, .008); [rbox((.22, .008, .006), (0, -.16 - i * .012, .587), dk, .002) for i in range(6)]
+    for s, m in ((-1, r), (1, bw)): lathe([(0, 0), (.018, 0), (.018, .045), (0, .045)], m, (s * .06, -.165, .73), (PI / 2, 0, 0), 20); tube([(s * .06, -.19, .72), (s * .06, -.195, .69)], .009, g, 8, smooth=False)
+    rbox((.24, .006, .36), (0, -.162, .30), g, .006); lathe([(0, .93), (.10, .93), (.12, .95), (.07, .97), (0, .97)], g, seg=40)
+    lathe([(.045, .965), (.05, .99), (.125, 1.045), (.135, 1.07), (.135, 1.13), (.129, 1.14), (.129, 1.16), (.135, 1.17), (.135, 1.24), (.129, 1.25), (.129, 1.27), (.135, 1.28), (.135, 1.34), (.12, 1.37), (0, 1.375)], b, seg=48); lathe([(0, .98), (.046, .99), (.12, 1.046), (.129, 1.07), (.129, 1.255), (0, 1.255)], bw, seg=40)
+    for i in range(3): lathe([(.0, 0), (.026, 0), (.034, .075), (.035, .077), (.032, .077), (.025, .004), (0, .004)], mat("#f4ecd6"), (.19, -.06, .62 + i * .02), seg=24)
+    rbox((.07, .09, .012), (.185, -.06, .61), g, .004)
+def bolme_sirasi():
+    """Arka sıra: 4.4 m uzunluğunda kumaş ofis bölmesi, 1.35 m; iğneli notlar, arkasında iki ekran tepesi. Köken dip ortası, yüzü -y."""
+    f, f2, p, dk = mat("#8fa8a8"), mat("#7a9494"), mat("#d8dde0", .35), mat("#2f3338"); rnd = random.Random(5)
+    for i in range(4):
+        x = -1.65 + i * 1.1; rbox((1.05, .05, 1.13), (x, 0, .72), f if i % 2 else f2, .016, seg=3); [rbox((.03, .062, 1.3), (x + s * .535, 0, .68), p, .006) for s in (-1, 1)]; rbox((1.08, .062, .03), (x, 0, 1.3), p, .006); rbox((1.08, .062, .05), (x, 0, .14), p, .006); [rbox((.10, .16, .02), (x + s * .5, 0, .012), p, .006) for s in (-1, 1)]
+        for k in range(4): a = rnd.uniform(-.15, .15); q = (x + rnd.uniform(-.38, .38), -.0285, rnd.uniform(.78, 1.16)); rbox((.12, .002, .12 if k % 2 else .15), q, mat(("#f2c43a", "#f4ecd6", "#a8d0d8", "#e9a0a0")[k]), .0005, (0, a, 0)); bolt((q[0], -.031, q[2] + .05), mat(("#d8352a", "#2f5fb0")[k % 2], .35), .007)
+def modem():
+    """İnternet modemi, iki antenli; köken dibi, 0.24 m. #4f9a5a! ile ışıkları yanar."""
+    w, dk, l = mat("#f0ece2", .3), mat("#2f3338"), mat("#7a2a24"); rbox((.24, .15, .035), (0, 0, .024), w, .014, seg=4); rbox((.20, .006, .012), (0, -.074, .024), dk, .002); [rbox((.010, .004, .005), (-.07 + i * .028, -.078, .024), l, .001) for i in range(6)]
+    for i in range(7): rbox((.10, .004, .002), (0, -.03 + i * .012, .042), dk, .0008)
+    for s in (-1, 1): lathe([(0, 0), (.010, 0), (.010, .025), (.006, .03), (.005, .17), (0, .172)], dk, (s * .09, .07, .03), (-.12, s * .14, 0), 16); lathe([(0, 0), (.008, 0), (.008, .005), (0, .005)], dk, (s * .09, -.05, .0), seg=12)
+def priz():
+    """Duvar prizi, ortası köken, yüzü -y, 0.10 m."""
+    w, w2, br = mat("#f4f0e6", .3), mat("#ddd6c6", .35), mat("#e8b93a", .35, 0, .3); rbox((.105, .014, .105), (0, 0, 0), w, .008, seg=4); rbox((.078, .006, .078), (0, -.008, 0), w2, .006); lathe([(.030, 0), (.031, .006), (.027, .006), (.026, -.004), (0, -.004)], w, (0, -.008, 0), (PI / 2, 0, 0), 48); [lathe([(0, 0), (.0036, 0), (.0036, .0006), (0, .0006)], mat("#2f3338"), (s * .0105, -.0112, 0), (PI / 2, 0, 0), 12) for s in (-1, 1)]; [rbox((.005, .004, .010), (0, -.010, s * .025), br, .001) for s in (-1, 1)]
+def fis():
+    """Elektrik fişi, pimleri +y; köken gövde ortası, kablosu aşağı sarkar."""
+    k, k2, br = mat("#2f3338", .4), mat("#454c54", .4), mat("#d8dde0", .3, 0, .3); lathe([(0, -.030), (.014, -.030), (.022, -.020), (.0265, .0), (.0265, .018), (0, .018)], k, (0, 0, 0), (-PI / 2, 0, 0), 40); [ring(.0262 - .002 * i, .0016, k2, (0, -.002 - i * .007, 0), (PI / 2, 0, 0), 40, 8) for i in range(3)]
+    for s in (-1, 1): lathe([(0, 0), (.0026, 0), (.0026, .018), (.0015, .020), (0, .020)], br, (s * .0105, .018, 0), (-PI / 2, 0, 0), 12)
+    tube([(0, -.028, 0), (0, -.045, -.004), (.004, -.055, -.03), (.015, -.05, -.10), (.02, -.04, -.20), (.05, -.03, -.30)], .0042, k, 8)
+def berjer():
+    """Kulaklı berjer koltuk, çiçek düğmeli, yüzü -y; oturak 0.46, sırt 1.12. #b8674a döşeme."""
+    f, f2, w, b = mat("#c98a6a"), mat("#a86a4c"), mat("#7a4528"), mat("#8f5238")
+    for x in (-.28, .28):
+        for y in (-.27, .27): lathe([(0, 0), (.016, 0), (.026, .12), (.032, .15), (0, .15)], w, (x, y, 0), seg=20)
+    rbox((.70, .66, .17), (0, 0, .225), f, .035, seg=5); pillow((.54, .58, .17), (0, -.05, .385), f, .32, wr=.008); _tufted(.60, .72, .16, (0, .27, .78), f, b, 4, 5, (-.13, 0, 0))
+    for s in (-1, 1): rbox((.13, .60, .30), (s * .335, -.01, .42), f, .05, seg=5); lathe([(0, 0), (.072, 0), (.078, .012), (.078, .57), (.072, .585), (0, .585)], f, (s * .345, .285, .59), (PI / 2, 0, 0), 36); ring(.072, .005, f2, (s * .345, -.298, .59), (PI / 2, 0, 0), 36, 8); bolt((s * .345, -.300, .59), b, .014); rbox((.08, .24, .42), (s * .33, .22, .86), f, .038, (-.1, 0, s * .22), seg=5)
+    tube([(-.345, -.335, .145), (.345, -.335, .145)], .006, f2, 8)
+def sehpa():
+    """Yuvarlak ahşap sehpa, dantel örtülü; 0.52 çap, üstü 0.56."""
+    w, w2, l = mat("#8a5230"), mat("#5f3820"), mat("#f7f2e6"); lathe([(0, .525), (.24, .525), (.262, .532), (.268, .545), (.262, .556), (0, .556)], w, seg=64); lathe([(0, .50), (.05, .50), (.03, .44), (.024, .36), (.045, .30), (.050, .26), (.028, .21), (.035, .15), (0, .15)], w2, seg=36)
+    for i in range(3): a = i * 2 * PI / 3 + .5; c, s = math.cos(a), math.sin(a); tube([(c * .02, s * .02, .19), (c * .12, s * .12, .15), (c * .21, s * .21, .05), (c * .245, s * .245, .015)], .018, w2, 10)
+    lathe([(0, .5565), (.20, .5565), (.20, .559), (0, .559)], l, seg=72); [ring(.018, .0030, l, (.212 * math.cos(a), .212 * math.sin(a), .5578), seg=14, rs=6) for a in [i * 2 * PI / 30 for i in range(30)]]; [ring(.06 + .05 * i, .0022, l, (0, 0, .5595), seg=48, rs=6) for i in range(3)]
+
+# ------------------------------------------------------------------ sınıf (film: ilk-gun-ogretmen)
+def okul_sirasi():
+    """İki kişilik okul sırası masası 1.25 x 0.44, üstü 0.70; ön yüzü ahşap panel (-y). Köken: ön kenarın dibi, masa arkaya uzar."""
+    w, w2, e, st, dk, p = mat("#d09a5a"), mat("#b57f44"), mat("#8f5f30"), mat("#4f7f78", .4), mat("#2f3338"), mat("#f4ecd6")
+    for i in range(3): rbox((1.25, .145, .026), (0, .075 + i * .147, .687), w if i % 2 else w2, .005, seg=3)
+    rbox((1.25, .010, .030), (0, -.002, .686), e, .004); tube([(-.56, .395, .701), (.56, .395, .701)], .0045, e, 8, smooth=False); rbox((1.17, .36, .014), (0, .24, .575), w2, .004)
+    for s in (-1, 1):
+        x = s * .56; tube([(x, .05, .66), (x, .05, .30), (x, .07, .03)], .016, st, 12, smooth=False); tube([(x, .40, .66), (x, .40, .30), (x, .38, .03)], .016, st, 12, smooth=False); tube([(x, .02, .02), (x, .43, .02)], .018, st, 12, smooth=False); tube([(x, .05, .18), (x, .40, .18)], .011, st, 10, smooth=False); rbox((.03, .40, .03), (x, .225, .665), st, .006); [lathe([(0, 0), (.022, 0), (.022, .03), (0, .03)], dk, (x, y, 0), seg=16) for y in (.03, .42)]; tube([(x + s * .02, .12, .60), (x + s * .055, .12, .59), (x + s * .055, .12, .55), (x + s * .03, .12, .54)], .005, st, 8)
+    tube([(-.56, .40, .18), (.56, .40, .18)], .011, st, 10, smooth=False)
+    for i in range(3): rbox((1.08, .016, .098), (0, .045, .42 + i * .104), w if i != 1 else w2, .005)
+    [bolt((s * .50, .036, .42 + i * .104), dk, .008) for s in (-1, 1) for i in range(3)]
+    for x, a in ((-.30, .06), (.30, -.05)): rbox((.21, .297, .002), (x, .20, .7025), p, .0004, (0, 0, a)); [rbox((.15, .003, .0006), (x + .01, .31 - i * .024, .7040), mat("#8a94a0"), .0001, (0, 0, a)) for i in range(9)]
+    rbox((.045, .022, .013), (-.10, .10, .707), mat("#e9a0a0"), .004, (0, 0, .4)); rbox((.022, .022, .013), (-.088, .105, .707), mat("#6fa0c8"), .004, (0, 0, .4))
+    lathe([(0, 0), (.030, 0), (.032, .004), (.032, .085), (.028, .085), (.028, .008), (0, .008)], mat("#c8402f", .3), (.03, .36, .70), seg=28); [tube([(.03 + .010 * math.cos(k), .36 + .010 * math.sin(k), .71), (.03 + .030 * math.cos(k), .36 + .024 * math.sin(k), .84 + .01 * k)], .0038, mat(c, .35), 6, smooth=False) for k, c in enumerate(("#2f5fb0", "#f2c43a", "#4f9a5a", "#d8352a"))]
+def okul_oturagi():
+    """Sıranın oturağı, sırtlıklı; 1.15 m, oturak 0.42. Köken dip ortası, yüzü -y."""
+    w, w2, st, dk = mat("#d09a5a"), mat("#b57f44"), mat("#4f7f78", .4), mat("#2f3338")
+    for i in range(2): rbox((1.15, .145, .024), (0, -.075 + i * .15, .42), w if i else w2, .006)
+    for i in range(2): rbox((1.15, .020, .09), (0, .185 + i * .012, .64 + i * .115), w2 if i else w, .006, (-.12, 0, 0))
+    for s in (-1, 1): x = s * .5; tube([(x, -.13, .02), (x, -.13, .40), (x, .14, .40), (x, .205, .80)], .015, st, 12, smooth=False); tube([(x, .14, .40), (x, .17, .02)], .015, st, 12, smooth=False); tube([(x, -.13, .02), (x, .17, .02)], .012, st, 10, smooth=False)
+def kara_tahta():
+    """Yeşil yazı tahtası 2.5 x 1.2 (iç), ahşap çerçeveli, tebeşirli. Köken iç yüzün ortası, duvar arkada; yazı yüzü y = -0.012."""
+    g, w, w2, br = mat("#2f5f4a"), mat("#9a6738"), mat("#7a4f2a"), mat("#e8b93a", .35, 0, .3); rbox((2.56, .02, 1.26), (0, 0, 0), g, .002)
+    for s in (-1, 1): rbox((.075, .05, 1.37), (s * 1.285, -.01, 0), w, .012, seg=4); rbox((2.645, .05, .075), (0, -.01, s * .645), w, .012, seg=4); [bolt((s * 1.285, -.036, q * .645), br, .011) for q in (-1, 1)]
+    rbox((2.3, .10, .018), (0, -.065, -.69), w2, .005); rbox((2.3, .012, .03), (0, -.112, -.68), w2, .004)
+    for x, c, a in ((-.5, "#f7f2e6", .1), (-.38, "#f2c43a", -.3), (-.27, "#f7f2e6", .5), (.1, "#e9a0a0", .0)): lathe([(0, -.035), (.006, -.035), (.0065, .03), (.005, .035), (0, .035)], mat(c), (x, -.07, -.673), (0, PI / 2, a), 14)
+    rbox((.16, .055, .03), (.55, -.07, -.665), w, .006); rbox((.155, .05, .014), (.55, -.07, -.672), mat("#4a4f56"), .003)
+def ogretmen_masasi():
+    """Çekmeceli ahşap masa 1.35 x 0.62, üstü 0.76; ön yüzü (-y) oymalı panel. Köken: ön kenarın dibi, masa arkaya uzar."""
+    w, w2, w3, br = mat("#9a5f34"), mat("#7a4828"), mat("#b5763f"), mat("#e8b93a", .35, 0, .3)
+    rbox((1.35, .62, .03), (0, .31, .745), w, .009, seg=4); rbox((1.29, .57, .03), (0, .31, .718), w2, .006)
+    for s in (-1, 1): rbox((.36, .52, .58), (s * .44, .31, .415), w, .01); rbox((.38, .54, .05), (s * .44, .31, .105), w2, .01); [lathe([(0, 0), (.018, 0), (.028, .05), (.026, .08), (0, .08)], w2, (s * .44 + q * .14, .31 + r * .2, 0), seg=20) for q in (-1, 1) for r in (-1, 1)]; rbox((.30, .016, .50), (s * .44, .046, .415), w2, .006); rbox((.26, .018, .46), (s * .44, .041, .415), w3, .012); ball(.020, (s * .44, .034, .415), br, (1, .5, 1), 3); ring(.036, .004, br, (s * .44, .034, .415), (PI / 2, 0, 0), 28, 8)
+    rbox((.54, .02, .36), (0, .09, .53), w, .006); rbox((.46, .016, .28), (0, .079, .53), w3, .010)
+def kitaplar():
+    """Altı kitaplık yığın, 0.30 m; köken dibi."""
+    rnd = random.Random(12); z = 0
+    for i, c in enumerate(("#8f2f26", "#2f5f8a", "#c9a24a", "#3f7a52", "#7a4a8a", "#c8622e")):
+        W, D, H = rnd.uniform(.20, .26), rnd.uniform(.16, .19), rnd.uniform(.032, .058); a = rnd.uniform(-.16, .16); ca, sa = math.cos(a), math.sin(a); R = lambda x, y, zz: (x * ca - y * sa, x * sa + y * ca, zz); m = mat(c)
+        rbox((W - .012, D - .012, H - .008), R(.004, .003, z + H / 2), mat("#f0e4c4"), .002, (0, 0, a)); [rbox((W, D, .0042), R(0, 0, z + q), m, .0015, (0, 0, a)) for q in (.0021, H - .0021)]; rbox((W, .006, H), R(0, -D / 2, z + H / 2), m, .003, (0, 0, a)); [rbox((.004, .0072, H * .96), R(s * W * .34, -D / 2, z + H / 2), mat("#e8b93a", .35, 0, .3), .001, (0, 0, a)) for s in (-1, 1)]; rbox((W * .4, .0074, H * .42), R(0, -D / 2, z + H / 2), mat("#f4ecd6"), .001, (0, 0, a)); z += H
+    rbox((.018, .09, .0012), (.06, -.13, z * .52), mat("#d8352a"), .0003, (.35, 0, .1))
+def ders_kitabi():
+    """Dik duran kalın ders kitabı 0.24 x 0.32 x 0.065, kapağı -y; ortası köken, kapak yüzü y = -0.034."""
+    c, p, k = mat("#2f5f8a"), mat("#f0e4c4"), mat("#1f4468"); rbox((.225, .054, .305), (.004, 0, 0), p, .002); [rbox((.24, .006, .32), (0, s * .030, 0), c, .003) for s in (-1, 1)]; rbox((.009, .066, .32), (-.118, 0, 0), k, .004); [rbox((.222, .0006, .303), (.0052, -.024 + i * .006, 0), mat("#cdbd98"), 0) for i in range(9)]; rbox((.020, .0012, .10), (.06, .005, -.19), mat("#d8352a"), .0003)
+def kagit():
+    """Kıvrık kenarlı kâğıt 0.21 x 0.297, ortası köken, yüzü -y (y = -0.001)."""
+    rbox((.21, .0016, .297), (0, 0, 0), mat("#f7f2e6"), .0005, cuts=8, bend=lambda c: (c.x, c.y + .10 * max(0, abs(c.x) - .07) ** 2 + .5 * max(0, c.z - .09) ** 2, c.z))
+def kalem():
+    """Kurşun kalem 0.19 m, ucu aşağıda (-z); köken tutma yeri."""
+    y, w, g, r, b = mat("#f2b83a", .35), mat("#e0b888"), mat("#2f3338"), mat("#e08a8a"), mat("#c9ced2", .35, 0, .3); lathe([(0, -.060), (.0008, -.060), (.0024, -.052)], g, seg=12); lathe([(.0024, -.052), (.0052, -.036)], w, seg=12); lathe([(.0052, -.036), (.0052, .105)], y, seg=6, crease=20); lathe([(.0056, .105), (.0056, .120)], b, seg=16); lathe([(.0050, .120), (.0050, .130), (.003, .133), (0, .133)], r, seg=16)
+def masa_lambasi():
+    """Mafsallı masa lambası, 0.44 m; köken dibi, ışığı -x yönüne ve aşağı."""
+    g, g2, br, b = mat("#c8402f", .3), mat("#8f2a20", .4), mat("#d8dde0", .3, 0, .3), mat("#fff1b8", .9, 0, 0, 1.2); lathe([(0, 0), (.080, 0), (.084, .008), (.078, .020), (.02, .030), (0, .030)], g, seg=48); tube([(0, 0, .02), (.07, 0, .20)], .0065, br, 10, smooth=False); ball(.014, (.07, 0, .20), g2, sub=3); tube([(.07, 0, .20), (-.05, 0, .40)], .0065, br, 10, smooth=False); ball(.014, (-.05, 0, .40), g2, sub=3)
+    lathe([(0, .055), (.020, .055), (.026, .045), (.034, .02), (.085, -.062), (.082, -.062), (.030, .016), (0, .04)], g, (-.085, 0, .385), (0, .55, 0), 44); ball(.028, (-.105, 0, .350), b, (1, 1, 1.1), 3); tube([(.03, .07, .012), (.10, .16, .006), (.25, .2, .006)], .0035, mat("#2f3338"), 6)
+def yerkure():
+    """Ayaklı yerküre, 0.40 m; köken dibi."""
+    k, w, br = mat("#3f7fa8"), mat("#7a4828"), mat("#e8b93a", .35, 0, .3); lathe([(0, 0), (.085, 0), (.088, .010), (.07, .022), (.02, .04), (.014, .08), (0, .08)], w, seg=44); ball(.125, (0, 0, .225), k, sub=5); ring(.139, .0055, br, (0, 0, .225), (PI / 2, .41, 0), 64, 8); [ball(.010, (s * .139 * math.sin(.41), 0, .225 + s * .139 * math.cos(.41)), br, sub=2) for s in (-1, 1)]; tube([(0, 0, .07), (.0, 0, .088)], .010, br, 10, smooth=False)
+def askilik():
+    """Sınıf askılığı 1.9 m: beş kanca, iki okul çantası, mont ve atkı. Köken rayın ortası, duvar arkada."""
+    w, br, dk = mat("#9a6738"), mat("#e8b93a", .35, 0, .3), mat("#2f3338"); rbox((1.9, .03, .12), (0, -.015, 0), w, .01)
+    for i in range(5): x = -.76 + i * .38; lathe([(0, 0), (.022, 0), (.022, .006), (0, .006)], br, (x, -.03, 0), (PI / 2, 0, 0), 20); tube([(x, -.03, .015), (x, -.075, .02), (x, -.085, .055)], .006, br, 8); tube([(x, -.035, -.012), (x, -.065, -.04), (x, -.09, -.02)], .006, br, 8)
+    for x, c, c2 in ((-.76, "#c8402f", "#8f2a20"), (.38, "#3f7a9a", "#2c5670")):
+        m, n = mat(c), mat(c2); tube([(x - .03, -.08, -.01), (x, -.085, .015), (x + .03, -.08, -.01)], .008, n, 8); rbox((.30, .15, .36), (x, -.10, -.21), m, .055, seg=6); rbox((.305, .158, .20), (x, -.104, -.13), n, .05, seg=6); rbox((.22, .05, .15), (x, -.185, -.30), m, .025, seg=5); tube([(x - .09, -.212, -.245), (x + .09, -.212, -.245)], .003, br, 6, smooth=False); [(rbox((.022, .012, .13), (x + s * .07, -.186, -.19), mat("#6a4a2e"), .004), rbox((.030, .010, .026), (x + s * .07, -.193, -.235), br, .004)) for s in (-1, 1)]
+    c, c2 = mat("#e0a92e"), mat("#b8831c"); loft([[(x0 + q * W * math.cos(a), -.07 + .055 * H * math.sin(a) + .006 * math.sin(7 * a + z * 20), z) for a in [2 * PI * k / 36 for k in range(36)]] for z, W, H, x0, q in ((-.03, .04, .5, -.38, 1), (-.07, .13, 1, -.38, 1), (-.12, .165, 1.1, -.38, 1), (-.35, .165, 1.2, -.38, 1), (-.56, .18, 1.3, -.38, 1))], c, crease=60); [loft([[(-.38 + s * (.155 + .02 * u) + .038 * math.cos(a), -.075 + .04 * math.sin(a), -.09 - .42 * u) for a in [2 * PI * k / 20 for k in range(20)]] for u in (0, .1, .5, .9, 1)], c2, crease=60) for s in (-1, 1)]; [bolt((-.38, -.142 - .012 * i, -.18 - i * .11), dk, .012) for i in range(4)]
+    a = mat("#4f9a5a"); b = mat("#f4ecd6"); [rbox((.10, .035, .085), (.76 + .03 * (i % 2) * 0, -.085, -.05 - i * .083), a if i % 2 else b, .012) for i in range(7)]; [rbox((.10, .035, .085), (.80, -.060, -.03 - i * .083), b if i % 2 else a, .012) for i in range(5)]
+def sinif_dolabi():
+    """Alçak sınıf dolabı 1.6 x 0.36, üstü 0.82: kitaplar, kavanozlar, oyuncak küpler. Köken dip ortası, arkası duvarda (y = 0)."""
+    w, w2 = mat("#d09a5a"), mat("#a8743c"); rnd = random.Random(31); rbox((1.6, .36, .03), (0, -.18, .805), w, .008); rbox((1.56, .02, .78), (0, -.012, .40), w2, .003); rbox((1.56, .34, .03), (0, -.18, .065), w, .005); rbox((1.56, .34, .024), (0, -.18, .43), w, .005); rbox((1.56, .32, .05), (0, -.17, .025), w2, .004); [rbox((.028, .35, .78), (x, -.18, .41), w, .005) for x in (-.786, -.26, .26, .786)]
+    C = ("#8f2f26", "#2f5f8a", "#c9a24a", "#3f7a52", "#7a4a8a", "#c8622e", "#4a8a8a")
+    for c0 in (-.76, .28):
+        for z in (.082, .444):
+            x = c0
+            while x < c0 + .40: t, h = rnd.uniform(.022, .045), rnd.uniform(.22, .30); rbox((t, .19, h), (x + t / 2, -.20, z + h / 2), mat(rnd.choice(C)), .004); rbox((t * .7, .002, .03), (x + t / 2, -.2962, z + h * .7), mat("#f4ecd6"), .0004); x += t + .002
+    for i, c in enumerate(("#d8352a", "#2f5fb0", "#f2c43a", "#4f9a5a")): rbox((.075, .075, .075), (-.15 + .085 * (i % 3) + .04 * (i // 3), -.24, .482 + .076 * (i // 3)), mat(c, .35), .006, (0, 0, .2 * i))
+    lathe([(0, 0), (.07, 0), (.075, .01), (.075, .17), (.05, .20), (.05, .215), (0, .215)], mat("#dfeef2", .05), (0, -.20, .082), seg=36); [ball(.020, (.035 * math.cos(k * 2.4), -.20 + .035 * math.sin(k * 2.4), .11 + .016 * k), mat(("#d8352a", "#2f5fb0", "#f2c43a")[k % 3], .3), sub=2) for k in range(7)]
+
+# ------------------------------------------------------------------ taksi ve cadde (film: ilk-gun-taksici)
+# Taksi 3.9 m, burnu -y (kameraya). Parçalar bölge bölge kurulur ki karakterler aralarına girsin: on = ön yarı kabuk, torpido, ön cam direkleri, tavan; arka = koltuklar, arka yarı.
+# Yandan görünüşte (taksi_yan_*): yakin = kameraya bakan yan, uzak = iç ve öbür yan; burnu -x yönünde.
+_T = dict(W=.84, B=.97, Y0=-1.95, Y1=1.95, TAV=1.86)
+def _govde(y0, y1, n, m, x0=-1, x1=1):
+    """Alt gövde: y boyunca yuvarlatılmış kesitler. x0..x1: yalnız o yandaki dilim (-1..1)."""
+    def kes(y):
+        a = abs(y) / 1.95; w = _T["W"] * (1 - .16 * max(0, a - .72) ** 1.5 / .28 ** 1.5); zt = (.90 - .05 * max(0, (-y - .9) / 1.05) ** 2 if y < -.72 else _T["B"] if y < 1.1 else .97 - .05 * ((y - 1.1) / .85) ** 2); zb = .30 + .12 * max(0, a - .8) ** 1.5 / .2 ** 1.5
+        P = []
+        for i in range(48):
+            t = 2 * PI * i / 48; c, s = math.cos(t), math.sin(t); e = .34; x = w * math.copysign(abs(c) ** e, c); z = (zt + zb) / 2 + (zt - zb) / 2 * math.copysign(abs(s) ** e, s); P.append((min(max(x, x0 * 2), x1 * 2), y, z))
+        return P
+    loft([kes(y0 + (y1 - y0) * i / n) for i in range(n + 1)], m, crease=32)
+def _teker(x, y, s):
+    lathe([(.17, -.085), (.30, -.095), (.325, -.075), (.332, 0), (.325, .075), (.30, .095), (.17, .085)], mat("#2f3338"), (x, y, .335), (0, PI / 2, 0), 56, close=True); [ring(.329, .004, mat("#1d2024"), (x + q, y, .335), (0, PI / 2, 0), 56, 6) for q in (-.045, -.015, .015, .045)]
+    st = mat("#d8dde0", .3, 0, .3); lathe([(0, .050), (.05, .060), (.09, .045), (.16, .062), (.195, .075), (.20, .070), (.20, .02), (0, .02)], st, (x, y, .335), (0, s * PI / 2, 0), 48); ring(.235, .010, mat("#f4ecd6"), (x + s * .088, y, .335), (0, PI / 2, 0), 56, 8); [bolt((x + s * .066, y + .06 * math.cos(a), .335 + .06 * math.sin(a)), mat("#9aa4aa", .35, 0, .3), .009).__setattr__("rotation_euler", (0, s * PI / 2, 0)) for a in [i * 2 * PI / 5 for i in range(5)]]
+def _taksi(bolge):
+    y, y2, dk, cr, cr2, bl, wh, rd, am, se, se2 = mat("#f2b51e", .2), mat("#c98f12", .25), mat("#2f3338"), mat("#d8dde0", .3, 0, .3), mat("#b9c0c6", .35, 0, .3), mat("#22262a"), mat("#f7f2e6", .2), mat("#d8352a", .1), mat("#f2a53a", .1), mat("#7a4a34"), mat("#5c3424"); W, B, TAV = _T["W"], _T["B"], _T["TAV"]
+    on, ar = bolge in ("on", "hep"), bolge in ("arka", "hep")
+    if on:
+        _govde(-1.95, .30, 34, y)
+        # ön yüz: ızgara, farlar, tampon, plaka
+        rbox((.80, .05, .17), (0, -1.935, .70), dk, .03, seg=4); [rbox((.76, .018, .010), (0, -1.963, .64 + i * .030), cr, .004) for i in range(5)]; tube([(-.405, -1.958, .61), (.405, -1.958, .61), (.415, -1.958, .79), (-.415, -1.958, .79)], .010, cr, 8, closed=True, smooth=False)
+        for s in (-1, 1):
+            lathe([(0, 0), (.118, 0), (.128, .012), (.122, .035), (.108, .035), (.104, .012), (0, .012)], cr, (s * .555, -1.935, .70), (PI / 2, 0, s * .06), 44); lathe([(0, .060), (.05, .054), (.085, .040), (.104, .016), (0, .016)], mat("#fff1b8", .9, 0, 0, 1.2), (s * .555, -1.935, .70), (PI / 2, 0, s * .06), 44); rbox((.15, .05, .05), (s * .555, -1.945, .535), am, .018, (0, 0, s * .06), seg=4)
+        rbox((1.56, .13, .13), (0, -1.995, .41), cr, .045, seg=6); [rbox((.07, .16, .18), (s * .42, -2.010, .42), cr2, .03, seg=5) for s in (-1, 1)]; rbox((.52, .012, .125), (0, -2.064, .41), wh, .008); tube([(-.26, -2.070, .35), (.26, -2.070, .35), (.26, -2.070, .47), (-.26, -2.070, .47)], .004, dk, 6, closed=True, smooth=False)
+        for s in (-1, 1): tube([(s * .36, -1.88, .868), (s * .40, -1.4, .902), (s * .46, -.80, .912)], .005, y2, 6)
+        ball(.018, (0, -1.80, .895), cr, (1, 1.6, 1.2), 3); rbox((1.36, .16, .03), (0, -.80, .925), dk, .012)
+        [tube([(s * .30 - .30, -.90, .935), (s * .30 + .02, -.86, .965), (s * .30 + .26, -.80, .985)], .006, dk, 6) for s in (-1, 1)]
+        # ön cam direkleri ve çerçeve, dikiz aynası
+        for s in (-1, 1): tube([(s * .74, -.80, .95), (s * .70, -.66, 1.35), (s * .655, -.52, TAV - .05)], .030, y, 14); tube([(s * .715, -.79, .96), (s * .672, -.655, 1.35), (s * .63, -.52, TAV - .07)], .010, cr, 8)
+        tube([(-.64, -.52, TAV - .07), (0, -.545, TAV - .055), (.64, -.52, TAV - .07)], .012, cr, 8); tube([(-.715, -.80, .955), (0, -.845, .965), (.715, -.80, .955)], .012, cr, 8)
+        # torpido, direksiyon, taksimetre
+        rbox((1.36, .30, .20), (0, -.60, .955), bl, .06, seg=6); rbox((.34, .03, .11), (.30, -.44, .985), dk, .01); [ring(.045, .005, cr, (.24 + i * .12, -.424, .985), (PI / 2, 0, 0), 32, 8) for i in range(2)]
+        rbox((1.44, .84, .02), (0, -.06, .975), bl, .005)     # iç karanlık: gövdenin üst yüzü görünmesin
+        # aynalar
+        for s in (-1, 1): tube([(s * .74, -.70, 1.0), (s * .86, -.70, 1.04)], .011, cr, 8); rbox((.16, .06, .11), (s * .92, -.70, 1.08), y, .03, seg=5)
+        # kapı çizgileri, kulp, dama şerit
+        for s in (-1, 1):
+            X = s * (W + .002); tube([(X, -.66, .42), (X, -.66, .92)], .005, y2, 6, smooth=False); rbox((.02, .15, .024), (X, .08, .84), cr, .008); rbox((.016, 2.2, .018), (X, -.75, .46), cr, .006); [rbox((.006, .075, .045), (X, -1.06 + i * .075, .66 + q * .045), bl if (i + q) % 2 else wh, .001) for i in range(18) for q in (0, 1)]
+            _teker(s * .74, -1.22, s); ring(.375, .030, y, (s * .80, -1.22, .345), (0, PI / 2, 0), 56, 10)
+    if on and bolge != "yanon":
+        _tavan(-.56, .42, y, cr)
+        rbox((.56, .20, .03), (0, -.05, TAV + .065), cr2, .01); rbox((.50, .17, .15), (0, -.05, TAV + .155), mat("#ffe9a0", .9, 0, 0, 1.2), .035, seg=5)
+    if ar:
+        # ön koltuklar ve arka koltuk
+        _tufted(1.46, .62, .07, (0, .275, .66), se, se2, 9, 3); tube([(-.72, .25, .985), (.72, .25, .985)], .014, cr, 8, smooth=False)     # arka bölmenin önü: düğmeli deri
+        pillow((1.36, .50, .17), (0, .88, .58), se, .3, wr=.006); pillow((1.36, .66, .15), (0, 1.16, .92), se, .3, (PI / 2 - .14, 0, 0), .006, 5); [tube([(x, .90, .665), (x, .64, .655)], .005, se2, 6, smooth=False) for x in (-.34, 0, .34)]
+    if bolge in ("arka", "hep"):
+        _govde(.30, 1.95, 24, y); _tavan(.42, 1.20, y, cr)
+        for s in (-1, 1): tube([(s * .655, 1.16, TAV - .05), (s * .70, 1.32, 1.35), (s * .74, 1.44, .95)], .034, y, 14); tube([(s * .735, .36, .96), (s * .70, .34, 1.35), (s * .66, .32, TAV - .05)], .026, y, 12); _teker(s * .74, 1.20, s); ring(.375, .030, y, (s * .80, 1.20, .345), (0, PI / 2, 0), 56, 10)
+        rbox((1.44, .96, .02), (0, .78, .975), bl, .005); rbox((1.30, .22, .03), (0, 1.32, .985), bl, .01); tube([(-.64, 1.20, TAV - .07), (.64, 1.20, TAV - .07)], .012, cr, 8, smooth=False)
+        rbox((1.52, .13, .13), (0, 1.965, .41), cr, .045, seg=6); [rbox((.22, .04, .13), (s * .56, 1.90, .70), rd, .02, seg=4) for s in (-1, 1)]
+        for s in (-1, 1): X = s * (W + .002); tube([(X, .36, .42), (X, .36, .92)], .005, y2, 6, smooth=False); tube([(X, .98, .74), (X, 1.05, .95)], .005, y2, 6); rbox((.02, .15, .024), (X, .86, .84), cr, .008); rbox((.016, 1.1, .018), (X, .86, .46), cr, .006); [rbox((.006, .075, .045), (X, .31 + i * .075, .66 + q * .045), bl if (i + q) % 2 else wh, .001) for i in range(8) for q in (0, 1)]
+def taksi_koltuk():
+    """Taksinin sürücü koltuğu, yerinde (x = 0.36)."""
+    se, se2, cr = mat("#7a4a34"), mat("#5c3424"), mat("#d8dde0", .3, 0, .3)
+    for s in (1,): pillow((.52, .50, .16), (s * .36, -.02, .56), se, .35, wr=.006); pillow((.50, .66, .14), (s * .36, .24, .86), se, .35, (PI / 2 - .12, 0, 0), .006, 3); rbox((.30, .09, .15), (s * .36, .30, 1.24), se2, .04, seg=5); [tube([(s * .36 + q * .08, .29, 1.10), (s * .36 + q * .08, .30, 1.2)], .007, cr, 6, smooth=False) for q in (-1, 1)]
+def taksi_yan():
+    """Yandan görünüşte karakterlerin önünde duran kabuk: gövde, kapı çizgileri, iki yanın direkleri. Tekersiz (taksi_tekeri ayrı döner)."""
+    y, y2, cr, bl, wh, rd = mat("#f2b51e", .2), mat("#c98f12", .25), mat("#d8dde0", .3, 0, .3), mat("#22262a"), mat("#f7f2e6", .2), mat("#d8352a", .1); TAV = _T["TAV"]; X = _T["W"] + .002; _govde(-1.95, 1.95, 56, y)
+    for q in (-1.22, 1.20): lathe([(0, 0), (.37, 0), (.37, .006), (0, .006)], bl, (X - .012, q, .345), (0, PI / 2, 0), 56); ring(.375, .030, y, (X - .012, q, .345), (0, PI / 2, 0), 56, 10)
+    for q in (-.66, .36): tube([(X, q, .42), (X, q, .94)], .005, y2, 6, smooth=False)
+    tube([(X, .98, .74), (X, 1.05, .95)], .005, y2, 6); [rbox((.02, .15, .024), (X, q, .84), cr, .008) for q in (.14, .84)]; rbox((.016, 3.3, .018), (X, 0, .47), cr, .006); [rbox((.006, .075, .045), (X, -1.35 + i * .075, .655 + q * .045), bl if (i + q) % 2 else wh, .001) for i in range(37) for q in (0, 1)]
+    tube([(.74, -.80, .95), (.70, -.66, 1.35), (.655, -.52, TAV - .05)], .030, y, 14); tube([(.735, .36, .96), (.70, .34, 1.35), (.66, .32, TAV - .05)], .026, y, 12); tube([(.655, 1.16, TAV - .05), (.70, 1.32, 1.35), (.74, 1.44, .95)], .034, y, 14); tube([(.76, -.78, .965), (.765, 1.42, .965)], .012, cr, 8, smooth=False)
+    [rbox((1.56, .13, .13), (0, q, .41), cr, .045, seg=6) for q in (-1.995, 1.965)]; rbox((.22, .04, .13), (.56, 1.93, .70), rd, .02, seg=4)
+def taksi_tekeri():
+    """Dönen teker, ortası köken, yüzü -y."""
+    once = set(bpy.data.objects); _teker(0, 0, 1); R = Matrix.Rotation(-PI / 2, 4, 'Z') @ Matrix.Translation((0, 0, -.335))
+    for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = R @ o.matrix_basis
+    st, dk = mat("#d8dde0", .3, 0, .3), mat("#22262a"); [rbox((.030, .012, .055), (.128 * math.sin(a), -.064, .128 * math.cos(a)), dk, .005, (0, a, 0)) for a in [i * PI / 4 for i in range(8)]]
+    D = Matrix.Translation((0, -.10, 0)) @ Matrix.Diagonal((1, .12, 1, 1)) @ Matrix.Translation((0, .10, 0))     # yassı: kart kendi düzleminde döner, derin teker dönerken yalpalardı
+    for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = D @ o.matrix_basis
+def _tavan(y0, y1, m, cr):
+    TAV = _T["TAV"]; R = []; n = 14; d = lambda y: min(1, max(0, (y + .58) / .16)) * min(1, max(0, (1.24 - y) / .16))
+    for i in range(n + 1):
+        y = y0 + (y1 - y0) * i / n; k = math.sqrt(max(.02, 1 - (1 - d(y)) ** 2)); R.append([(.69 * math.copysign(abs(math.cos(t)) ** .55, math.cos(t)) * (.94 + .06 * k), y, TAV - .045 + (.085 if math.sin(t) > 0 else .035) * k * math.copysign(abs(math.sin(t)) ** .8, math.sin(t))) for t in [2 * PI * j / 40 for j in range(40)]])
+    loft(R, m, crease=50); [tube([(s * .692, y0, TAV - .05), (s * .692, y1, TAV - .05)], .009, cr, 8, smooth=False) for s in (-1, 1)]
+def taksi():
+    """Sarı taksi, tamamı; 3.9 m, tavanı 1.86 m, burnu -y. Köken zemin ortası. Tavan lambası yazısı (0, -0.137, 2.015), 0.44 x 0.11; plaka yazısı (0, -2.072, 0.41)."""
+    _taksi("hep"); taksi_koltuk(); direksiyon_yerinde()
+def taksi_ic():
+    """Yandan görünüşte karakterlerin arkasında kalan kabin: koltuklar, direksiyon, tavan, öbür yanın direkleri. Dış gövde yok: gövde yalnız taksi_yan'da, yoksa araba kayarken burun çift görünür."""
+    once = set(bpy.data.objects); taksi(); bpy.context.view_layer.update()
+    for o in [o for o in bpy.data.objects if o not in once and o.type == "MESH"]:
+        P = [o.matrix_world @ V(c) for c in o.bound_box]; x0, x1, y0, y1, z0, z1 = (f(p[i] for p in P) for i in range(3) for f in (min, max))
+        if z0 < .45 or z1 < .52 or y1 < -.84 or y0 > 1.45 or (z1 < .95 and (x0 > .8 or x1 < -.8)): o.data.clear_geometry()     # nesne kalır, içi boşalır (gercek.py listeyi tutar)
+def taksi_on():
+    """Taksinin ön yarısı (burun, ön cam çerçevesi, torpido, ön tavan): karakterlerin önünde durur."""
+    _taksi("on")
+def taksi_arka():
+    """Taksinin arka yarısı ve koltuklar: karakterlerin arkasında kalır."""
+    _taksi("arka")
+def direksiyon_yerinde():
+    once = set(bpy.data.objects); direksiyon(); R = Matrix.Translation((.36, -.36, 1.06)) @ Matrix.Rotation(-.45, 4, 'X')
+    for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = R @ o.matrix_basis
+def direksiyon():
+    """Direksiyon simidi, ortası köken, yüzü -y, 0.40 m; iki kollu."""
+    dk, cr, y = mat("#22262a"), mat("#d8dde0", .3, 0, .3), mat("#f2b51e", .2); ring(.19, .0155, dk, (0, 0, 0), (PI / 2, 0, 0), 64, 12); lathe([(0, -.02), (.05, -.02), (.055, .0), (.045, .016), (0, .020)], dk, (0, 0, 0), (PI / 2, 0, 0), 36); lathe([(0, .020), (.026, .020), (.026, .024), (0, .026)], y, (0, 0, 0), (PI / 2, 0, 0), 28); [tube([(s * .04, 0, -.005), (s * .11, 0, -.02), (s * .182, 0, -.03)], .011, cr, 8) for s in (-1, 1)]; tube([(0, 0, -.04), (0, 0, -.18)], .011, cr, 8, smooth=False)
+def taksimetre():
+    """Taksimetre 0.24 x 0.15, ekranı -y (yüz y = -0.046, ortası (0, 0.012), 0.19 x 0.075); köken dibi değil ortası. Bayrağı inik."""
+    dk, cr, r, sc = mat("#2f3338"), mat("#d8dde0", .3, 0, .3), mat("#d8352a", .35), mat("#101a14"); rbox((.24, .08, .15), (0, 0, 0), dk, .018, seg=5); rbox((.20, .008, .082), (0, -.040, .012), sc, .004); tube([(-.104, -.043, -.032), (.104, -.043, -.032), (.104, -.043, .056), (-.104, -.043, .056)], .0035, cr, 6, closed=True, smooth=False); [lathe([(0, 0), (.009, 0), (.009, .008), (0, .009)], (r, cr, cr, cr)[i], (-.06 + i * .04, -.040, -.052), (PI / 2, 0, 0), 16) for i in range(4)]; tube([(.115, 0, .05), (.150, 0, .05), (.150, 0, -.05)], .007, cr, 8, smooth=False); rbox((.05, .012, .04), (.150, 0, -.062), r, .006); rbox((.06, .05, .05), (0, .01, -.095), dk, .01)
+def cadde():
+    """Cadde parçası: önde 12.6 x 3.6 m asfalt (üstü y = 0), arkada bordür ve 2.4 m kaldırım (üstü 0.12). Köken kaldırım kenarının altı; yol -y yönünde."""
+    a, k, k2, l, g, m = mat("#4a4c50"), mat("#b8b0a2"), mat("#a39a8b"), mat("#f3eee2"), mat("#5c4c40"), mat("#3a3a40"); rnd = random.Random(44); rbox((12.6, 8.2, .1), (0, -4.1, -.05), a, 0)
+    for i in range(7): rbox((1.1, .11, .004), (-5.4 + i * 1.8, -2.15, .001), l, 0)
+    for i in range(13): rbox((.96, .18, .20), (-5.85 + i * .97, .09, .02), k, .025, seg=4)
+    for i in range(22):
+        for j in range(4): rbox((.56, .54, .06), (-6.05 + i * .575, .46 + j * .555, .09 - rnd.uniform(0, .004)), k2 if (i + j) % 2 else k, .008, seg=2)
+    rbox((12.6, 2.4, .05), (0, 1.3, .055), g, 0); lathe([(0, 0), (.30, 0), (.30, .006), (0, .006)], m, (2.2, -1.05, 0), seg=48); [rbox((.42, .022, .003), (2.2, -1.05 + q * .06, .007), mat("#2f3338"), .001) for q in range(-3, 4)]
+    for i in range(6): x = rnd.uniform(-5, 5); tube([(x + q * .5, -rnd.uniform(.8, 1.0) - i * .45 + .08 * math.sin(q * 3 + i), .001) for q in range(-2, 3)], .004, g, 4)

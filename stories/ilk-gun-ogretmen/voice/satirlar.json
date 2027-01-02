@@ -1,0 +1,82 @@
+[
+ {
+  "id": "L01",
+  "kim": "anlatici",
+  "text": "Atakan sınavda kopya kâğıdı dağıtıyor."
+ },
+ {
+  "id": "L02",
+  "kim": "anlatici",
+  "text": "Hem de kendi eliyle."
+ },
+ {
+  "id": "L03",
+  "kim": "anlatici",
+  "text": "Atakan'ın öğretmenlikte ilk günü."
+ },
+ {
+  "id": "L04",
+  "kim": "anlatici",
+  "text": "Sınavda kimse kâğıda bakmadı."
+ },
+ {
+  "id": "L05",
+  "kim": "anlatici",
+  "text": "Bak şimdi."
+ },
+ {
+  "id": "L06",
+  "kim": "anlatici",
+  "text": "Kitabı o kâğıda sığdırmak için bütün gece özet çıkarmışlar."
+ },
+ {
+  "id": "L07",
+  "kim": "anlatici",
+  "text": "Yani hepsi çalışmış."
+ },
+ {
+  "id": "L08",
+  "kim": "anlatici",
+  "text": "Sonra müfettiş geldi."
+ },
+ {
+  "id": "L09",
+  "kim": "anlatici",
+  "text": "Ferhat'ın kolundan bir kâğıt düştü."
+ },
+ {
+  "id": "F01",
+  "kim": "ferhat",
+  "text": "Bu çocuk bir haftaya kovulur!"
+ },
+ {
+  "id": "F02",
+  "kim": "ferhat",
+  "text": "Hepsi yüz alacak,"
+ },
+ {
+  "id": "F03",
+  "kim": "ferhat",
+  "text": "rezil olacaksın!"
+ },
+ {
+  "id": "F04",
+  "kim": "ferhat",
+  "text": "Atakan... kopya serbestti, değil mi?"
+ },
+ {
+  "id": "A01",
+  "kim": "atakan",
+  "text": "Yarın sınav var."
+ },
+ {
+  "id": "A02",
+  "kim": "atakan",
+  "text": "Kopya serbest. Ama kâğıt bu kadar."
+ },
+ {
+  "id": "M01",
+  "kim": "mufettis",
+  "text": "Hocam, yedi kere sekiz?"
+ }
+]

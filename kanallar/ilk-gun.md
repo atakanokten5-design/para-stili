@@ -38,6 +38,9 @@ para-stili filmine çevirirken:
 | ferhat | Kıdemli Ferhat | kalın `moustache`, `brows: 'sly'`, biraz geniş gövde (`bodyW`), mesleğin kıyafeti | xtPlXcRNvdlUVw2QsITM (kendinden emin, komik) |
 | garson | Garson | ince, siyah yelek (`GARSON` in `stories/ilk-gun-asci/shots/_ortak.js`) | BYEWHFyDLw2N4T4XAVh8 (Mert, doğal) |
 | hasan | Hasan amca (yaşlı müşteri) | kel, gözlük, ince kır bıyık, kahverengi hırka, kasket (`amca` in `stories/ilk-gun-berber/berber.cpp`) | V6jwrhELTameIoMZ1qOx (Dede Hasan, tatlı) |
+| nermin | Nermin teyze, telefondaki müşteri (4. bölüm) | topuz, çiçekli elbise | 2w5twzryiFg9VNnXphRP (Deniz) |
+| mufettis | Müfettiş (5. bölüm) | | uvU9jrgGLWNPeNA4NgNT (İrem) |
+| elif | Elif, Ferhat'ın kızı, bebekli anne (6. bölüm) | kahküllü küt saç, yeşil mont | yLicw52DLpAN2Snhr13z (Bade) |
 
 Diğer karakterler (müşteri, patron…) gerekirse `creative_list_voices` (languages `tr`) ile seç ve bu tabloya ekleyip commit'le,
 böylece sonraki bölümlerde aynı ses kullanılır.

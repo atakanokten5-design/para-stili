@@ -177,6 +177,20 @@ def fx(c):
         while q < t + max(d, .5): n = int(.07 * SR); put(sfx, q, band(rng.normal(0, 1, n), 500, 3200) * np.exp(-np.arange(n) / SR * 55) * rng.uniform(.1, .17)); q += rng.uniform(.13, .24)
     elif k == 'deniz':     # kıyıya vuran dalga: yavaş kabarıp çekilen hışırtı (d saniye)
         n = int(max(d, 1.) * SR); tt = np.arange(n) / SR; put(sfx, t, band(rng.normal(0, 1, n), 250, 2600) * np.sin(np.pi * tt / tt[-1]) ** 1.5 * .035)
+    elif k == 'bagir':     # telefondan gelen bağırma: sözsüz, hece hece inip çıkan ince ses (telefon bandı), d saniye
+        n = int(max(d, .3) * SR); tt = np.arange(n) / SR; r2 = np.random.default_rng(int(t * 97) + 5); f = np.zeros(n); g = np.zeros(n); i = 0
+        while i < n: h = int(r2.uniform(.09, .19) * SR); j = min(n, i + h); u = np.linspace(0, 1, j - i); f[i:j] = r2.uniform(330, 520) * (1 + r2.uniform(-.2, .25) * u); g[i:j] = np.sin(np.pi * u) ** .5; i = j + int(.018 * SR)
+        x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .5 + np.sin(4 * np.pi * np.cumsum(f) / SR) * .5; put(sfx, t, band(x * g, 700, 2600) * np.minimum(1, (n / SR - tt) / .08).clip(0, 1) * .075 * c.get('g', 1))
+    elif k == 'zil':       # telefon zili: iki tonlu çan, 0.42 sn
+        n = int(.42 * SR); tt = np.arange(n) / SR; x = (np.sin(2 * np.pi * 1180 * tt) + np.sin(2 * np.pi * 1480 * tt) + .4 * np.sin(2 * np.pi * 2960 * tt)) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 22 * tt))); put(sfx, t, band(x, 400, 6000) * np.minimum(1, np.minimum(tt / .01, (.42 - tt) / .05)).clip(0, 1) * .085)
+    elif k == 'sulama':     # su dökülmesi: küçük damla tıkları, d saniye
+        for j in range(int(max(1, d * 13))): q = int(.05 * SR); u = np.arange(q) / SR; f0 = rng.uniform(900, 1900); put(sfx, t + j / 13 + rng.uniform(0, .03), np.sin(2 * np.pi * (f0 * u + 5000 * u * u)) * np.exp(-u * 75) * .05)
+    elif k == 'korna':     # iki tonlu korna, d saniye
+        n = int(max(d, .2) * SR); tt = np.arange(n) / SR; x = sum(((tt * f) % 1 * 2 - 1) for f in (392, 494, 395)); put(sfx, t, band(x, 250, 3200) * np.minimum(1, np.minimum(tt / .015, (n / SR - tt) / .05)).clip(0, 1) * .07 * c.get('g', 1))
+    elif k == 'aglama':    # bebek ağlaması: inip çıkan ince ses, d saniye
+        n = int(max(d, .4) * SR); tt = np.arange(n) / SR; u = (tt % .62) / .62; f = 430 + 210 * np.sin(np.pi * np.clip(u * 1.15, 0, 1)) ** .7 + 14 * np.sin(2 * np.pi * 26 * tt); ph = 2 * np.pi * np.cumsum(f) / SR; x = sum(np.sin(ph * h) * g for h, g in ((1, 1), (2, .7), (3, .5), (4, .25), (5, .15))) * np.sin(np.pi * np.clip(u * 1.12, 0, 1)) ** .5; put(sfx, t, band(x, 350, 4200) * np.minimum(1, (n / SR - tt) / .06).clip(0, 1) * .055 * c.get('g', 1))
+    elif k == 'motor':     # taksi motoru: alçak uğultu, d saniye, ortada yükselir
+        n = int(max(d, .5) * SR); tt = np.arange(n) / SR; f = 58 + 16 * np.sin(np.pi * tt / (n / SR)); ph = 2 * np.pi * np.cumsum(f) / SR; x = sum(np.sin(ph * h) * g for h, g in ((1, 1), (2, .6), (3, .35), (4, .2))) * (.8 + .2 * np.sin(ph / 2)); put(sfx, t, x * np.minimum(1, np.minimum(tt / .3, (n / SR - tt) / .3)).clip(0, 1) * .05 * c.get('g', 1))
     elif k == 'davul': put(sfx, t, boom(.7, 90, 45, .7)); put(sfx, t + .02, click(20, 150, 2000, .3))
     elif k == 'gulus':     # a short crowd laugh
         n = int(1.4 * SR); tt = np.arange(n) / SR; x = np.zeros(n)

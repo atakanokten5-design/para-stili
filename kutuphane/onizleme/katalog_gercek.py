@@ -7,7 +7,7 @@ for n in (sys.argv[1:] or ADLAR):
     for o in C.objects:
         for c in o.bound_box: p = o.matrix_world @ V(c); lo = V(map(min, lo, p)); hi = V(map(max, hi, p))
     if n == "kisla": lo, hi = V((-2.2, -1.4, 0)), V((5, 0, 7))
-    if n in ("zemin_tas", "zemin_tahta", "cimen"): lo, hi = V((-1.4, -1, 0)), V((1.4, .5, .3))
+    if n in ("zemin_tas", "zemin_tahta", "cimen", "zemin_hali"): lo, hi = V((-1.4, -1, 0)), V((1.4, .5, .3))
     c = (lo + hi) / 2; d = max(hi.x - lo.x, hi.z - lo.z, (hi.y - lo.y)); 
     fl = bpy.data.objects.new("z", bpy.data.meshes.new("z")); fl.data.from_pydata([(-99, -99, 0), (99, -99, 0), (99, 99, 0), (-99, 99, 0)], [], [(0, 1, 2, 3)]); fl.data.materials.append(special("duvarboya", "#b0a89c")); fl.location.z = lo.z - .002 * d; n in ("zemin_tas",) or bpy.context.scene.collection.objects.link(fl)
     s = motor(420, 460, 64); w = bpy.data.worlds.new("w"); s.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.55, .65, .8, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .55
