@@ -30,6 +30,7 @@ içindedir (bütün dallarda var); adı geçen skill'in `SKILL.md` dosyasını o
    izlenmesi herkese açık listede yok): konu için kanıttır, süre ve tempo için değil. Yapı ve merak unsuru
    alınır; espri, cümle, karakter ve başlık kopyalanmaz. Okunamazsa atla. Yeni, uygun bir kanal bulursan `analiz/kanallar.json`'a ekle
    (başkasının çizgi film karakterini kullanan kanalları ekleme).
+   Sonra `analiz/taktikler.md`'yi oku: benzer kanalların işe yarayan taktikleri (T1–T10). Her bölüm en fazla iki yeni taktik dener.
 3. **Konu.** Serinin kendi kuralıyla (WebSearch, yorumlar ya da `kuyruk.json`) 3 aday çıkar; 1 ve 2'deki bulgulara en iyi uyanı seç.
    Çizgi Evren filminde `kuyruk.json`'daki `fikir` durumundaki filmleri analize göre sırala (en güçlüsü başa), sonra ilkini al.
    İlk Gün'de meslek görevdeki sırayla gelir (önce yorumlar); analiz Atakan'ın tuhaf hareketini ve kancayı belirler.
@@ -47,7 +48,8 @@ içindedir (bütün dallarda var); adı geçen skill'in `SKILL.md` dosyasını o
    iyisini seç; diğer serilerin başlık kalıbı sabittir. `title.py` uzunluk için, `caption.py` ilk 125 karakteri görmek için. Açıklamada
    insanın arayacağı bir ifade doğal geçsin. Kullanıcının açıklama kuralı değişmez.
 7. **Kayıt.** `stories/<ad>/analiz.md` (en fazla 15 satır): seçilen konu ve neden, elenen adaylar, seçilen kanca ile kalıbı, 3–11. sn'de
-   ne oluyor, niş bulgusu, bu bölümle denenen tek şey. Film klasörüyle birlikte commit'lenir.
+   ne oluyor, niş bulgusu, denenen taktiklerin numarası; aynı satır `taktikler.md` tablosuna da yazılır, sonuç
+   48 saat sonra doldurulur. Film klasörüyle birlikte commit'lenir.
 8. **Rapor.** Normal rapora 2 satır ekle: "Analizden ne aldım" ve "Bu bölümde ne deniyorum".
 
 Kullanılmayanlar: `yt-edit`, `yt-chapters`, `yt-shorts`, `ig-repurpose` uzun ya da çekilmiş video içindir; `ig-carousel`, `ig-story`, `ig-dm`,
