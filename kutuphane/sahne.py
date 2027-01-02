@@ -46,7 +46,8 @@ def yumusat(GR, K_, gx, gy, s=6):
     from mathutils import Matrix as M_; a = np.array(GR, np.float64); p = np.stack([a[:, 0], -a[:, 2], a[:, 1]], 1); e = np.array(K_.translation); f = -np.array(K_.to_3x3())[:, 2]; v = p - e; z = v @ f; q = (1 / z).reshape(gy, gx); k = np.exp(-.5 * (np.arange(-3 * s, 3 * s + 1) / s) ** 2); k /= k.sum(); w = 3 * s
     for ax in (0, 1): d = np.pad(q, [(w, w) if i == ax else (0, 0) for i in (0, 1)], mode="reflect", reflect_type="odd"); q = np.apply_along_axis(lambda r: np.convolve(r, k, "valid"), ax, d)
     q = np.maximum(q, 1 / 60.).reshape(-1); n = e + v / z[:, None] / q[:, None]; return [(x, zz, -y) for x, y, zz in n.tolist()]
-BV = {}; DUZLEM = {"taksi_on": (0, 0, 1.97), "taksi_yan": (.92, 0, 0), "taksi_tekeri": (0, 0, .10)}     # kartın düzlemi, eşyanın kendi ekseninde (m)
+BV = {}; DUZLEM = {"taksi_on": (0, 0, 1.97), "taksi_yan": (.825, 0, 0), "taksi_tekeri": (0, 0, 0)}     # kartın düzlemi, eşyanın kendi ekseninde (m)
+ARABA = ("taksi_arka", "taksi_kabin", "taksi_koltuk", "bebek_koltugu")
 ONDE = ("onluk", "cagri_masasi", "mudur_masasi", "okul_sirasi", "ogretmen_masasi", "taksi_on")     # karakterin önünde duran büyük eşya: gölgesini atar, kendi ışığını keser
 def bvh(me):
     from mathutils.bvhtree import BVHTree
@@ -94,14 +95,15 @@ def cek(ad):
     K_ = CV @ mm(J["kamera"]); kd = bpy.data.cameras.new("k"); kd.sensor_fit = "VERTICAL"; kd.angle_y = math.radians(J["fov"] + PAY); kd.clip_end = 2000 if DEN else 400; kd.clip_start = .05; kam = bpy.data.objects.new("k", kd); kam.matrix_world = K_; s.collection.objects.link(kam); s.camera = kam; kd.dof.use_dof = True; kd.dof.focus_distance = (-K_.translation.y + .1 if -K_.translation.y > 1.3 or not J["kisiler"] else max(.4, -K_.translation.y - J["kisiler"][0]["yer"][2] + .1)) if J["kisiler"] or not J["elde"] else abs(-K_.translation.y - J["elde"][0][0]["M"][14]); kd.dof.aperture_fstop = 1.6
     tk('kuruldu')
     # derinlik ızgarası (gölge bedenleri ve eldeki eşyalar yokken)
-    bpy.context.view_layer.update(); gx, gy = 181, 321; ty = math.tan(kd.angle_y / 2); tx = ty * W / H; R3 = K_.to_3x3(); eye = K_.translation; GR = []; T_ = []
+    bpy.context.view_layer.update(); gx, gy = 181, 321; ty = math.tan(kd.angle_y / 2); tx = ty * W / H; R3 = K_.to_3x3(); eye = K_.translation; GR = []; T_ = []; AYRI = KAB and gece     # gece araba içi: araba ön katman, gök ve sokak arka katman; akan şehir ışıkları ikisinin arasında
     for d, o in KO:
+        if AYRI and d.get("esya") not in ARABA: continue
         if d.get("esya") in ("agac", "cimen", "kenar_tasi"): continue
         q = [x for x in o.instance_collection.objects if x.type == "MESH"][-1 if not d.get("esya", "").startswith(("kedi_", "domuz_")) else 0] if o.type == "EMPTY" else o; T_.append((bvh(q.data), o.matrix_world.copy(), o.matrix_world.inverted()))
     for j in range(gy):
         for i in range(gx):
-            d = (R3 @ V(((2 * i / (gx - 1) - 1) * tx, (1 - 2 * j / (gy - 1)) * ty, -1))).normalized(); en, yer = 60., eye + d * 60
-            if d.z < -1e-4 and (zd := -eye.z / d.z) < en: en, yer = zd, eye + d * zd
+            d = (R3 @ V(((2 * i / (gx - 1) - 1) * tx, (1 - 2 * j / (gy - 1)) * ty, -1))).normalized(); en, yer = (5.5, eye + d * 5.5) if AYRI else (60., eye + d * 60)
+            if not AYRI and d.z < -1e-4 and (zd := -eye.z / d.z) < en: en, yer = zd, eye + d * zd
             for b_, m_, mi in T_:
                 h = b_.ray_cast(mi @ eye, mi.to_3x3() @ d)[0]
                 if h and (l := ((w_ := m_ @ h) - eye).length) < en: en, yer = l, w_
@@ -117,17 +119,23 @@ def cek(ad):
     if KAB:     # arabada oturanlar: koltuğa düşen gölge için alçak gövde ve baş
         for k in J["kisiler"]:
             b_ = k["ad"].startswith("max"); PARTS.clear(); at = pt((k["yer"][0], 0, k["yer"][2])); G["ball"](.085 if b_ else .14, at + V((0, 0, .98 if b_ else .93)), special("kumas", "#6a7a70"), (1, .5, 1.1 if b_ else 1.4)); G["ball"](.15 if b_ else .22, at + V((0, 0, 1.17 if b_ else 1.43)), special("duvarboya", "#e8e2d8"), (1, .5, 1)); [gizle(o) for o in PARTS]; OTURAN += PARTS; PARTS.clear()
-    for k in [] if KAB else J["kisiler"]:
+    for k in [] if KAB else [k for k in J["kisiler"] if "taksi_yan" not in EE or k["yer"][1] >= 0]:     # geçen arabadakilerin yola düşen ayak gölgesi olmasın
+       
         for o in golge_kisi(k, s):
             ayna and setattr(o, "visible_glossy", False)     # gölge bedeni aynada görünmesin
             if k["yer"][1] < 0: OTURAN.append(o)
-    s.render.film_transparent = False; f = P / f"{ad}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); yaz(f"{ad}.bin", Image.open(f), GR, gx, gy); t1 = time.time(); DEN and not (HIZLI and os.environ.get("DENIZSIZ")) and dalgalar(ad, s, DEN, DO, GR, gx, gy, eye)
+    s.render.film_transparent = False; f = P / f"{ad}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); im_ = Image.open(f); (P / f"{ad}_u.bin").unlink(missing_ok=True)
+    if AYRI:
+        uz = [o for d, o in KO if d.get("esya") not in ARABA]; [setattr(o, "visible_camera", False) for o in uz]; s.render.film_transparent = True; s.cycles.samples = 32; s.cycles.use_denoising = False; fm = P / f"{ad}_m.png"; s.render.filepath = str(fm); bpy.ops.render.render(write_still=True); s.cycles.use_denoising = True
+        yaz(f"{ad}_u.bin", im_, [motora(K_ @ V(((2 * a - 1) * tx * 60, (2 * b - 1) * ty * 60, -60))) for b in (1, 0) for a in (0, 1)], 2, 2); im_ = im_.convert("RGB"); im_.putalpha(Image.open(fm).convert("RGBA").getchannel("A"))
+    yaz(f"{ad}.bin", im_, GR, gx, gy); t1 = time.time(); DEN and not (HIZLI and os.environ.get("DENIZSIZ")) and dalgalar(ad, s, DEN, DO, GR, gx, gy, eye)
     # eldeki eşyalar tek tek, aynı ışıkta
     hep = [o for o in s.collection.objects if o.type in ("MESH", "EMPTY")]; [gizle(o) for o in hep]; s.render.film_transparent = True; iv = K_.inverted(); s.cycles.samples = SPP * 2
     for o in OTURAN: o.hide_render = True     # oturanın gölge bedeni üstündeki önlüğün yakasını karartmasın
     def kutu(o):
         P_ = [o.matrix_world @ ((q.matrix_world if o.type == "EMPTY" else Matrix()) @ V(c)) for q in (o.instance_collection.objects if o.type == "EMPTY" else [o]) for c in q.bound_box]; return [(min(p[i] for p in P_), max(p[i] for p in P_)) for i in range(3)]
     KT = [[kutu(o) for o in L] for L in EL]; ONL = [e[0].get("esya") in ONDE for e in J["elde"]]; deg = lambda a, b: all(x[0] < y[1] and y[0] < x[1] for x, y in zip(a, b))
+    YANZ = 0
     for n, L in enumerate(EL):
         for m_, M2 in enumerate(EL):      # aynı yerde duran öbür duruşlar (açık/kapalı makas, dönen baş) ışığı kesmesin
             es_ = lambda q: (J["elde"][q][0].get("esya"), J["elde"][q][0]["M"]); ic = m_ != n and DAL[m_] or m_ != n and es_(n) == es_(m_) or m_ != n and not ONL[n] and not ONL[m_] and any(deg(a, b) for a in KT[m_] for b in KT[n])
@@ -143,6 +151,8 @@ def cek(ad):
         if u1 - u0 < .01 or v1 - v0 < .01: u0, u1, v0, v1 = .4, .6, .4, .6
         [gizle(o, True) for o in L]; s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = u0, u1, v0, v1; buyuk = (u1 - u0) * (v1 - v0) * KAT ** 2 > .18; s.cycles.samples = SPP if buyuk else SPP * 2; s.render.resolution_percentage = 100 if HIZLI or buyuk else 140; f = P / f"{ad}_e{n}.png"; s.render.filepath = str(f); bpy.ops.render.render(write_still=True); [gizle(o) for o in L]; im = Image.open(f)
         pw, ph = round(s.render.resolution_x * s.render.resolution_percentage / 100), round(s.render.resolution_y * s.render.resolution_percentage / 100); a0, b0 = int(u0 * pw) / pw, int(v0 * ph) / ph; a1, b1 = a0 + im.width / pw, b0 + im.height / ph; z = -(iv @ (CV @ (mm(J["elde"][n][0]["M"]) @ V(DUZLEM.get(J["elde"][n][0].get("esya"), (0, 0, 0))).to_4d())).to_3d()).z
+        if J["elde"][n][0].get("esya") == "taksi_tekeri" and YANZ: z = YANZ - .045     # teker kartı gövde kartının hemen önünde, ona paralel: gövdeyi kesmez, çamurluktan kaymaz
+        if J["elde"][n][0].get("esya") == "taksi_yan": YANZ = z
         if DAL[n] or J["elde"][n][0].get("esya", "").startswith(("kedi_", "domuz_")): z = max(.5, min(-p.z for p in pts) - .1)     # dalganın eteği, hayvanın öndeki patisi zemine gömülmesin: kart en öndeki noktada durur
         yaz(f"{ad}_e{n}.bin", im, [motora(K_ @ V(((2 * a - 1) * tx * KAT * z, (2 * b - 1) * ty * KAT * z, -z))) for b in (b1, b0) for a in (a0, a1)], 2, 2)
     s.render.use_border = s.render.use_crop_to_border = False; s.render.resolution_percentage = 100; s.render.resolution_x, s.render.resolution_y = W, H; print("PLAKA", ad, "plan", round(t1 - t0), "sn, toplam", round(time.time() - t0), "sn", flush=True)

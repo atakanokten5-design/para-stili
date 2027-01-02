@@ -1179,15 +1179,51 @@ def sinif_dolabi():
 # Taksi 3.9 m, burnu -y (kameraya). Parçalar bölge bölge kurulur ki karakterler aralarına girsin: on = ön yarı kabuk, torpido, ön cam direkleri, tavan; arka = koltuklar, arka yarı.
 # Yandan görünüşte (taksi_yan_*): yakin = kameraya bakan yan, uzak = iç ve öbür yan; burnu -x yönünde.
 _T = dict(W=.84, B=.97, Y0=-1.95, Y1=1.95, TAV=1.86)
+def _en(y): return _T["W"] * (1 - .16 * max(0, abs(y) / 1.95 - .72) ** 1.5 / .28 ** 1.5)     # gövdenin y'deki yarı eni
+def _ust(y): return .965 - .115 * max(0, (-.79 - y) / 1.16) ** 1.7 - .055 * max(0, (y - 1.2) / .75) ** 1.8     # omuz hattı: kaput, kapılar ve bagaj tek eğri, basamak yok
+def _alt(y): return .30 + .12 * max(0, abs(y) / 1.95 - .8) ** 1.5 / .2 ** 1.5
+def _yuz(x, y): zt, zb = _ust(y), _alt(y); return (zt + zb) / 2 + (zt - zb) / 2 * max(0, 1 - min(1, abs(x) / _en(y)) ** (2 / .34)) ** .17     # gövdenin üst yüzü
+def _yanx(y, z):
+    """Gövdenin yan yüzü; çamurluk üstünde gövde kesiti kısaldığı için daha dolgundur."""
+    f = lambda zt, zb: _en(y) * max(0, 1 - min(1, abs(2 * z - zt - zb) / (zt - zb)) ** (2 / .34)) ** .17
+    return max(f(_ust(y), _alt(y)), *(f(_ust(y), .335 + math.sqrt(CAM_R ** 2 - (y - q) ** 2)) for q in TEKER_Y if abs(y - q) < CAM_R), 0)
+TEKER_Y = (-1.22, 1.20); CAM_R = .405
+def _hatlar(s, y0, y1, arka=True):
+    """Bir yanın bütün çizgileri, gövde eğrisinin üstünde: omuz kromu, kapı altı kromu, çamurluk çıtaları, kapı aralıkları, kulplar, dama şeridi. y0..y1 arası çizilir; önden ve yandan modeller aynı hatları kullanır."""
+    cr, bl, wh, y2 = mat("#d8dde0", .3, 0, .3), mat("#22262a"), mat("#f7f2e6", .2), mat("#c98f12", .25)
+    def hat(a, b, zf, r, m):      # gövde yüzünü izleyen çıta
+        a, b = max(a, y0), min(b, y1)
+        if b - a > .03: n = max(3, int((b - a) / .06)); tube([(s * (_yanx(q, zf(q)) + r * .35), q, zf(q)) for q in [a + (b - a) * i / n for i in range(n + 1)]], r, m, 8)
+    hat(-1.86, 1.86, lambda q: _ust(q) - .105, .008, cr); zk = lambda q: .455
+    for a, b in ((-1.80, TEKER_Y[0] - CAM_R - .03), (TEKER_Y[0] + CAM_R + .03, TEKER_Y[1] - CAM_R - .03), (TEKER_Y[1] + CAM_R + .03, 1.80)): hat(a, b, zk, .008, cr)
+    for q in TEKER_Y:
+        if y0 <= q <= y1: tube([(s * (_yanx(q + .41 * math.cos(a), max(.345, .335 + .41 * math.sin(a))) + .003), q + .41 * math.cos(a), .335 + .41 * math.sin(a)) for a in [.06 + (PI - .12) * i / 24 for i in range(25)]], .012, cr, 10)
+    def aralik(P):      # kapı aralığı
+        if all(y0 <= q <= y1 for q, _ in P): tube([(s * (_yanx(q, z) + .0015), q, z) for q, z in P], .0038, bl, 6)
+    aralik([(-.66, .36 + i * .058) for i in range(11)]); aralik([(.36, .36 + i * .058) for i in range(11)]); aralik([(.745, .36), (.745, .46), (.745, .56), (.765, .66), (.83, .745), (.93, .79), (1.02, .83), (1.05, .89), (1.055, .94)])
+    for q in (.16, .84):
+        if y0 <= q <= y1: rbox((.016, .11, .036), (s * (_yanx(q, .80) - .002), q, .795), y2, .012); rbox((.022, .15, .022), (s * (_yanx(q, .80) + .008), q, .812), cr, .009)
+    for i in range(20):
+        q = -.755 + i * .075
+        if y0 <= q <= y1 and q < .71: [rbox((.006, .075, .045), (s * (_yanx(q, .64) + .001), q, .615 + k * .045), bl if (i + k) % 2 else wh, .001) for k in (0, 1)]
+def _camurluk(s, q):
+    """Kesik çamurluk boşluğunun davlumbazı ve karanlık dibi."""
+    bl = mat("#22262a"); A = [.03 + (PI - .06) * i / 32 for i in range(33)]; r0 = .402; xo = lambda a: min(_en(q + r0 * math.cos(a)) - .012, .825)
+    loft([[(s * .40, q + r0 * math.cos(a), .335 + r0 * math.sin(a)), (s * xo(a), q + r0 * math.cos(a), .335 + r0 * math.sin(a)), (s * xo(a), q + (r0 + .012) * math.cos(a), .335 + (r0 + .012) * math.sin(a)), (s * .40, q + (r0 + .012) * math.cos(a), .335 + (r0 + .012) * math.sin(a))] for a in A], bl, crease=60)
+    prism([(-.41 * math.cos(a), .41 * math.sin(a)) for a in A], .01, bl, (s * .40, q, .335), (0, 0, PI / 2)); rbox((.012, .98, .46), (s * .385, q, .60), bl, .003); [rbox((.20, .05, .03), (s * .50, q + e * .43, .335), bl, .012) for e in (-1, 1)]
 def _govde(y0, y1, n, m, kabin=None):
     """Alt gövde: y boyunca yuvarlatılmış kesitler. kabin "tekne": kabinin üstü açık, içi zemine kadar oyuk; "yan": kabinde yalnız +x kapısı kalır."""
     def kes(y, ic=False):
-        a = abs(y) / 1.95; w = _T["W"] * (1 - .16 * max(0, a - .72) ** 1.5 / .28 ** 1.5); zt = (.90 - .05 * max(0, (-y - .9) / 1.05) ** 2 if y < -.72 else _T["B"] if y < 1.1 else .97 - .05 * ((y - 1.1) / .85) ** 2); zb = .30 + .12 * max(0, a - .8) ** 1.5 / .2 ** 1.5
+        w, zt, zb = _en(y), _ust(y), _alt(y)
+        zb = max([zb] + [.335 + math.sqrt(CAM_R ** 2 - (y - q) ** 2) for q in TEKER_Y if abs(y - q) < CAM_R and (q < 0 or kabin == "yan")])     # çamurluk boşluğu: gövde gerçekten kesik
         P = []
         for i in range(48):
-            t = 2 * PI * i / 48; c, s = math.cos(t), math.sin(t); e = .34; x = w * math.copysign(abs(c) ** e, c); z = (zt + zb) / 2 + (zt - zb) / 2 * math.copysign(abs(s) ** e, s); P.append((max(x, .72), y, z) if ic and kabin == "yan" else (x, y, .39) if ic and s > 0 and abs(x) < .74 else (x, y, z))
+            t = 2 * PI * i / 48; c, s = math.cos(t), math.sin(t); e = .34; x = w * math.copysign(abs(c) ** e, c); z = (zt + zb) / 2 + (zt - zb) / 2 * math.copysign(abs(s) ** e, s); P.append((max(x, .72), y, z if x > .72 else max(z, zb + .07)) if ic and kabin == "yan" else (x, y, .39) if ic and s > 0 and abs(x) < .74 else (x, y, z))
         return P
-    ys = [y0 + (y1 - y0) * i / n for i in range(n + 1)]; K0, K1 = -.79, 1.29
+    ys = [y0 + (y1 - y0) * i / n for i in range(n + 1)]; K0, K1 = (-.84, 1.46) if kabin == "yan" else (-.79, 1.29)
+    ys = [y for y in sorted([y for y in ys if all(abs(abs(y - q) - .405) > .02 and abs(y - q) > .42 or abs(y - q) < 0 for q in (-1.22, 1.20))] + [q + .405 * math.sin(PI / 2 * i / 22) * .9999 for q in (-1.22, 1.20) for i in range(-22, 23)] + [q + e * .4065 for q in (-1.22, 1.20) for e in (-1, 1)]) if y0 <= y <= y1]
+    if ys[0] > y0: ys.insert(0, y0)
+    if ys[-1] < y1: ys.append(y1)
     if not kabin: loft([kes(y) for y in ys], m, crease=32); return
     loft([kes(y) for y in ys if y < K0 - .01] + ([kes(K0)] if y0 < K0 - .01 else []) + [kes(y, True) for y in [max(y0, K0)] + [y for y in ys if K0 + .01 < y < K1 - .01] + [min(y1, K1)]] + ([kes(K1)] + [kes(y) for y in ys if y > K1 + .01] if y1 > K1 + .01 else []), m, crease=32)
 def _teker(x, y, s):
@@ -1202,10 +1238,11 @@ def _taksi(bolge):
         rbox((.80, .05, .17), (0, -1.935, .70), dk, .03, seg=4); [rbox((.76, .018, .010), (0, -1.963, .64 + i * .030), cr, .004) for i in range(5)]; tube([(-.405, -1.958, .61), (.405, -1.958, .61), (.415, -1.958, .79), (-.415, -1.958, .79)], .010, cr, 8, closed=True, smooth=False)
         for s in (-1, 1):
             lathe([(0, 0), (.118, 0), (.128, .012), (.122, .035), (.108, .035), (.104, .012), (0, .012)], cr, (s * .555, -1.935, .70), (PI / 2, 0, s * .06), 44); lathe([(0, .060), (.05, .054), (.085, .040), (.104, .016), (0, .016)], mat("#fff1b8", .9, 0, 0, 1.2), (s * .555, -1.935, .70), (PI / 2, 0, s * .06), 44); rbox((.15, .05, .05), (s * .555, -1.945, .535), am, .018, (0, 0, s * .06), seg=4)
-        rbox((1.56, .13, .13), (0, -1.995, .41), cr, .045, seg=6); [rbox((.07, .16, .18), (s * .42, -2.010, .42), cr2, .03, seg=5) for s in (-1, 1)]; rbox((.52, .012, .125), (0, -2.064, .41), wh, .008); tube([(-.26, -2.070, .35), (.26, -2.070, .35), (.26, -2.070, .47), (-.26, -2.070, .47)], .004, dk, 6, closed=True, smooth=False)
-        for s in (-1, 1): tube([(s * .36, -1.88, .868), (s * .40, -1.4, .902), (s * .46, -.80, .912)], .005, y2, 6)
-        ball(.018, (0, -1.80, .895), cr, (1, 1.6, 1.2), 3); rbox((1.36, .16, .03), (0, -.80, .925), dk, .012)
-        [tube([(s * .30 - .30, -.90, .935), (s * .30 + .02, -.86, .965), (s * .30 + .26, -.80, .985)], .006, dk, 6) for s in (-1, 1)]
+        rbox((1.56, .12, .12), (0, -1.995, .43), cr, .045, seg=6); [rbox((.07, .16, .18), (s * .42, -2.010, .42), cr2, .03, seg=5) for s in (-1, 1)]; rbox((.52, .012, .125), (0, -2.064, .41), wh, .008); tube([(-.26, -2.070, .35), (.26, -2.070, .35), (.26, -2.070, .47), (-.26, -2.070, .47)], .004, dk, 6, closed=True, smooth=False)
+        for s in (-1, 1): tube([(s * (.34 + .16 * i / 16), -1.90 + 1.04 * i / 16, _yuz(.34 + .16 * i / 16, -1.90 + 1.04 * i / 16) + .0005) for i in range(17)], .0035, y2, 6); _hatlar(s, -1.95, -.79); _camurluk(s, -1.22)
+        tube([(0, -1.90 + 1.04 * i / 16, _yuz(0, -1.90 + 1.04 * i / 16) + .002) for i in range(17)], .007, cr, 8)     # kaputun orta çıtası
+        ball(.018, (0, -1.84, _yuz(0, -1.84) + .016), cr, (1, 1.8, 1.1), 3); rbox((1.36, .07, .03), (0, -.815, .962), dk, .012)
+        [(tube([(q, -.855, .972), (q + .03, -.83, 1.0), (q + .22, -.818, 1.008)], .006, dk, 6), tube([(q + .02, -.806, 1.000), (q + .44, -.806, 1.012)], .007, dk, 6, smooth=False), ball(.014, (q, -.855, .972), dk)) for q in (-.53, .07)]
         # ön cam direkleri ve çerçeve, dikiz aynası
         for s in (-1, 1): tube([(s * .74, -.80, .95), (s * .70, -.66, 1.35), (s * .655, -.52, TAV - .05)], .030, y, 14); tube([(s * .715, -.79, .96), (s * .672, -.655, 1.35), (s * .63, -.52, TAV - .07)], .010, cr, 8)
         tube([(-.64, -.52, TAV - .07), (0, -.545, TAV - .055), (.64, -.52, TAV - .07)], .012, cr, 8); tube([(-.715, -.80, .955), (0, -.845, .965), (.715, -.80, .955)], .012, cr, 8)
@@ -1215,17 +1252,15 @@ def _taksi(bolge):
         for s in (-1, 1): tube([(s * .74, -.70, 1.0), (s * .86, -.70, 1.04)], .011, cr, 8); rbox((.16, .06, .11), (s * .92, -.70, 1.08), y, .03, seg=5)
         # kapı çizgileri, kulp, dama şerit
         for s in (-1, 1):
-            X = s * (W + .002); tube([(X, -.66, .42), (X, -.66, .92)], .005, y2, 6, smooth=False); rbox((.02, .15, .024), (X, .08, .84), cr, .008); rbox((.016, 2.2, .018), (X, -.75, .46), cr, .006); [rbox((.006, .075, .045), (X, -1.06 + i * .075, .66 + q * .045), bl if (i + q) % 2 else wh, .001) for i in range(18) for q in (0, 1)]
-            _teker(s * .74, -1.22, s); ring(.375, .030, y, (s * .80, -1.22, .345), (0, PI / 2, 0), 56, 10)
+            _teker(s * .715, -1.22, s)
     if on and bolge != "yanon":
         _tavan(-.56, .42, y, cr)
         rbox((.56, .20, .03), (0, -.05, TAV + .065), cr2, .01); rbox((.50, .17, .15), (0, -.05, TAV + .155), mat("#ffe9a0", .9, 0, 0, 1.2), .035, seg=5)
     if bolge in ("arka", "hep"):
-        _govde(-.79, 1.95, 40, y, "tekne"); _tavan(.42, 1.20, y, cr); _kabin(.42)
-        for s in (-1, 1): tube([(s * .655, 1.16, TAV - .05), (s * .70, 1.32, 1.35), (s * .74, 1.44, .95)], .034, y, 14); tube([(s * .735, .36, .96), (s * .70, .34, 1.35), (s * .66, .32, TAV - .05)], .026, y, 12); _teker(s * .74, 1.20, s); ring(.375, .030, y, (s * .80, 1.20, .345), (0, PI / 2, 0), 56, 10)
+        _govde(-.79, 1.95, 40, y, "tekne"); _tavan(.42, 1.20, y, cr); _kabin(.42); [_hatlar(s, -.79, 1.95) for s in (-1, 1)]
+        for s in (-1, 1): tube([(s * .655, 1.16, TAV - .05), (s * .70, 1.32, 1.35), (s * .74, 1.44, .95)], .034, y, 14); tube([(s * .735, .36, .96), (s * .70, .34, 1.35), (s * .66, .32, TAV - .05)], .026, y, 12); _teker(s * .76, 1.20, s)
         tube([(-.64, 1.20, TAV - .07), (.64, 1.20, TAV - .07)], .012, cr, 8, smooth=False)
         rbox((1.52, .13, .13), (0, 1.965, .41), cr, .045, seg=6); [rbox((.22, .04, .13), (s * .56, 1.90, .70), rd, .02, seg=4) for s in (-1, 1)]
-        for s in (-1, 1): X = s * (W + .002); tube([(X, .36, .42), (X, .36, .92)], .005, y2, 6, smooth=False); tube([(X, .98, .74), (X, 1.05, .95)], .005, y2, 6); rbox((.02, .15, .024), (X, .86, .84), cr, .008); rbox((.016, 1.1, .018), (X, .86, .46), cr, .006); [rbox((.006, .075, .045), (X, .31 + i * .075, .66 + q * .045), bl if (i + q) % 2 else wh, .001) for i in range(8) for q in (0, 1)]
 def _serit(pts, w, m, yon=(1, 0, 0), k=.004):
     """Kumaş şerit (emniyet kemeri, askı): pts boyunca w genişlikte, k kalınlıkta."""
     u = V(yon).normalized(); R = []; P = [V(p) for p in pts]
@@ -1283,20 +1318,24 @@ def bebek_koltugu():
     for s in (-1, 1): rbox((.045, .25, .13), (s * .175, .01, .145), ma, .021, seg=6); rbox((.045, .20, .24), (s * .178, .085, .475), ma, .021, R, seg=6); pillow((.17, .20, .05), (s * .150, .070, .475), pd, .4, (PI / 2, 0, PI / 2), .004, 3); lathe([(0, 0), (.030, 0), (.030, .012), (0, .018)], ma2, (s * .197, .06, .17), (0, s * PI / 2, 0), 28); _serit([(s * .060, .085, .50), (s * .060, .070, .36), (s * .050, .050, .22), (s * .020, -.04, .165)], .028, km)
     _dikisli(.27, .44, .07, (0, .098, .36), (PI / 2 + .16, 0, 0), 4, pd, pd, 0); pillow((.28, .28, .08), (0, -.03, .115), pd, .35, (0, 0, 0), .004, 5); rbox((.05, .02, .055), (0, -.05, .165), bl, .008); rbox((.024, .01, .018), (0, -.062, .17), rd, .004)
 def taksi_yan():
-    """Yandan görünüşte karakterlerin önünde duran kabuk: gövde, kapı çizgileri, iki yanın direkleri. Tekersiz (taksi_tekeri ayrı döner)."""
-    y, y2, cr, bl, wh, rd = mat("#f2b51e", .2), mat("#c98f12", .25), mat("#d8dde0", .3, 0, .3), mat("#22262a"), mat("#f7f2e6", .2), mat("#d8352a", .1); TAV = _T["TAV"]; X = _T["W"] + .002; _govde(-1.95, 1.95, 56, y, "yan")
-    for q in (-1.22, 1.20): lathe([(0, 0), (.37, 0), (.37, .006), (0, .006)], bl, (X - .012, q, .345), (0, PI / 2, 0), 56); ring(.375, .030, y, (X - .012, q, .345), (0, PI / 2, 0), 56, 10)
-    for q in (-.66, .36): tube([(X, q, .42), (X, q, .94)], .005, y2, 6, smooth=False)
-    tube([(X, .98, .74), (X, 1.05, .95)], .005, y2, 6); [rbox((.02, .15, .024), (X, q, .84), cr, .008) for q in (.14, .84)]; rbox((.016, 3.3, .018), (X, 0, .47), cr, .006); [rbox((.006, .075, .045), (X, -1.35 + i * .075, .655 + q * .045), bl if (i + q) % 2 else wh, .001) for i in range(37) for q in (0, 1)]
-    tube([(.74, -.80, .95), (.70, -.66, 1.35), (.655, -.52, TAV - .05)], .030, y, 14); tube([(.735, .36, .96), (.70, .34, 1.35), (.66, .32, TAV - .05)], .026, y, 12); tube([(.655, 1.16, TAV - .05), (.70, 1.32, 1.35), (.74, 1.44, .95)], .034, y, 14); tube([(.76, -.78, .965), (.765, 1.42, .965)], .012, cr, 8, smooth=False)
-    [rbox((1.56, .13, .13), (0, q, .41), cr, .045, seg=6) for q in (-1.995, 1.965)]; rbox((.22, .04, .13), (.56, 1.93, .70), rd, .02, seg=4)
+    """Yandan görünüşte karakterlerin önünde duran kabuk: kesik çamurluklu gövde, yakın direkler, tavan ve tabela lambası. Tekersiz (taksi_tekeri boşluğa oturur, ayrı döner)."""
+    y, y2, cr, bl, wh, rd, am = mat("#f2b51e", .2), mat("#c98f12", .25), mat("#d8dde0", .3, 0, .3), mat("#22262a"), mat("#f7f2e6", .2), mat("#d8352a", .1), mat("#f2a53a", .1); TAV = _T["TAV"]; W = _T["W"]; X = W + .002; _govde(-1.95, 1.95, 60, y, "yan")
+    en = _en; [_camurluk(1, q) for q in TEKER_Y]; _hatlar(1, -1.95, 1.95)
+    for s in (-1, 1): tube([(s * .74, -.80, .95), (s * .70, -.66, 1.35), (s * .655, -.52, TAV - .05)], .030, y, 14)
+    tube([(.735, .36, .96), (.70, .34, 1.35), (.66, .32, TAV - .05)], .026, y, 12); tube([(.655, 1.16, TAV - .05), (.70, 1.32, 1.35), (.74, 1.44, .95)], .034, y, 14); tube([(.768, -.83, .968), (.768, 1.45, .968)], .010, cr, 8, smooth=False)
+    rbox((1.34, .012, .46), (-.13, -.832, .645), bl, .004); rbox((1.34, .012, .12), (-.13, 1.452, .835), mat("#5c3424"), .004)     # kabinin ön ve arka duvarı
+    _tavan(-.56, 1.20, y, cr); rbox((.56, .20, .03), (0, -.05, TAV + .065), cr, .01); rbox((.50, .17, .15), (0, -.05, TAV + .155), mat("#ffe9a0", .9, 0, 0, 1.2), .035, seg=5)
+    rbox((1.26, 1.66, .03), (0, .32, TAV - .075), mat("#d9c8a4"), .012); rbox((.17, .085, .02), (0, .60, TAV - .095), mat("#fff1b8", .9, 0, 0, 1.2), .008)     # tavan kumaşı ve lambası
+    tube([(.74, -.70, 1.0), (.86, -.70, 1.04)], .011, cr, 8); rbox((.16, .06, .11), (.92, -.70, 1.08), y, .03, seg=5); tube([(.51, -.83, 1.0), (.09, -.83, .99)], .007, bl, 6)
+    [rbox((1.56, .12, .12), (0, q, .43), cr, .045, seg=6) for q in (-1.995, 1.985)]; rbox((.05, .15, .10), (_yanx(1.84, .70) - .008, 1.84, .70), rd, .018, (0, 0, -.16), seg=4); rbox((.04, .12, .055), (_yanx(-1.84, .68) - .006, -1.84, .68), am, .015, (0, 0, .16), seg=4)
 def taksi_tekeri():
-    """Dönen teker, ortası köken, yüzü -y."""
-    once = set(bpy.data.objects); _teker(0, 0, 1); R = Matrix.Rotation(-PI / 2, 4, 'Z') @ Matrix.Translation((0, 0, -.335))
-    for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = R @ o.matrix_basis
-    st, dk = mat("#d8dde0", .3, 0, .3), mat("#22262a"); [rbox((.030, .012, .055), (.128 * math.sin(a), -.064, .128 * math.cos(a)), dk, .005, (0, a, 0)) for a in [i * PI / 4 for i in range(8)]]
-    D = Matrix.Translation((0, -.10, 0)) @ Matrix.Diagonal((1, .12, 1, 1)) @ Matrix.Translation((0, .10, 0))     # yassı: kart kendi düzleminde döner, derin teker dönerken yalpalardı
-    for o in [o for o in bpy.data.objects if o not in once]: o.matrix_basis = D @ o.matrix_basis
+    """Dönen teker, ortası köken, yüzü -y (y = 0), yarıçap 0.335: oluklu lastik, krem çelik jant, krom göbek. Yassıdır: kart kendi düzleminde döner."""
+    dk, ka, kr, cr, wh = mat("#2f3338"), mat("#1d2024"), mat("#f7f2e6", .2), mat("#e4e6e4", .3, 0, .3), mat("#f4ecd6"); R = (PI / 2, 0, 0)
+    lathe([(.205, -.03), (.215, .012), (.245, .020), (.290, .020), (.318, .006), (.335, -.018), (.335, -.05), (.20, -.05)], dk, (0, 0, 0), R, 96, close=True); ring(.262, .0055, wh, (0, -.0205, 0), R, 72, 8); [ring(r, .0022, ka, (0, -.019, 0), R, 72, 6) for r in (.226, .283, .300)]
+    for i in range(56): a = 2 * PI * i / 56; rbox((.0045, .006, .016), (.3165 * math.sin(a), -.0075, .3165 * math.cos(a)), ka, .001, (0, a, 0))
+    lathe([(0, -.022), (.10, -.018), (.135, .004), (.160, .006), (.185, -.008), (.200, .004), (.212, .010), (.216, -.01), (.216, -.045), (0, -.045)], kr, (0, 0, 0), R, 84); ring(.207, .006, cr, (0, -.012, 0), R, 72, 8)
+    for i in range(10): a = 2 * PI * i / 10; lathe([(0, 0), (.0155, 0), (.0155, .003), (0, .003)], ka, (.172 * math.sin(a), -.0005, .172 * math.cos(a)), R, 20)
+    lathe([(0, .020), (.030, .019), (.060, .015), (.085, .008), (.098, 0), (.102, -.012), (0, -.012)], cr, (0, 0, 0), R, 64); [ball(.0075, (.118 * math.sin(a), -.002, .118 * math.cos(a)), cr, (1, .7, 1), 2) for a in [i * 2 * PI / 5 + .3 for i in range(5)]]
 def _tavan(y0, y1, m, cr):
     TAV = _T["TAV"]; R = []; n = 14; d = lambda y: min(1, max(0, (y + .58) / .16)) * min(1, max(0, (1.24 - y) / .16))
     for i in range(n + 1):
@@ -1310,8 +1349,8 @@ def taksi_ic():
     once = set(bpy.data.objects); _taksi("hep"); direksiyon_yerinde(); bpy.context.view_layer.update()
     for o in [o for o in bpy.data.objects if o not in once and o.type == "MESH"]:
         P = [o.matrix_world @ V(c) for c in o.bound_box]; x0, x1, y0, y1, z0, z1 = (f(p[i] for p in P) for i in range(3) for f in (min, max))
-        if z0 < .39 or y1 < -.84 or y0 > 1.45 or (z1 < .95 and (x0 > .8 or x1 < -.8)): o.data.clear_geometry()     # nesne kalır, içi boşalır (gercek.py listeyi tutar)
-    taksi_koltuk(); _kabin_onu()
+        if z0 < .39 or y1 < -.84 or y0 > 1.45 or (z1 < .95 and (x0 > .8 or x1 < -.8)) or (y1 < -.70 and z1 < 1.02) or x0 > .55 or z0 > 1.50 or (y1 < -.45 and z1 > 1.3) or (z1 - z0 < .012 and y0 > 1.15 and z0 > 1.05): o.data.clear_geometry()     # nesne kalır, içi boşalır (gercek.py listeyi tutar)
+    taksi_koltuk()
 def taksi_on():
     """Taksinin ön yarısı (burun, ön cam çerçevesi, torpido, ön tavan): karakterlerin önünde durur."""
     _taksi("on")

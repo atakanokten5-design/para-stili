@@ -191,6 +191,8 @@ Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanl
 | taksimetre | Taksimetre 0.24 x 0.15, ekranı -y (yüz y = -0.046, ortası (0, 0.012), 0.19 x 0.075); köken dibi değil ortası. Bayrağı inik. |
 | cadde | Cadde parçası: önde 12.6 x 3.6 m asfalt (üstü y = 0), arkada bordür ve 2.4 m kaldırım (üstü 0.12). Köken kaldırım kenarının altı; yol -y yönünde. |
 
+Taksinin bütün çizgileri (omuz kromu, kapı altı kromu, çamurluk çıtası, kapı aralığı, dama şeridi) `_hatlar` ile gövde eğrisinden hesaplanır; önden ve yandan modeller aynı hattı kullanır. Yeni çizgi oraya eklenir, elle koordinat verilmez. `taksi_tekeri` gövdedeki kesik boşluğa (`_camurluk`) oturur.
+
 Arabada oturan: gövde alt ucu 0,72 m (minder 0,75), karakter düzlemi minderin ön kenarının hemen önünde (z = -0,725), bacak 100 birim; bacak koltuğun kenarından sarkar. Bebek `bebek_koltugu`na oturur.
 
 Yandan geçen araba üç karttır: `taksi_ic` (karakterlerin arkası), `taksi_yan` (önü) ve iki `taksi_tekeri`; `taksi.cpp` içindeki `yanTaksi` kurar. Dış gövde yalnız `taksi_yan`'dadır. Kartın düzlemi `sahne.py` içindeki `DUZLEM`, karakterin önünde duran büyük eşya `ONDE` listesindedir.
