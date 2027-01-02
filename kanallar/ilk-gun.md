@@ -75,4 +75,4 @@ Meslek ve neden seçildiği, senaryo doc linki, film süresi, videonun indirme l
 |---|---|---|---|---|
 | 1 | Kurye | https://claude.ai/artifact/7YMfaW4sfjpKVsRmDNEann | (eski HyperFrames) | 2026-12-13 |
 | 2 | Aşçı | https://claude.ai/artifact/EjkG5aBBd5QMsxb7uirdUe | stories/ilk-gun-asci | 2026-12-14 17:00 |
-| 3 | Berber (deneme) | satırlar `stories/ilk-gun-berber/plan.py` içinde | stories/ilk-gun-berber | PAYLAŞILMADI: kullanıcı 01.01.2027 deneme istedi, paylaşma dedi. Bu mesleği yeniden yapma, kullanıcı istemeden de yükleme |
+| 3 | Berber | satırlar `stories/ilk-gun-berber/plan.py` içinde | stories/ilk-gun-berber | 2027-01-03 09:00, üç hesap (kullanıcı 02.01.2027: eski videoları iptal et, yenileri en yakın günlere koy) |
