@@ -162,6 +162,16 @@ def fx(c):
         for dt, f in ((0, 3150), (.055, 2500)): put(sfx, t + dt, bell(f * rng.uniform(.98, 1.02), .12, .16)); put(sfx, t + dt, click(7, 2500, 9000, .16))
     elif k == 'pervane':   # vantilatör: kanat uğultusu (ton), d saniye
         n = int(max(d, .5) * SR); tt = np.arange(n) / SR; x = sum(np.sin(2 * np.pi * f * tt) * g for f, g in ((92, 1), (184, .5), (276, .3))) * (.7 + .3 * np.sin(2 * np.pi * 23 * tt)); put(sfx, t, x * np.minimum(1, np.minimum(tt / .35, (n / SR - tt) / .25)).clip(0, 1) * .09)
+    elif k == 'firca':     # ıslak fırça: kısa iki sürtme
+        for dt, g in ((0, 1), (.16, .8)): n = int(.13 * SR); put(sfx, t + dt, band(rng.normal(0, 1, n), 900, 5200) * np.sin(np.pi * np.arange(n) / n) ** 1.5 * .045 * g)
+    elif k == 'damla': n = int(.16 * SR); tt = np.arange(n) / SR; f = 520 + 900 * np.exp(-tt * 38); put(sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 30) * .17)
+    elif k == 'gicirti':   # zorlanan çelik: alçalan, titreyen iki ton
+        n = int(max(d, .4) * SR); tt = np.arange(n) / SR; f = 170 - 60 * tt + 14 * np.sin(2 * np.pi * 9 * tt); x = np.sin(2 * np.pi * np.cumsum(f) / SR) + .6 * np.sin(2 * np.pi * np.cumsum(f * 2.76) / SR); put(sfx, t, band(x * (.6 + .4 * np.sin(2 * np.pi * 31 * tt)), 90, 2400) * np.minimum(1, np.minimum(tt / .08, (n / SR - tt) / .1)).clip(0, 1) * .13)
+    elif k == 'percinler':
+        for j in range(7): put(sfx, t + j * .055 + rng.uniform(0, .02), bell(rng.uniform(1900, 3300), .25, .5)); put(sfx, t + j * .055, click(8, 900, 7000, .32))
+    elif k == 'patlama': put(sfx, t, boom(1.6, 88, 28, .95)); n = int(.9 * SR); tt = np.arange(n) / SR; put(sfx, t, band(rng.normal(0, 1, n), 60, 1400) * np.exp(-tt * 5) * .22)
+    elif k == 'ugultu':    # yaklaşan dalga: kalın, giderek büyüyen uğultu
+        n = int(max(d, 1) * SR); tt = np.arange(n) / SR; x = band(rng.normal(0, 1, n), 35, 240) * 1.5 + .35 * np.sin(2 * np.pi * 46 * tt + 2 * np.sin(2 * np.pi * 1.7 * tt)); put(sfx, t, x * (.25 + .75 * tt / tt[-1]) * np.minimum(1, (n / SR - tt) / .35).clip(0, 1) * np.minimum(1, tt / .2) * .2)
     elif k == 'davul': put(sfx, t, boom(.7, 90, 45, .7)); put(sfx, t + .02, click(20, 150, 2000, .3))
     elif k == 'gulus':     # a short crowd laugh
         n = int(1.4 * SR); tt = np.arange(n) / SR; x = np.zeros(n)

@@ -93,6 +93,25 @@ Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyan�
 
 Kalabalık: aynı motor kişisi her çizimden önce başka kıyafetle giydirilir (`dans.cpp`, `kadro()` ve `Sahne::bitir`). Dans: `dans(...)`, vuruş 8 kare.
 
+### 1919, Boston (dönem filmi; örnek: `claude/festive-turing-ftkna3` dalında `stories/pekmez-seli`)
+
+| ad | ne | köken ve ölçü |
+|---|---|---|
+| tugla_evler | yangın merdivenli, dükkânlı, üç katlı tuğla evler | dibi, ön duvar z = 0; 13.3 m; gece `{"#3f74b0", "#3c1603!"}` |
+| melas_deposu | perçinli, yarısı kahverengiye boyanmış dev çelik tank | dibi, ön nokta z = 0 |
+| boyaci_iskelesi, boya_fircasi, melas_bakraci | asma iskele, geniş fırça, sızan melas dolu bakraç | tahtanın üstü / tutma yeri |
+| melas_dalgasi | sokağı dolduran melas dalgası, içinde kalas ve sac | ön eteğin ortası; 9 x 3.4 m; `duruslar` ile kare kare ilerler |
+| melas_golu | selden kalan göl, tuğla, kalas, şapka | ortası, üstü y = 0.03 |
+| kursu | meşe kürsü, üstünde kâğıtlar | dibi; karakterin 0.5 m önüne `elde()` ile |
+| gazete, buyutec | katlı gazete, pirinç büyüteç | tutma yeri |
+| percin_parca, sac_levha | fırlayan perçin ve levha | ortası |
+
+## Ortak araçlar (dönem filmi)
+
+- `cizgi.h`: kadro (`KADRO["ad"] = {motor kişisi, Cast}`), dönem kıyafetleri (elbise, tunik, takim, tulum, palto, asker), şapkalar (bone, bere, hasir, kasket, fotr, kep), `Sahne` (kim / bitir), `kamera`, `tut`, `duruslar`, `salla`. Örnek: `pekmez.cpp`.
+- `plan_ortak.py`: seslendirme parçalarından çekim süresi, altyazı ve ses işaretleri (`plan.py` içinden `kur(...)`).
+- `bak.sh <film> <çıktı.jpg> <sütun> çekim:saniye ...`: istenen karelerden kontrol sayfası.
+
 Hazır avlunun tamamı tek satır: `kutuphane::avlu(s, gece)` ya da `yard(...)`. Hazır oda: `room(...)`, `window(...)`, `bunk(...)`.
 
 Önizleme: `onizleme/katalog1.png`, `katalog2.png`, `katalog3.png`
