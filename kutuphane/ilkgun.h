@@ -74,5 +74,8 @@ void kablo(Sahne& s, const N& e, vec3 uc1, vec3 uc2, vec3 cikis, double sark = 0
     (*B)[K]->pos = a; (*B)[K + 1]->pos = uc2; });
 }
 /** Masa arkasında ya da sırada oturan: başın ortası basY yüksekliğinde; bacak boyu durum() içinde OTUR olmalı. Bacakları öndeki masa kartı örter. */
-A otur(Sahne& s, const std::string& n, vec3 yer, Key ilk, double basY = 1.34) { Actor olc(n, {}); olc.key(ilk); A a = s.kim(n, {yer.x, basY - olc.headAbove(), yer.z}, {yer.x, -0.05, yer.z}); a->key(ilk); return a; }
+A otur(Sahne& s, const std::string& n, vec3 yer, Key ilk, double basY = 1.34) {
+  auto& c = kadro(n.c_str()); if (std::abs(c.legs - OTUR) < 1e-6) {      // bacaklar yere kadar iner: masanın altından görünür, ayaklar yere basar
+    auto boy = [&](double l) { c.legs = l; Actor q(n, {}); q.key(ilk); return q.headAbove(); }; const double h0 = boy(OTUR), h1 = boy(OTUR + 100), L = std::max(OTUR, OTUR + (basY - 0.02 - h0) / ((h1 - h0) / 100)); c.legs = L; s.w->tick([n, L](double, World&) { kadro(n.c_str()).legs = L; }); }
+  Actor olc(n, {}); olc.key(ilk); A a = s.kim(n, {yer.x, basY - olc.headAbove(), yer.z}, {yer.x, -0.05, yer.z}); a->key(ilk); return a; }
 }  // namespace
