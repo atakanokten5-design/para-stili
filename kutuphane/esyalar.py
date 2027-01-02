@@ -322,7 +322,7 @@ ALL = [kova, cam, kozalak, bot, valiz, takvim, pano, pano_bos, cetvel, tabak, sa
        ahsap_evler, arnavut_kaldirimi, tahta_sahne, trampet, tokmak, zurna, kepce, cekic, ekmek, fici, mese_masa, meclis_duvari, tahta_araba, araba_tekeri, dag_yolu,
        tugla_evler, melas_deposu, boyaci_iskelesi, boya_fircasi, melas_bakraci, melas_dalgasi, melas_golu, kursu, gazete, percin_parca, sac_levha, buyutec,
        kedi_otur, kedi_bak, kedi_bak2, kedi_uyur, kedi_yuru1, kedi_yuru2, kedi_yuru3, kedi_yuru4, domuz_yer, domuz_cigne, domuz_bak, patates, patates_bahcesi, kutuk_ev, sahil, cadir, top, savas_gemisi, guverte,
-       telefon, telefon_kapali, ahize, ahize_sade, ahize_yatakta, telefon_yatak, ahize_ev, ahize_yatik, mudur_masasi, cagri_masasi, ofis_koltugu, cicek, sulama_kabi, cerceve, zemin_hali, su_sebili, bolme_sirasi, modem, priz, fis, berjer, sehpa,
+       telefon, telefon_kapali, ahize, ahize_sade, ahize_yatakta, telefon_yatak, ahize_ev, ahize_yatik, mudur_masasi, cagri_masasi, ofis_koltugu, cicek, sulama_kabi, cerceve, zemin_hali, su_sebili, bolme_sirasi, modem, priz, fis, fis_ucu, berjer, sehpa,
        okul_sirasi, okul_oturagi, kara_tahta, ogretmen_masasi, kitaplar, ders_kitabi, kagit, kalem, masa_lambasi, yerkure, askilik, sinif_dolabi,
        araba, apartman_a, apartman_b, apartman_c, apartman_d, cephe_penceresi, cephe_penceresi_b, cephe_penceresi_c, sokak_yolu, taksi, taksi_ic, taksi_on, taksi_arka, taksi_kabin, bebek_koltugu, taksi_koltuk, taksi_yan, taksi_tekeri, direksiyon, taksimetre, cadde,
        buro_masa, banker_lambasi, makara_teyp, dosya_dolabi, ayakli_tahta, minibus, kedi_sepeti, dosya, mama_kabi,

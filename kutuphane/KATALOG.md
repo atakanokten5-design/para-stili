@@ -163,6 +163,7 @@ Yeni hayvan: `hayvan.py` içine anatomiyi yaz, `python3 hayvan.py <ad>`, `mekanl
 | modem | İnternet modemi, iki antenli; köken dibi, 0.24 m. #4f9a5a! ile ışıkları yanar. |
 | priz | Duvar prizi, ortası köken, yüzü -y, 0.10 m. |
 | fis | Elektrik fişi, pimleri +y; köken gövde ortası, kablosu aşağı sarkar. |
+| fis_ucu | Fişin kablosuz hali; kablosu `kabloDuz()` ile iki ucundan bağlanır (fiş ve priz/modem), boşta uç kalmaz. |
 | berjer | Kulaklı berjer koltuk, çiçek düğmeli, yüzü -y; oturak 0.46, sırt 1.12. #b8674a döşeme. |
 | sehpa | Yuvarlak ahşap sehpa, dantel örtülü; 0.52 çap, üstü 0.56. |
 

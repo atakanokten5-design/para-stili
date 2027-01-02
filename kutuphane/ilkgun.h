@@ -73,6 +73,13 @@ void kablo(Sahne& s, const N& e, vec3 uc1, vec3 uc2, vec3 cikis, double sark = 0
     vec3 o = nokta(0); for (int i = 0; i < K; i++) { const vec3 q = nokta(double(i + 1) / K), w = q - o; const double l = std::max(1e-5, length(w)); (*B)[i]->pos = (o + q) * 0.5; (*B)[i]->rot = quat::between({0, 1, 0}, w * (1 / l)); (*B)[i]->scl = {1, l * 1.12, 1}; o = q; }
     (*B)[K]->pos = a; (*B)[K + 1]->pos = uc2; });
 }
+/** Düz (spiral olmayan) kablo: bir ucu hareketli eşyada (uc1), öbür ucu dünyada uc2'de; arada yere iner ve yerde sürünür. p1, p2: eğrinin ara noktaları. */
+void kabloDuz(Sahne& s, const N& e, vec3 uc1, vec3 uc2, vec3 p1, vec3 p2, double taban = 0.012, double r = 0.009, const char* renk = "#2f3338") {
+  const int K = 110; auto m = surf(renk, {.pattern = Pat::None, .rough = 0.5, .local = true}); auto B = std::make_shared<std::vector<N>>(); Geo g = cylinderGeo(r, r, 1, 10), top = sphereGeo(r * 0.99, 10, 7); auto C = std::make_shared<std::vector<N>>();
+  for (int i = 0; i < K; i++) { N n = mesh(g, m), o = mesh(top, m); for (const N& q : {n, o}) { q->order = 45; q->cast = false; s.w->add(q); } B->push_back(n); C->push_back(o); }
+  s.w->tick([=](double, World&) { const vec3 a = e->pos + e->rot * (uc1 * e->scl.x); auto P = [&](double u) { const double v = 1 - u; vec3 q = a * (v * v * v) + p1 * (3 * v * v * u) + p2 * (3 * v * u * u) + uc2 * (u * u * u); q.y = std::max(q.y, taban); return q; };
+    vec3 o = P(0); for (int i = 0; i < K; i++) { const vec3 q = P(double(i + 1) / K), w = q - o; const double l = std::max(1e-5, length(w)); (*B)[i]->pos = (o + q) * 0.5; (*B)[i]->rot = quat::between({0, 1, 0}, w * (1 / l)); (*B)[i]->scl = {1, l, 1}; (*C)[i]->pos = q; o = q; } });
+}
 /** Masa arkasında ya da sırada oturan: başın ortası basY yüksekliğinde; bacak boyu durum() içinde OTUR olmalı. Bacakları öndeki masa kartı örter. */
 A otur(Sahne& s, const std::string& n, vec3 yer, Key ilk, double basY = 1.34) {
   auto& c = kadro(n.c_str()); if (std::abs(c.legs - OTUR) < 1e-6) {      // bacaklar yere kadar iner: masanın altından görünür, ayaklar yere basar
