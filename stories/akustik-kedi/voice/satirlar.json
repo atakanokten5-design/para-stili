@@ -1,0 +1,52 @@
+[
+ {
+  "id": "N1",
+  "kim": "anlatici",
+  "text": "CIA bir kediyi casus yapmaya kalktı."
+ },
+ {
+  "id": "N2",
+  "kim": "anlatici",
+  "text": "1960'lar, Soğuk Savaş yılları. Ajanlar, parkta fısıldaşan adamları dinlemek istiyor."
+ },
+ {
+  "id": "K1",
+  "kim": "sef",
+  "text": "Kimse bir kediden şüphelenmez!"
+ },
+ {
+  "id": "N3",
+  "kim": "anlatici",
+  "text": "Plan şu: kediye küçük bir mikrofon, bir verici, tüylerinin arasına da ince bir anten. Projenin adı, Akustik Kedi."
+ },
+ {
+  "id": "N4",
+  "kim": "anlatici",
+  "text": "Tek bir sorun var. Kedi emir dinlemiyor."
+ },
+ {
+  "id": "U1",
+  "kim": "uzman",
+  "text": "Efendim, ajanımız yine uyuyor."
+ },
+ {
+  "id": "N5",
+  "kim": "anlatici",
+  "text": "Yıllar süren denemelerden sonra rapor yazılıyor. Kediler eğitilebiliyor, ama gerçek görevde işe yaramıyor."
+ },
+ {
+  "id": "N6",
+  "kim": "anlatici",
+  "text": "Proje 1967'de kapatılıyor. Belgeler ancak 2001'de ortaya çıkıyor."
+ },
+ {
+  "id": "N7",
+  "kim": "anlatici",
+  "text": "Kedinin ilk görevde kaza geçirdiği anlatılır. Eski bir CIA görevlisine göre ise uzun ve mutlu bir ömür sürmüş."
+ },
+ {
+  "id": "N8",
+  "kim": "anlatici",
+  "text": "Kulağa şaka gibi geliyor, ama..."
+ }
+]

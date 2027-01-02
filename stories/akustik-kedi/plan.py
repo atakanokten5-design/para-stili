@@ -1,0 +1,19 @@
+import sys, pathlib; D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D.parents[1] / "kutuphane")); from plan_ortak import *
+S = {"N1": ("anlatici", "n", 0, 3.1, .12, W("CIA:0:.8 bir:.96:1.12 kediyi:1.24:1.48 casus:1.52:1.92 yapmaya:2:2.32 kalktı.:2.4:3.04")),
+ "N2": ("anlatici", "n", 3.22, 9.34, .10, W("1960'lar,:3.28:4.64 Soğuk:4.72:4.88 Savaş:4.96:5.28 yılları.:5.32:5.96 Ajanlar,:6.16:6.8 parkta:6.88:7.2 fısıldaşan:7.24:7.76 adamları:7.8:8.16 dinlemek:8.24:8.56 istiyor.:8.64:9.28")), "K1": ("sef", "s", .13, 2.2, .14, W("Kimse:.16:.48 bir:.56:.64 kediden:.72:1.04 şüphelenmez!:1.12:2.08")),
+ "N3": ("anlatici", "n", 9.39, 17.5, .14, W("Plan:9.44:9.76 şu::9.84:10.28 kediye:10.48:10.8 küçük:10.88:11.12 bir:11.2:11.28 mikrofon,:11.32:11.92 bir:12.08:12.16 verici,:12.24:12.84 tüylerinin:12.96:13.44 arasına:13.56:13.84 da:13.92:14 ince:14.16:14.4 bir:14.48:14.56 anten.:14.64:15.2 Projenin:15.36:15.84 adı,:15.92:16.28 Akustik:16.4:16.88 Kedi.:16.92:17.44")),
+ "N4": ("anlatici", "n", 17.62, 20.5, .12, W("Tek:17.68:17.84 bir:17.92:18 sorun:18.04:18.24 var.:18.32:18.72 Kedi:18.88:19.2 emir:19.36:19.6 dinlemiyor.:19.68:20.44")), "U1": ("uzman", "u", .07, 2.57, .16, W("Efendim,:.08:.84 ajanımız:1.04:1.6 yine:1.68:1.84 uyuyor.:1.92:2.5")),
+ "N5": ("anlatici", "n", 20.58, 27.34, .10, W("Yıllar:20.64:20.96 süren:21.04:21.28 denemelerden:21.36:22 sonra:22.08:22.4 rapor:22.48:22.8 yazılıyor.:22.88:23.44 Kediler:23.68:24.08 eğitilebiliyor,:24.12:25.04 ama:25.12:25.36 gerçek:25.52:25.84 görevde:25.92:26.32 işe:26.4:26.56 yaramıyor.:26.6:27.28")),
+ "N6": ("anlatici", "n", 27.38, 32.94, .10, W("Proje:27.44:27.92 1967'de:28:29.12 kapatılıyor.:29.2:29.92 Belgeler:30.16:30.72 ancak:30.8:31.2 2001'de:31.28:31.92 ortaya:32:32.24 çıkıyor.:32.32:32.88")),
+ "N7": ("anlatici", "n", 32.98, 40.52, .08, W("Kedinin:33.04:33.52 ilk:33.64:33.76 görevde:33.8:34.24 kaza:34.36:34.48 geçirdiği:34.56:35.04 anlatılır.:35.12:35.92 Eski:35.96:36.16 bir:36.24:36.32 CIA:36.4:36.88 görevlisine:36.96:37.52 göre:37.547:37.76 ise:37.92:38.08 uzun:38.32:38.72 ve:38.8:38.88 mutlu:38.96:39.28 bir:39.32:39.36 ömür:39.44:39.68 sürmüş.:39.76:40.48")),
+ "N8": ("anlatici", "n", 40.52, 42.42, 0, W("Kulağa:40.56:40.8 şaka:40.88:41.12 gibi:41.16:41.36 geliyor,:41.4:41.84 ama...:42:42.36"))}
+z = Zaman(S); at, son = z.at, z.son
+C = [("kesit1", at("N1", 1.2), [("miyav", .1)]), ("kesit2", at("N1", 1.97), [("whip", 0)]), ("kesit3", son("N1"), [("tik", .2), ("cizirti", .2, .7)]),
+     ("yil1", at("N2", 6.08), [("makara", 0, 2.6), ("kalem", .6)]), ("park1", at("N2", 7.79), [("kus", .2), ("kus", 1.)]), ("park2", son("N2"), [("cizirti", .1, 1.2)]), ("sef1", son("K1", .06), [("whip", 0), ("el", 1.05)]),
+     ("tahta1", at("N3", 11.98), [("tebesir", .2, .5), ("tik", 1.6)]), ("tahta2", at("N3", 12.9), [("tik", .25)]), ("tahta3", at("N3", 15.28), [("tebesir", .2, .9)]), ("ad1", son("N3"), [("kagit", .1), ("muhur", 1.)]),
+     ("emir1", at("N4", 18.8), [("whip", 0)]), ("emir2", son("N4"), [("adim", .5)]), ("uyku", son("U1", .08), [("mirla", 0, 2.5)]),
+     ("deneme1", at("N5", 22.44), [("tangir", .2), ("tangir", .7)]), ("rapor1", at("N5", 23.56), [("yazi", .1, .9)]), ("deneme2", at("N5", 25.08), [("tik", .9)]), ("deneme3", son("N5"), [("sonme", .6)]),
+     ("kapat1", at("N6", 30.04), [("kagit", .2), ("muhur", 1.7)]), ("arsiv", son("N6"), [("tangir", .2), ("kagit", 1.3)]),
+     ("soylenti", at("N7", 35.94), [("kagit", .1)]), ("eski", at("N7", 38.2), [("tik", .2)]), ("mutlu", son("N7"), [("mirla", 0, 2.3)]), ("saka", at("N8", 41.47), [("gulus", .1)]), ("dongu", 32, [("miyav", .55)])]
+kur(D, "kedi", z, C, {"anlatici": "Baris jSZVCUh9BpcfEReHzuUa", "sef": "Mustafa TjttUIReS7ilMpFyC37H", "uzman": "Deniz 2w5twzryiFg9VNnXphRP"}, "ElevenLabs eleven_v4, kütüphane sesleri, akış jejtJ3iyrmr0fsGDl5OC")
+print("son satır", round(son("N8", 0), 2), "döngü başı", round(at("N8", 41.47), 2))

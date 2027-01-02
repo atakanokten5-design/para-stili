@@ -1,0 +1,21 @@
+import sys, pathlib; D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D.parents[1] / "kutuphane")); from plan_ortak import *
+S = {"N1": ("anlatici", "n", 0, 3.3, .14, W("Bu:0:.16 domuz,:.28:.76 iki:.88:1.04 ülkeyi:1.12:1.52 savaşın:1.56:1.92 eşiğine:2:2.4 getirdi.:2.48:3.24")),
+ "N2": ("anlatici", "n", 3.46, 9.93, .12, W("Yıl:3.52:3.76 1859.:3.92:5.84 San:5.96:6.08 Juan:6.2:6.32 Adası'nı:6.4:6.88 hem:7.04:7.2 Amerika:7.28:7.84 hem:8:8.16 İngiltere:8.24:8.72 kendinin:8.76:9.12 sayıyor.:9.2:9.88")),
+ "N3": ("anlatici", "n", 10.03, 15.7, .12, W("Bir:10.08:10.16 sabah:10.24:10.64 Amerikalı:10.8:11.28 bir:11.36:11.44 çiftçi,:11.48:12.08 bahçesinde:12.16:12.72 patates:12.8:13.28 yiyen:13.307:13.52 bir:13.6:13.68 domuz:13.8:14 görüyor:14.08:14.48 ve:14.64:14.72 onu:14.8:14.96 vuruyor.:15:15.64")),
+ "N4": ("anlatici", "n", 15.79, 18.42, .12, W("Domuzun:15.84:16.16 sahibi:16.24:16.64 ise:16.72:16.96 bir:17.04:17.28 İngiliz:17.32:17.68 şirketi.:17.72:18.36")),
+ "C1": ("ciftci", "c", .07, 2.0, .10, W("Ama:.08:.32 patateslerimi:.4:1.12 yiyordu!:1.173:1.95")), "K1": ("komsu", "k", .2, 3.05, .14, W("Sen:.24:.4 de:.48:.64 patateslerini:.72:1.36 domuzdan:1.44:1.76 uzak:1.84:2 tutsaydın!:2.08:3")),
+ "N5": ("anlatici", "n", 18.51, 25.78, .12, W("İngilizler:18.56:19.12 çiftçiyi:19.2:19.6 tutuklamakla:19.68:20.32 tehdit:20.36:20.64 edince,:20.72:21.36 adaya:21.44:21.76 Amerikan:21.8:22.24 askerleri:22.36:22.72 geliyor.:22.8:23.36 İngiltere:23.52:24 de:24.08:24.16 savaş:24.24:24.56 gemilerini:24.64:25.04 yolluyor.:25.08:25.72")),
+ "N6": ("anlatici", "n", 25.87, 30.06, .10, W("Toplar:25.92:26.24 karşı:26.32:26.64 karşıya:26.72:27.12 dizilince,:27.173:27.92 İngiliz:28:28.32 amirali:28.4:28.88 son:28.96:29.12 sözü:29.2:29.44 söylüyor.:29.48:30")), "A1": ("amiral", "a", .12, 2.58, .16, W("Bir:.16:.32 domuz:.4:.64 kavgası:.72:1.12 için:1.16:1.36 savaşa:1.44:1.84 girmem!:1.92:2.55")),
+ "N7": ("anlatici", "n", 30.35, 39.78, .12, W("Askerler:30.4:30.96 tek:31.04:31.2 kurşun:31.28:31.68 atmıyor.:31.8:32.44 İki:32.64:32.8 ordu:32.88:33.16 adayı:33.2:33.6 on:33.76:33.84 iki:33.92:34.08 yıl:34.12:34.24 paylaşıyor.:34.32:35.16 Sonunda:35.36:35.76 kararı:35.88:36.24 Alman:36.32:36.64 imparatoru:36.72:37.2 veriyor,:37.28:38 ada:38.08:38.4 Amerika'ya:38.56:39.04 kalıyor.:39.12:39.72")),
+ "N8": ("anlatici", "n", 39.87, 42.18, 0, W("Peki:39.92:40.24 bu:40.48:40.56 savaşın:40.64:41.04 tek:41.12:41.28 kaybı:41.36:41.68 kim?:41.76:42.16"))}
+z = Zaman(S); at, son = z.at, z.son
+C = [("kesit1", at("N1", 1.07), [("kemir", 0, .6)]), ("kesit2", at("N1", 1.96), [("whip", 0)]), ("kesit3", son("N1"), [("ruzgar", 0, 1.2), ("davul", .1)]),
+     ("ada1", at("N2", 5.9), [("deniz", 0, 2.4)]), ("ada2", at("N2", 7.95), [("el", .25), ("el", .78), ("el", 1.31), ("el", 1.84)]), ("ada3", son("N2"), [("whip", .1)]),
+     ("sabah", at("N3", 12.12), [("kapi", 0), ("deniz", 0, 2)]), ("bahce1", at("N3", 14.55), [("kemir", 0, 2.2)]), ("tak", son("N3"), [("patlama", .3), ("kagit", .4)]),
+     ("suclu", at("N4", 17.0), []), ("komsu1", son("N4"), [("el", .3)]), ("kavga1", son("C1", .04), [("whip", 0)]), ("kavga2", son("K1", .06), [("whip", 0)]),
+     ("tehdit1", at("N5", 20.33), [("kagit", .1)]), ("tehdit2", at("N5", 21.4), []), ("asker1", at("N5", 23.44), [("davul", 0), ("adim", .27), ("davul", .53), ("adim", .8), ("davul", 1.07), ("adim", 1.33), ("davul", 1.6)]), ("gemi1", son("N5"), [("deniz", 0, 2.3), ("ruzgar", 0, 2)]),
+     ("top1", at("N6", 27.96), [("gicirti", .1, .4), ("davul", 1.2)]), ("amiral1", son("N6"), [("adim", .2), ("adim", .6), ("deniz", 0, 2)]), ("amiral2", son("A1", .08), [("muhur", 1.9)]),
+     ("bekle", at("N7", 32.52), [("ruzgar", 0, 2)]), ("paylas", at("N7", 35.25), [("kemir", .3, 1.), ("gulus", 1.2)]), ("imparator", at("N7", 38.03), [("kagit", .3), ("muhur", 1.75)]), ("kalan", son("N7"), [("adim", .3), ("adim", .7), ("adim", 1.1)]),
+     ("soru", at("N8", 41.22), []), ("dongu", 32, [("kemir", 0, 1.)])]
+kur(D, "domuz", z, C, {"anlatici": "Baris jSZVCUh9BpcfEReHzuUa", "ciftci": "Jason xtPlXcRNvdlUVw2QsITM", "komsu": "Cem XGmF8ef40uAmGiSNFK6y", "amiral": "Seyfullah Kartal mF7tIc9VLrznhGooGjaT"}, "ElevenLabs eleven_v4, kütüphane sesleri, akış lf5wxXW7sXwNw246brN9")
+print("son satır", round(son("N8", 0), 2), "döngü başı", round(at("N8", 41.22), 2))
