@@ -33,6 +33,7 @@ def koy(d, i, ust=None):
     return yerlestir(kur(d["esya"], d["boya"]), M_)
 def gizle(o, goster=False): o.visible_camera = goster; return o
 def golge_kisi(k, C):
+    if k["ad"].endswith("@0.01"): return []      # yürüyenin gölgesi kendisiyle gider, başladığı yerde iz kalmasın
     """Karakterin gölgesini ve yansıyan rengini veren, kameraya görünmeyen beden."""
     at = pt(k["yer"]); ad_, _, olc = k["ad"].partition("@"); s = (.94 if ad_ == "gus" else 1.) * float(olc or 1); cl, sk, dk = special("kumas", "#5f6a38"), special("duvarboya", "#e8e2d8"), special("lastik", "#2a2624"); L = []
     for (r, z, sc, m) in ((.17, .88, (1, .62, 1.72), cl), (.285, 1.42, (1, .85, .98), sk), (.30, 1.62, (1, .9, .42), cl)): PARTS.clear(); G["ball"](r * s, at + V((0, 0, z * s)), m, sc); L += PARTS

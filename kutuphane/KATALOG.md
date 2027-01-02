@@ -28,6 +28,7 @@ Kurulum: Python 3.13 içinde `pip install bpy==5.2.6 pillow numpy`. Yeni eşyan�
 | valiz | deri kayışlı valiz | ortası | {0, 0.26, 0} |
 | takvim | yaprakları koparılmış takvim, yazısı ayrıca `decal` | ortası | {0.14, -0.2, 0.03} |
 | pano | kıskaçlı yazı altlığı, kalemli | ortası | {0.08, -0.16, 0.03} |
+| pano_bos | aynı altlık, kâğıdı düz ve boş: yazılı yakın plan için | ortası | {0.08, -0.16, 0.03} |
 | cetvel | 62 cm cetvel | ortası | {0.08, -0.2, 0} |
 | tabak | pilav ve kuru fasulye | ortası | {0.08, -0.01, 0} |
 | saat | çalar saat, 05.30 | ortası | {0.15, -0.03, 0} |

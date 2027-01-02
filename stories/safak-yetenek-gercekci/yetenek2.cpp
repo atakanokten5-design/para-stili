@@ -45,9 +45,9 @@ P ictima2() { const vec3 a{GX + 1.15, 0, GZ}; Uc u = ictima("ckm", 2.4, false, a
 P emir1() { Uc u = ictima("ckm", 1.2); auto& c = u.c; post(u.s, "GÜNAYDIN", "BU BİR EMİRDİR", YE, "#f7efcf", 1.72, -1.9, 2.62);
   c->key({.t = 0, .dur = 0, .face = "angry", .yaw = -0.25, .pitch = -0.1, .talk = "shout"}).key({.t = 0.02, .dur = 0.12, .ease = "back", .lean = -6, .handR = vec2{70, -40}, .pop = 1}).key({.t = 0.6, .dur = 0.12, .tilt = 4, .handR = vec2{94, 10}}).key({.t = 1.02, .dur = 0.08, .face = "stern", .talk = "off"});
   return u.s.go(kam({GX - 0.25, 1.38, GZ + 2.15}, {GX - 0.02, 1.34, GZ}, 64)); }
-P emir2() { Uc u = ictima("mkc", 1.5); post(u.s, "GÖNÜLLÜ ARANIYOR", "KAÇ", YE, "#f7efcf", 0.05, -1.9, 2.66); u.c->key({.t = 0, .dur = 0, .face = "angry", .talk = "shout"}).key({.t = 1.4, .dur = 0.05, .talk = "off"});
+P emir2() { Uc u = ictima("mkc", 1.5, false, {1.75, 0, GZ}); post(u.s, "GÖNÜLLÜ ARANIYOR", "KAÇ", YE, "#f7efcf", 0.05, -1.9, 2.66); u.c->key({.t = 0, .dur = 0, .face = "angry", .talk = "shout"}).key({.t = 1.4, .dur = 0.05, .talk = "off"});
   u.m->key({.t = 0, .dur = 0, .face = "spot"}).key({.t = 0.25, .dur = 0.14, .ease = "back", .face = "cheerful", .lean = 5, .pop = 0.7}).key({.t = 0.9, .dur = 0.14, .tilt = -5}); u.k->key({.t = 0.5, .dur = 0.14, .gaze = vec2{-0.9, 0}}).key({.t = 1.05, .dur = 0.14, .yaw = -0.2, .tilt = 3});
-  return u.s.go(kam({0.85, 1.5, 5.3}, {0.82, 1.36, 0.3}, 64, 0.2)); }
+  return u.s.go(kam({0.6, 1.5, 5.3}, {0.57, 1.36, 0.3}, 64, 0.2)); }
 P emir3() { Uc u = ictima("ckm", 1.6); auto& c = u.c; post(u.s, "SORU SORMAK", "TEHLİKELİ", KR, KI, GX + 0.5, -1.7, 2.62);
   c->key({.t = 0, .dur = 0, .face = "stern", .yaw = -0.3, .talk = "shout"}).key({.t = 0.03, .dur = 0.14, .ease = "back", .tilt = -4, .handR = vec2{96, 46}, .pop = 0.6}).key({.t = 0.8, .dur = 0.12, .ease = "back", .face = "angry", .lean = -6, .handR = vec2{66, -44}, .pop = 0.9}).key({.t = 1.33, .dur = 0.1, .face = "stern", .talk = "off"});
   return u.s.go(kam({GX + 0.3, 1.42, GZ + 1.95}, {GX + 0.02, 1.35, GZ}, 64)); }
@@ -58,23 +58,23 @@ P fis1() { Uc u = fisSet(1.6); u.m->key({.t = 0, .dur = 0, .face = "smug", .yaw 
   return u.s.go(kam({-0.35, 1.44, 2.9}, {-0.02, 1.31, 0}, 64)); }
 P fis2() { Uc u = fisSet(1.6); u.m->key({.t = 0, .dur = 0, .face = "smug", .yaw = 0.75, .lean = 8, .handR = vec2{74, 10}, .talk = "happy"}).key({.t = 0.4, .dur = 0.14, .tilt = 5, .handR = vec2{88, 30}}).key({.t = 1.2, .dur = 0.1, .ease = "back", .face = "wink", .talk = "off", .pop = 0.5}); u.k->key({.t = 0, .dur = 0, .yaw = 0.1, .gaze = vec2{-0.9, 0}}).key({.t = 0.75, .dur = 0.1, .gaze = vec2{0, 0}});
   return u.s.go(kam({MX + 0.5, 1.46, 2.15}, {MX + 0.22, 1.36, 0}, 64)); }
-P kemal() { Uc u = ictima("km", 1.8); post(u.s, "HEYKEL DEĞİL", "NÖBETÇİ", KR, KI, KX + 0.1, -2.1, 2.62); u.k->key({.t = 0, .dur = 0, .yaw = 0.05}); u.k->blink({0.5, 1.1}); u.m->key({.t = 0, .dur = 0, .face = "grin", .yaw = 0.7, .lean = 6}).key({.t = 0.7, .dur = 0.14, .lean = 0., .yaw = 0.4});
-  return u.s.go(kam({KX + 0.25, 1.48, 1.95}, {KX - 0.02, 1.38, 0}, 62, 0.25)); }
+P kemal() { Uc u = ictima("km", 1.8); post(u.s, "HEYKEL DEĞİL", "NÖBETÇİ", KR, KI, KX + 0.1, -2.1, 2.88); u.k->key({.t = 0, .dur = 0, .yaw = 0.05}); u.k->blink({0.5, 1.1}); u.m->key({.t = 0, .dur = 0, .face = "grin", .yaw = 0.7, .lean = 6}).key({.t = 0.7, .dur = 0.14, .lean = 0., .yaw = 0.4});
+  return u.s.go(kam({KX + 0.2, 1.48, 2.35}, {KX - 0.02, 1.42, 0}, 62, 0.12)); }
 /** Yürüyen kişi: yere düşen gölgesi kendisiyle gider, plakaya çizilmez. */
 A yuruyen(Stage& s, const std::string& n, vec3 at, double base) { auto a = s.w->keep(std::make_shared<Actor>(n, ActorOpt{.at = at, .base = base, .groundShadow = true})); s.w->add(a->node); s.people.push_back(a); s.adlar.push_back(n + "@0.01"); return a; }
 P one() { Uc u = ictima("kc", 2.1); post(u.s, "ÖNE ÇIKAN", "GERİ DÖNEMEZ", YE, "#f7efcf", -0.1, -2.0, 2.72); A m = yuruyen(u.s, "max", {MX, 0, 0}, 0.25);
   m->key({.t = 0, .dur = 0, .face = "grin", .pose = "relaxed", .yaw = 0.2}).key({.t = 0.12, .dur = 1.0, .ease = "linear", .pose = "strut", .at = vec3{MX + 0.1, 0, FZ}, .walk = 1}).key({.t = 1.18, .dur = 0.14, .ease = "back", .face = "smug", .pose = "hipsHands", .pitch = -0.15, .pop = 0.9});
   u.k->key({.t = 0, .dur = 0, .yaw = -0.1}).key({.t = 0.5, .dur = 0.12, .gaze = vec2{-0.9, 0}, .yaw = -0.3}); u.c->key({.t = 1.2, .dur = 0.12, .face = "glance"});
-  return u.s.go(kam({0.3, 1.48, 4.5}, {0.1, 1.33, 0.4}, 64, 0.2)); }
+  return u.s.go(kam({0.2, 1.48, 4.6}, {0.0, 1.33, 0.4}, 64, 0.2)); }
 
 // ------------------------------------------------------------------ cevaplar
-P resim() { Uc u = ictima("mkc", 2.7, true); auto& m = u.m; post(u.s, "ÖNE ÇIKAN", "GERİ DÖNEMEZ", YE, "#f7efcf", -0.35, -1.9, 2.66);
+P resim() { Uc u = ictima("mkc", 2.7, true); auto& m = u.m; post(u.s, "ÖNE ÇIKAN", "GERİ DÖNEMEZ", YE, "#f7efcf", -0.35, -1.9, 3.3);
   m->key({.t = 0, .dur = 0, .face = "happy", .pose = "stand", .yaw = 0.45, .pitch = -0.1, .talk = "happy"}).key({.t = 0.85, .dur = 0.16, .ease = "back", .yaw = 0.1, .tilt = -5, .handR = vec2{88, -40}, .pop = 0.8}).key({.t = 1.15, .dur = 0.16, .handR = vec2{106, 20}}).key({.t = 1.4, .dur = 0.16, .tilt = 4, .handR = vec2{74, -46}}).key({.t = 1.7, .dur = 0.16, .handR = vec2{108, 6}}).key({.t = 2.25, .dur = 0.1, .face = "grin", .talk = "off"}); m->blink({0.8, 2.22});
   u.k->key({.t = 0, .dur = 0, .yaw = -0.3}).key({.t = 1.2, .dur = 0.12, .gaze = vec2{0, -0.9}});
   return u.s.go(kam({MX - 0.05, 1.45, FZ + 2.1}, {MX + 0.2, 1.34, FZ}, 64, 0.14)); }
-P soru1() { Uc u = ictima("cmk", 1.2, true); auto& c = u.c; post(u.s, "AFERİN", "GÜNDE 1 ADET", KR, KI, 1.3, -1.9, 2.66); c->key({.t = 0, .dur = 0, .face = "content", .pitch = 0.1, .talk = "calm"}).key({.t = 0.05, .dur = 0.14, .ease = "back", .tilt = 5, .handR = vec2{84, 10}, .pop = 0.6}).key({.t = 0.45, .dur = 0.1, .talk = "off"}).key({.t = 0.7, .dur = 0.14, .ease = "back", .face = "stern", .pitch = 0., .tilt = 0.});
+P soru1() { Uc u = ictima("cmk", 1.2, true, {1.65, 0, GZ}); auto& c = u.c; post(u.s, "AFERİN", "GÜNDE 1 ADET", KR, KI, 0.55, -1.9, 2.74); c->key({.t = 0, .dur = 0, .face = "content", .pitch = 0.1, .talk = "calm"}).key({.t = 0.05, .dur = 0.14, .ease = "back", .tilt = 5, .handR = vec2{84, 10}, .pop = 0.6}).key({.t = 0.45, .dur = 0.1, .talk = "off"}).key({.t = 0.7, .dur = 0.14, .ease = "back", .face = "stern", .pitch = 0., .tilt = 0.});
   u.m->key({.t = 0.1, .dur = 0.12, .ease = "back", .face = "happy", .pop = 0.7});
-  return u.s.go(kam({0.9, 1.46, 5.1}, {0.95, 1.34, GZ}, 62, 0.16)); }
+  return u.s.go(kam({0.42, 1.46, 5.8}, {0.45, 1.34, GZ}, 62, 0.16)); }
 P soru2() { Uc u = ictima("ckm", 1.7, true); auto& c = u.c; post(u.s, "GÜNAYDIN", "BU BİR EMİRDİR", YE, "#f7efcf", GX + 0.5, -1.8, 2.62);
   c->key({.t = 0, .dur = 0, .yaw = -0.1, .tilt = -5, .handR = vec2{96, 24}, .talk = "angry"}).key({.t = 0.4, .dur = 0.14, .lean = -6, .tilt = 4}).key({.t = 1.28, .dur = 0.1, .face = "suspicious", .browR = 12, .talk = "off"}); c->blink({0.37});
   return u.s.go(kam({GX + 0.3, 1.44, GZ + 1.95}, {GX - 0.02, 1.35, GZ}, 64)); }
@@ -87,8 +87,8 @@ P gulme() { Uc u = ictima("mk", 2.1, true); post(u.s, "GÜLMEK", "BEDAVA DEĞİL
   return u.s.go(kam({0.0, 1.46, 3.9}, {0.0, 1.32, 0.5}, 64, 0.16)); }
 
 // ------------------------------------------------------------------ iş dağıtılır
-P is1() { Uc u = ictima("km", 1.6, true); post(u.s, "CEVAP VERME", "SAĞ KAL", KR, KI, KX + 0.35, -2.0, 2.62); u.m->key({.t = 0, .dur = 0, .face = "laugh", .pose = "hug", .lean = 8}); u.k->key({.t = 0, .dur = 0, .yaw = -0.35}).key({.t = 0.25, .dur = 0.16, .ease = "back", .yaw = 0.05}).key({.t = 0.6, .dur = 0.14, .ease = "back", .face = "smug", .tilt = -5, .pop = 0.6}); u.k->blink({0.57});
-  return u.s.go(kam({KX + 0.45, 1.47, 1.95}, {KX + 0.02, 1.37, 0}, 62, 0.2)); }
+P is1() { Uc u = ictima("km", 1.6, true); post(u.s, "CEVAP VERME", "SAĞ KAL", KR, KI, KX - 0.3, -2.0, 2.98); u.m->key({.t = 0, .dur = 0, .face = "laugh", .pose = "hug", .lean = 8}); u.k->key({.t = 0, .dur = 0, .yaw = -0.35}).key({.t = 0.25, .dur = 0.16, .ease = "back", .yaw = 0.05}).key({.t = 0.6, .dur = 0.14, .ease = "back", .face = "smug", .tilt = -5, .pop = 0.6}); u.k->blink({0.57});
+  return u.s.go(kam({KX + 0.45, 1.47, 2.1}, {KX + 0.02, 1.42, 0}, 62, 0.12)); }
 P is2() {      // mutfak: bilgisayarcı patates soyuyor
   Stage s = room("#dcd2b4", "#4f8f8a", "#9a7a58", "office", -2.3); N g = group(); hang(g, board("BİLGİSAYAR", "BÖLÜMÜ", "#2f4a6a", "#f7efcf"), 1.35, 0.72, {0.0, 2.72, -2.22}); g->add(esya("tezgah", {0.1, 0, -1.84}, 1, {}, true)); g->add(esya("kazan", {-1.15, 0.965, -1.84}, 0.8, {}, true)); g->add(esya("kazan", {1.3, 0.965, -1.84}, 0.8, euler(0, 1.2, 0), true));
   g->add(esya("patates_yigini", {-1.0, 0, -0.55}, 1.15, {}, true)); g->add(esya("cuval", {1.05, 0, -0.75}, 1.15, {}, true)); g->add(esya("cuval", {1.55, 0, -0.2}, 1.05, euler(0, 1, 0), true)); g->add(esya("kova", {0.72, 0.16, 0.5}, 1, {}, true)); s.w->add(kutuphane::kur(g)); s.solid("yığın", {-1.0, 0, -0.55}, 0.72); s.solid("çuval", {1.05, 0, -0.75}, 0.36); s.solid("kova", {0.72, 0, 0.5}, 0.2);
@@ -102,10 +102,10 @@ P is3() {      // şoför el arabası itiyor
   return s.go(kam({0.3, 1.5, 3.9}, {0.22, 1.2, 0}, 66, 0.16)); }
 Tex listeYazi() { return tex(900, 1180, [](Canvas& c) { c.fillStyle("#fbf6e6"); c.fillRect(0, 0, 900, 1180); c.fillStyle("#33262a"); c.textAlign("center"); c.font("Anton-Regular", 128); c.fillText("YETENEK LİSTESİ", 450, 165); c.fillRect(60, 204, 780, 8);
   const char* L[4][2] = {{"RESİM", "DUVAR BOYAMA"}, {"ŞOFÖR", "EL ARABASI"}, {"BİLGİSAYAR", "PATATES SOYMA"}, {"HİÇ YOK", "İZİNLİ"}};
-  for (int i = 0; i < 4; i++) { const double y = 345 + i * 212; c.textAlign("left"); c.fillStyle("#33262a"); c.font("ArchivoBlack-Regular", 64); c.fillText(L[i][0], 64, y); c.fillStyle(i == 3 ? "#1f7a30" : "#b8241f"); c.font("ArchivoBlack-Regular", 78); c.fillText(std::string("→ ") + L[i][1], 64, y + 86); c.fillStyle("rgba(80,110,170,.35)"); c.fillRect(60, y + 112, 780, 4); } }); }
+  for (int i = 0; i < 4; i++) { const double y = 335 + i * 180; c.textAlign("left"); c.fillStyle("#33262a"); c.font("ArchivoBlack-Regular", 54); c.fillText(L[i][0], 64, y); c.fillStyle(i == 3 ? "#1f7a30" : "#b8241f"); c.font("ArchivoBlack-Regular", 66); c.fillText(std::string("→ ") + L[i][1], 64, y + 72); c.fillStyle("rgba(80,110,170,.35)"); c.fillRect(60, y + 100, 780, 4); } }); }
 P liste1() { Uc u = ictima("ckm", 1.3, true); auto& c = u.c; post(u.s, "SORU SORMAK", "TEHLİKELİ", KR, KI, GX + 0.5, -1.7, 2.62); c->key({.t = 0, .dur = 0, .face = "smug", .yaw = -0.35, .gaze = vec2{-0.7, 0.6}, .pitch = 0.1}).key({.t = 0.45, .dur = 0.14, .ease = "back", .face = "grin", .pitch = 0., .gaze = vec2{0, 0}, .yaw = -0.05, .tilt = -5, .pop = 0.6}).key({.t = 0.85, .dur = 0.12, .tilt = 4, .browR = 12}); c->blink({0.42});
   return u.s.go(kam({GX - 0.25, 1.4, GZ + 1.95}, {GX - 0.1, 1.28, GZ}, 62, 0.16)); }
-P liste2() { Stage s; s.w = yard("cityDay", "day"); temizle(s); N p = esya("pano", {0, 0, 0}, 1); p->add(decal(listeYazi(), 0.272, 0.356, {0, -0.015, 0.0215}, {.local = true})); N g = group(); p->scl = {3.1, 3.1, 3.1}; p->pos = {0.1, 1.45, 1.6}; p->rot = euler(-0.03, 0.05, -0.02); g->add(p); s.w->add(kutuphane::kur(g));
+P liste2() { Stage s; s.w = yard("cityDay", "day"); temizle(s); N p = esya("pano_bos", {0, 0, 0}, 1); p->add(decal(listeYazi(), 0.272, 0.356, {0, -0.015, 0.0215}, {.local = true})); N g = group(); p->scl = {3.1, 3.1, 3.1}; p->pos = {0.1, 1.45, 1.6}; p->rot = euler(-0.03, 0.05, -0.02); g->add(p); s.w->add(kutuphane::kur(g));
   return s.go({{.t = 0, .p = {0.1, 1.34, 3.35}, .look = vec3{0.1, 1.27, 1.6}, .fov = 62}, {.t = 0.05, .p = {0.1, 1.33, 3.05}, .look = vec3{0.1, 1.25, 1.6}, .fov = 62, .move = 2.6, .ease = "soft"}}); }
 
 // ------------------------------------------------------------------ görev
@@ -114,8 +114,8 @@ constexpr double WZ = -1.1;      // yemekhane duvarının ön yüzü
 Stage yemekhane(const std::string& lk, const std::string& tm, double ax = 0, std::vector<vec3> boya = {}) {
   Stage s; s.w = std::make_shared<World>(lk); dress(); breathe(*s.w, {.place = "field", .time = tm, .strength = 0.6}); temizle(s); N g = group(); g->add(esya("zemin_tas", {}, 1, {}, true)); g->add(esya("yemekhane", {ax, 0, WZ}, 1, {}, true)); hang(g, board("YEMEKHANE", "", "#4d5729", "#f4ecd6"), 2.3, 0.6, {ax - 0.2, 3.62, WZ + 0.06});
   for (auto& b : boya) g->add(esya("islak_boya", b, 1, {}, true)); s.w->add(kutuphane::kur(g)); s.w->nearShadow = {{0.5, 0.5, 0}, 12}; return s; }
-P duvar1() { Uc u = ictima("cm", 1.4, true); auto& c = u.c; post(u.s, "AFERİN", "GÜNDE 1 ADET", KR, KI, 1.3, -1.9, 2.66); c->key({.t = 0, .dur = 0, .talk = "shout"}).key({.t = 0.06, .dur = 0.14, .ease = "back", .face = "angry", .lean = -7, .handR = vec2{96, 30}, .pop = 0.9}).key({.t = 0.95, .dur = 0.08, .face = "stern", .talk = "off"}); u.m->key({.t = 0.1, .dur = 0.12, .ease = "back", .face = "happy", .pop = 0.8}).key({.t = 0.7, .dur = 0.12, .tilt = -5});
-  return u.s.go(kam({0.75, 1.46, 4.9}, {0.9, 1.34, GZ}, 62, 0.16)); }
+P duvar1() { Uc u = ictima("cm", 1.4, true, {1.5, 0, GZ}); auto& c = u.c; post(u.s, "AFERİN", "GÜNDE 1 ADET", KR, KI, 0.55, -1.9, 2.74); c->key({.t = 0, .dur = 0, .talk = "shout"}).key({.t = 0.06, .dur = 0.14, .ease = "back", .face = "angry", .lean = -7, .handR = vec2{96, 30}, .pop = 0.9}).key({.t = 0.95, .dur = 0.08, .face = "stern", .talk = "off"}); u.m->key({.t = 0.1, .dur = 0.12, .ease = "back", .face = "happy", .pop = 0.8}).key({.t = 0.7, .dur = 0.12, .tilt = -5});
+  return u.s.go(kam({0.32, 1.46, 5.6}, {0.36, 1.34, GZ}, 62, 0.16)); }
 P duvar2() { Stage s = yemekhane("cityDay", "day", -0.4); A m = s.who("max", {-0.55, 0, 0.6}), c = s.who("gus", {0.75, 0, 0.7}); liste(s, c, 2.4);
   c->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed", .yaw = -0.4, .talk = "shout"}).key({.t = 0.1, .dur = 0.14, .ease = "back", .handR = vec2{110, 50}, .tilt = 4, .pop = 0.7}).key({.t = 1.0, .dur = 0.14, .handR = vec2{96, -30}, .tilt = -4}).key({.t = 2.1, .dur = 0.08, .talk = "off"});
   m->key({.t = 0, .dur = 0, .face = "grin", .pose = "hipsHands", .yaw = 0.3}).key({.t = 0.3, .dur = 0.08, .face = "spot", .yaw = -0.3, .gaze = vec2{-0.8, -0.6}}).key({.t = 0.85, .dur = 0.12, .yaw = 0.35, .gaze = vec2{0.8, -0.6}}).key({.t = 1.35, .dur = 0.08, .ease = "back", .face = "shock", .pose = "seesIt", .yaw = 0.05, .gaze = vec2{0, 0}, .pop = 1}); m->blink({0.27, 1.32});
@@ -123,13 +123,13 @@ P duvar2() { Stage s = yemekhane("cityDay", "day", -0.4); A m = s.who("max", {-0
 P duvar3() { Stage s = yemekhane("cityDay", "day", -0.4); A c = s.who("gus", {0.55, 0, 0.5}), m = s.who("max", {-0.72, 0, 0.4});
   c->key({.t = 0, .dur = 0, .face = "mean", .pose = "relaxed", .yaw = -0.35, .talk = "calm"}).key({.t = 0.68, .dur = 0.14, .ease = "back", .lean = -5, .tilt = -4, .pop = 0.8}).key({.t = 1.3, .dur = 0.1, .face = "grin", .talk = "off"}); tut(*s.w, c, esya("rulo", {}, 1, {}, false), true, [](double t) { return vec3{-0.50, 0.92 + 0.16 * ease(clamp((t - 0.55) / 0.3), "back"), -0.15}; }, {-0.012, -0.58, 0.30}, 1.8, 0.478);
   m->key({.t = 0, .dur = 0, .face = "nervous", .pose = "stand", .yaw = 0.4, .sweat = 1}).key({.t = 0.75, .dur = 0.08, .ease = "back", .face = "shock", .lean = -5, .pop = 1}).key({.t = 1.3, .dur = 0.14, .face = "sad", .pose = "slump", .lean = 0.});
-  return s.go(kam({-0.05, 1.5, 3.25}, {-0.04, 1.38, 0.4}, 62, 0.16)); }
+  return s.go(kam({-0.07, 1.5, 3.8}, {-0.08, 1.42, 0.4}, 62, 0.16)); }
 
 // ------------------------------------------------------------------ izin
 P izin1() { Uc u = ictima("ck", 2.1); auto& c = u.c; post(u.s, "İZİN", "HAYAL DEĞİL", YE, "#f7efcf", 1.42, -1.9, 2.66);
   c->key({.t = 0, .dur = 0, .talk = "calm"}).key({.t = 0.6, .dur = 0.12, .face = "suspicious", .gaze = vec2{-0.8, 0}}).key({.t = 1.2, .dur = 0.1, .talk = "off"}).key({.t = 1.42, .dur = 0.14, .ease = "back", .face = "happy", .tilt = -5, .handR = vec2{86, -36}, .pop = 0.9, .talk = "happy"});
   u.k->key({.t = 0, .dur = 0, .yaw = 0.5}).key({.t = 1.62, .dur = 0.1, .ease = "back", .face = "surprised", .pop = 0.9}); u.k->blink({0.8});
-  return u.s.go(kam({1.4, 1.46, 4.1}, {1.45, 1.34, 0.4}, 62, 0.16)); }
+  return u.s.go(kam({1.5, 1.46, 4.5}, {1.52, 1.34, 0.4}, 62, 0.16)); }
 P izin2() { Uc u = ictima("km", 1.6); post(u.s, "İZİN", "HAYAL DEĞİL", YE, "#f7efcf", 0.0, -2.0, 2.72); u.k->key({.t = 0, .dur = 0, .face = "cheerful", .pose = "armsUp", .yaw = 0.05}).key({.t = 0.03, .dur = 0.14, .ease = "back", .pop = 1}).key({.t = 0.5, .dur = 0.14, .tilt = -6}).key({.t = 0.9, .dur = 0.14, .ease = "back", .tilt = 6, .pop = 0.7}); u.m->key({.t = 0, .dur = 0, .face = "shock", .yaw = 0.6}).key({.t = 0.75, .dur = 0.16, .face = "sad", .pose = "slump", .tilt = -6});
   return u.s.go(kam({0.1, 1.46, 3.25}, {0.03, 1.36, 0}, 64, 0.16)); }
 N valizli() { return esya("valiz", {}, 1.15); }
@@ -145,7 +145,7 @@ void rulola(Stage& s, const A& m, double to) {
 const vec3 BOYA{-1.52, 0.72, WZ - 0.002};
 Stage sonSet(const std::string& lk, const std::string& tm, A& m) { Stage s = yemekhane(lk, tm, 0.3, {BOYA}); m = s.who("max", {-0.22, 0, -0.42}, 0.35); N g = group(); g->add(esya("boya_kovasi", {-0.92, 0.16, -0.25}, 1, euler(0, 0.4, 0), true)); s.w->add(kutuphane::kur(g)); s.solid("boya kovası", {-0.92, 0, -0.25}, 0.2); return s; }
 P final1() { A m; Stage s = sonSet("cityDay", "day", m); m->key({.t = 0, .dur = 0, .face = "tired", .pose = "slump", .yaw = 0.25, .sweat = 1}).key({.t = 0.5, .dur = 0.1, .face = "spot", .yaw = 0.5, .gaze = vec2{0.9, -0.3}}).key({.t = 0.95, .dur = 0.12, .ease = "back", .face = "nervousPeak", .yaw = 0.1, .gaze = vec2{0, 0}, .pop = 0.7}); rulola(s, m, 1.6);
-  return s.go(kam({0.15, 1.52, 2.75}, {0.08, 1.42, -0.4}, 64, 0.16)); }
+  return s.go(kam({0.05, 1.52, 3.3}, {-0.05, 1.5, -0.4}, 64, 0.1)); }
 P final2() { A m; Stage s = sonSet("dusk", "golden", m); A k = s.who("leo", {1.5, 0, 0.55}, -0.2); N g = group(); hang(g, board("DİKKAT", "TAZE BOYA", KR, KI), 0.9, 0.5, {2.0, 2.45, WZ + 0.05}); s.w->add(kutuphane::kur(g));
   k->key({.t = 0, .dur = 0, .face = "happy", .pose = "wave", .yaw = -0.35}).key({.t = 0.05, .dur = 0.14, .ease = "back", .pop = 0.8}).key({.t = 0.55, .dur = 0.14, .tilt = -6}).key({.t = 1.0, .dur = 0.12, .ease = "back", .face = "wink", .tilt = 5, .pop = 0.6}); hold(*s.w, k, valizli(), true, [](double) { return vec3{-0.50, 0.56, -0.2}; }, {0, 0.30, 0}, 0, 1.8);
   m->key({.t = 0, .dur = 0, .face = "sad", .pose = "slump", .yaw = 0.5, .gaze = vec2{0.9, 0.1}, .sweat = 1}).key({.t = 1.0, .dur = 0.12, .ease = "back", .face = "nervousPeak", .yaw = 0.1, .gaze = vec2{0, 0}, .pop = 0.7}); rulola(s, m, 1.8);

@@ -180,6 +180,13 @@ def pano():
         if i < 2: tube([(-.108, -.024, z), (-.1, -.024, z - .008), (-.084, -.024, z + .016)], .003, red, 6, smooth=False)
     rbox((.13, .022, .04), (0, -.016, .2), met, .008); rbox((.15, .012, .018), (0, -.022, .178), met, .005); tube([(-.03, -.016, .215), (-.022, -.02, .245), (.022, -.02, .245), (.03, -.016, .215)], .005, met, 8); lathe([(0, -.05), (.009, -.05), (.009, .05), (0, .05)], red, (0, -.032, .197), (0, PI / 2, 0), 16)
     lathe([(0, -.09), (.0015, -.088), (.007, -.068), (.007, .05), (.0085, .052), (.0085, .075), (0, .08)], pen, (.155, -.02, .07), (0, .06, 0), 14); tube([(.155, -.03, .14), (.155, -.034, .11), (.153, -.03, .085)], .002, met, 6)
+def pano_bos():
+    """Yakın plan için kıskaçlı altlık: kâğıdı düz ve boş, yazı z yüzüne çıkartmayla gelir."""
+    w, w2, pap, pap2, met, red, ink, pen = mat("#b8763a"), mat("#9a5f2c"), mat("#fff3d2"), mat("#e2d3ac"), mat("#c9ced2", .3, 0, .35), mat("#d8352a"), mat("#55606a"), mat("#2f5fb0")
+    rbox((.34, .018, .44), (0, 0, 0), w, .012, seg=4); rbox((.345, .008, .445), (0, .006, 0), w2, .004)
+    rbox((.285, .004, .37), (.004, -.012, -.018), pap2, .0008, (0, .018, 0)); rbox((.28, .004, .365), (0, -.0165, -.015), pap, .0008)
+    rbox((.13, .022, .04), (0, -.016, .2), met, .008); rbox((.15, .012, .018), (0, -.022, .178), met, .005); tube([(-.03, -.016, .215), (-.022, -.02, .245), (.022, -.02, .245), (.03, -.016, .215)], .005, met, 8); lathe([(0, -.05), (.009, -.05), (.009, .05), (0, .05)], red, (0, -.032, .197), (0, PI / 2, 0), 16)
+    lathe([(0, -.09), (.0015, -.088), (.007, -.068), (.007, .05), (.0085, .052), (.0085, .075), (0, .08)], pen, (.155, -.02, .07), (0, .06, 0), 14); tube([(.155, -.03, .14), (.155, -.034, .11), (.153, -.03, .085)], .002, met, 6)
 def cetvel():
     y, ink, met = mat("#f2c43a"), mat("#4a3424"), mat("#c9ced2", .35, 0, .3); rbox((.056, .012, .62), (0, 0, 0), y, .004); rbox((.006, .014, .615), (-.028, 0, 0), met, .002)
     for i in range(29): L = .03 if i % 5 == 0 else .016; rbox((L, .002, .0035 if i % 5 else .0055), (-.023 + L / 2, -.0065, -.28 + i * .02), ink, .0005)
@@ -309,7 +316,7 @@ def export(name):
         f.write(f"ESYA1 {len(parts)}\n".encode()); tot = 0
         for k, (vs, idx, _) in parts.items(): f.write(f"{k.replace('|', ' ')} {len(vs)} {len(idx)}\n".encode()); f.write(b"".join(struct.pack("<6f", *v) for v in vs)); f.write(struct.pack(f"<{len(idx)}I", *idx)); tot += len(idx) // 3
     print(f"OK {name}: {tot} üçgen, {len(parts)} malzeme")
-ALL = [kova, cam, kozalak, bot, valiz, takvim, pano, cetvel, tabak, saat, ranza, fener, supurge, kazan, kelebek_kanat, kelebek_govde, tabela, direk, direk_dip, cay, kavanoz, agac,
+ALL = [kova, cam, kozalak, bot, valiz, takvim, pano, pano_bos, cetvel, tabak, saat, ranza, fener, supurge, kazan, kelebek_kanat, kelebek_govde, tabela, direk, direk_dip, cay, kavanoz, agac,
        kisla, zemin_tas, zemin_tahta, oda_duvar, pencere, tezgah, raf, ilan_panosu, kenar_tasi, sokak_lambasi, bank, cop_kovasi, cuval, rulo, duvar, radyator, tavan_lambasi, saksi, cimen,
        berber_koltugu, berber_aynasi, berber_tezgahi, vantilator, vantilator_kanat, vantilator_kafes, berber_diregi, makas_acik, makas_kapali, tarak, el_aynasi, peruk, bez, para, zemin_dama, berber_cephe, onluk, kasket, vantilator_ayak, vantilator_bas,
        ahsap_evler, arnavut_kaldirimi, tahta_sahne, trampet, tokmak, zurna, kepce, cekic, ekmek, fici, mese_masa, meclis_duvari, tahta_araba, araba_tekeri, dag_yolu,

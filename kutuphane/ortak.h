@@ -56,7 +56,7 @@ std::shared_ptr<World> yard(const std::string& lk, const std::string& tm, bool l
   N s = group(); const double Z = -8.2; kutuphane::avlu(s, lit); s->add(decal(sign("KOĞUŞ", "", "#4d5729"), 1.9, 0.5, {1.04, 3.42, Z + 0.24}, {}));
   s->add(decal(sign("İÇTİMA", "07.00", "#4d5729"), 1.78, 0.97, {-3.85, 1.95, -5.325}, {})); s->add(decal(sign("ŞAFAK", "87", "#8f3b2c"), 1.56, 0.85, {4.5, 1.716, -5.125}, {}));
   w->add(kutuphane::kur(s));
-  for (int i = 0; i < 6; i++) w->add(kutuphane::kur(esya("agac", {(i % 2 ? 1 : -1) * (7.2 + (i / 2) * 3.4), 0, -6.9 + (i / 2) * 0.5}, 1.25 + (i % 3) * 0.12, euler(0, i * 1.3, 0), true)));
+  for (int i = 0; i < 6; i++) w->add(kutuphane::kur(esya("agac", {(i % 2 ? 1 : -1) * (7.2 + (i / 2) * 3.4), 0, -6.45 + (i / 2) * 0.5}, 1.25 + (i % 3) * 0.12, euler(0, i * 1.3, 0), true)));
   w->nearShadow = {{0.6, 0.5, 0}, 12}; w->farShadow.at = {0, 0, -4}; return w;
 }
 
