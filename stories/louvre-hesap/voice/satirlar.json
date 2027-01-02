@@ -1,0 +1,22 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Otuz saniye. Sonraki tablo.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Louvre'daki her eseri görmek ne kadar sürer?", "plan": 2.4},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternete göre yüz gün. Hesaplayalım.", "plan": 5.9, "altyazi": "İnternete göre 100 gün. Hesaplayalım."},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Müzede sergilenen eser sayısı yaklaşık otuz beş bin.", "plan": 8.5, "altyazi": "Müzede sergilenen eser sayısı yaklaşık 35.000."},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Her birine otuz saniye, günde sekiz saat: otuz altı gün.", "plan": 12.5},
+ {"id": "L06", "satir": "L06", "kim": "anlatici", "text": "Yüz gün için her esere bir dakika yirmi saniye durmanız gerekir.", "plan": 17.4},
+ {"id": "K01", "satir": "K01", "kim": "turist", "text": "Bir bilet lütfen.", "plan": 22.7},
+ {"id": "K02", "satir": "K02", "kim": "gorevli", "text": "Avrupa'dan mı geliyorsunuz?", "plan": 24.5},
+ {"id": "K03", "satir": "K03", "kim": "turist", "text": "Hayır, Türkiye'den.", "plan": 26.3},
+ {"id": "K04", "satir": "K04", "kim": "gorevli", "text": "O zaman otuz iki euro.", "plan": 27.6, "altyazi": "O zaman 32 euro."},
+ {"id": "L07", "satir": "L07", "kim": "anlatici", "text": "Bu, dünyanın en çok ziyaret edilen müzesinin bilet hesabının hikâyesi.", "plan": 30.3},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Louvre'un koleksiyonunda yaklaşık beş yüz bin parça var. Çoğu depoda.", "plan": 38.0, "altyazi": "Louvre'un koleksiyonunda yaklaşık 500.000 parça var. Çoğu depoda."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Sergilenen yaklaşık otuz beş bin. On parçanın biri bile değil.", "plan": 42.8, "altyazi": "Sergilenen yaklaşık 35.000. On parçanın biri bile değil."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Yüz gün iddiasının nereden çıktığı belli değil. Ama hesap ortada.", "plan": 47.7},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Hepsini görmek isteyen birine en az bir ay lazım.", "plan": 52.5},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Ve bilet. İki bin yirmi altı başından beri Avrupa Ekonomik Alanı dışından gelen otuz iki euro ödüyor.", "plan": 56.9, "altyazi": "Ve bilet. 2026 başından beri Avrupa Ekonomik Alanı dışından gelen 32 euro ödüyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Avrupalılar yirmi iki euro.", "plan": 64.9, "altyazi": "Avrupalılar 22 euro."},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Müze, aradaki farkın yenileme işlerine gideceğini söylüyor.", "plan": 67.1},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Otuz altı günlük gezi, otuz altı bilet demek. Türkiye'den gelen için bin yüz elli iki euro.", "plan": 70.6, "altyazi": "Otuz altı günlük gezi, otuz altı bilet demek. Türkiye'den gelen için 1.152 euro."},
+ {"id": "D09", "satir": "D09", "kim": "anlatici", "text": "Otuz saniye. Sonraki tablo.", "plan": 78.1}
+]

@@ -1,0 +1,15 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Karayipler'de küçük bir ada.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Dünyada adını bir kadından alan tek ülke.", "plan": 2.4},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "Adı Saint Lucia. İnternetteki bilgi doğru: adını tarihî bir kadından, Sirakuzalı Lucia'dan alıyor.", "plan": 5.9},
+ {"id": "K01", "satir": "K01", "kim": "diplomat_a", "text": "Ada bizim.", "plan": 12.1},
+ {"id": "K02", "satir": "K02", "kim": "diplomat_b", "text": "Geçen antlaşmada bizimdi.", "plan": 13.5},
+ {"id": "K03", "satir": "K03", "kim": "diplomat_a", "text": "O zaman bir sonrakinde yine bizim.", "plan": 15.3},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir adanın, ve bitmeyen bir pazarlığın hikâyesi.", "plan": 18.4},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Adayı Fransa da istiyor, İngiltere de. İyi bir limanı ve tam doğru bir yeri var.", "plan": 25.2},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Ada iki ülke arasında tam on dört kez el değiştiriyor.", "plan": 32.3, "altyazi": "Ada iki ülke arasında tam 14 kez el değiştiriyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Bu yüzden ona bir lakap takılıyor: Batı Hint Adalarının Helen'i. Uğruna savaşılan güzel.", "plan": 37.1},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Bin sekiz yüz on dörtte ada kesin olarak İngiltere'ye kalıyor.", "plan": 43.4, "altyazi": "1814'te ada kesin olarak İngiltere'ye kalıyor."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Ve bin dokuz yüz yetmiş dokuzda bağımsız oluyor. Bu kez el değiştirmiyor: kendi elinde kalıyor.", "plan": 48.2, "altyazi": "Ve 1979'da bağımsız oluyor. Bu kez el değiştirmiyor: kendi elinde kalıyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Karayipler'de küçük bir ada. Adı bir kadının.", "plan": 55.3}
+]

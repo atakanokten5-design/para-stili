@@ -1,0 +1,17 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Her sabah aynı hareket. Kapak açılır, deodorant sürülür.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Peki ya hiç kokmuyorsanız?", "plan": 4.2},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: Korelilerin çoğunda koltuk altı kokusu yok. Bu kısmen doğru.", "plan": 6.4},
+ {"id": "K01", "satir": "K01", "kim": "musteri", "text": "Bir deodorant alayım.", "plan": 11.7},
+ {"id": "K02", "satir": "K02", "kim": "eczaci", "text": "Kokuyor musunuz?", "plan": 13.5},
+ {"id": "K03", "satir": "K03", "kim": "musteri", "text": "Hiç bilmiyorum. Herkes alıyor.", "plan": 14.8},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu, bir genin ve onu bilmeden alınan bir ürünün hikâyesi.", "plan": 17.1},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Kokunun anahtarı ABCC11 adlı bir gende. Tek bir harf değişince ter kokusuz oluyor.", "plan": 24.8},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Aynı harf kulak kirini de değiştiriyor: ıslak yerine kuru.", "plan": 31.0},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Bu kokusuz hâl Doğu Asya'da çok yaygın, Kore'de en yaygın yerlerden biri.", "plan": 35.4},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "İnternetteki yüzde sıfır virgül sıfır sıfır altı rakamının kaynağını ise bulamadık.", "plan": 41.1, "altyazi": "İnternetteki %0,006 rakamının kaynağını ise bulamadık."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "İki bin on üçte Bristol Üniversitesi İngiltere'de altı bin dört yüz doksan beş kadına bakıyor.", "plan": 46.4, "altyazi": "2013'te Bristol Üniversitesi İngiltere'de 6.495 kadına bakıyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Yüzde ikisi kokusuz geni taşıyor. Ve onların yüzde yetmiş sekizi neredeyse her gün deodorant kullanıyor.", "plan": 53.5, "altyazi": "Yüzde ikisi kokusuz geni taşıyor. Ve onların %78'i neredeyse her gün deodorant kullanıyor."},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Araştırmacıların önerisi basit: kulak kirine bakın. Kuruysa, belki bu paraya gerek yok.", "plan": 60.6},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Ama her sabah, yine aynı hareket.", "plan": 66.3}
+]

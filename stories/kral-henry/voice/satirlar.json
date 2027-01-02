@@ -1,0 +1,16 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir gümüş sikke. Üstünde bir kral. Ve kralın burnu bakır.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Kral İngiltere'nin sekizinci Henry'si.", "plan": 5.1},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternette onun hakkında üç bilgi dolaşıyor: baltayla uyurmuş, yetmiş bin kişi öldürtmüş, altı bin beş yüz silahı varmış.", "plan": 7.3},
+ {"id": "K01", "satir": "K01", "kim": "cirak", "text": "Usta, bu gümüş neden kırmızı?", "plan": 15.7},
+ {"id": "K02", "satir": "K02", "kim": "darphaneci", "text": "Kral savaşa gidiyor. Gümüş yetmiyor.", "plan": 18.4},
+ {"id": "K03", "satir": "K03", "kim": "cirak", "text": "Yani içi bakır mı?", "plan": 21.1},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu üç bilginin, ve bir sikkenin hikâyesi.", "plan": 23.4},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Önce balta. Kralın baltayla uyuduğunu gösteren bir kaynak bulamadık.", "plan": 29.7},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Sonra yetmiş bin. Rakam bin beş yüz yetmiş yedide William Harrison'ın kitabından geliyor; kaynak göstermiyor.", "plan": 34.1, "altyazi": "Sonra yetmiş bin. Rakam 1577'de William Harrison'ın kitabından geliyor; kaynak göstermiyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Harrison aynı yerde yılda üç dört yüz idamdan söz ediyor. Otuz sekiz yıllık saltanatta bu, yetmiş bine yetmez.", "plan": 41.2},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Silahlar? Kral ölünce bin beş yüz kırk yedide bütün eşyası sayılıyor; bu envanter gerçek. Ama altı bin beş yüz rakamını doğrulayamadık.", "plan": 49.7, "altyazi": "Silahlar? Kral ölünce 1547'de bütün eşyası sayılıyor; bu envanter gerçek. Ama altı bin beş yüz rakamını doğrulayamadık."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Kesin olan ise para. Bin beş yüz kırk dörtten itibaren sikkelerin gümüşü azaltılıyor, yerine bakır giriyor.", "plan": 59.5, "altyazi": "Kesin olan ise para. 1544'ten itibaren sikkelerin gümüşü azaltılıyor, yerine bakır giriyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Sikke elden ele aşındıkça kralın burnunda bakır görünüyor. Halk ona 'Bakır Burun' diyor.", "plan": 67.0},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Baltası belirsiz, rakamı tartışmalı. Burnu ise bakır.", "plan": 73.2}
+]

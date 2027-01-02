@@ -1,0 +1,16 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Gece yarısı. Ekranlarda yılanlar var.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Bu odada biri, yılanların depremi haber vermesini bekliyor.", "plan": 2.9},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "Çin, Nanning, iki bin altı. Deprem bürosu yılan çiftliklerine kamera kuruyor.", "plan": 6.8, "altyazi": "Çin, Nanning, 2006. Deprem bürosu yılan çiftliklerine kamera kuruyor."},
+ {"id": "K01", "satir": "K01", "kim": "nobetci", "text": "Şuna bak, duvara vuruyor!", "plan": 12.1},
+ {"id": "K02", "satir": "K02", "kim": "muhendis", "text": "Deprem mi geliyor?", "plan": 14.4},
+ {"id": "K03", "satir": "K03", "kim": "nobetci", "text": "Ya da sadece aç.", "plan": 16.2},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir iddianın, ve onu sınamanın hikâyesi.", "plan": 18.4},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Büronun müdürü diyor ki: yılanlar depremi yüz yirmi kilometreden, üç beş gün önceden sezer.", "plan": 24.8, "altyazi": "Büronun müdürü diyor ki: yılanlar depremi 120 kilometreden, üç beş gün önceden sezer."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "İnternetteki 'beş gün' bilgisi buradan geliyor. Ama hangi ölçüme dayandığını söylemiyor.", "plan": 31.4},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Fikir eski. Bin dokuz yüz yetmiş beş, Haicheng. Kışın ortasında yılanların topraktan çıktığı anlatılıyor.", "plan": 36.7, "altyazi": "Fikir eski. 1975, Haicheng. Kışın ortasında yılanların topraktan çıktığı anlatılıyor."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Yetkililer şehri boşaltıyor. Ve birkaç saat sonra büyük deprem geliyor.", "plan": 43.3},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Ama sonradan inceleyen bilim insanlarına göre asıl işaret yılanlar değil, öncü sarsıntılardı.", "plan": 48.2},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "ABD Jeoloji Araştırmaları Kurumu açık: hayvan davranışıyla deprem arasında tekrarlanabilir bir bağ hiç kurulamadı.", "plan": 53.9},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Ekranlar yine de açık. Gece yarısı, yılanlar izleniyor.", "plan": 60.6}
+]

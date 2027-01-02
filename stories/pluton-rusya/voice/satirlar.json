@@ -1,0 +1,16 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir terazi. Bir yanda Rusya, öbür yanda Plüton.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Okulda öğrendiğimiz: Rusya daha geniş.", "plan": 4.2},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi bu rakamlara dayanıyor. Ama ikinci rakam eskidi.", "plan": 6.8},
+ {"id": "K01", "satir": "K01", "kim": "ogrenci", "text": "Hocam, Plüton küçük değil miydi?", "plan": 11.2},
+ {"id": "K02", "satir": "K02", "kim": "ogretmen", "text": "Küçüktü. Sonra biri gidip ölçtü.", "plan": 13.9},
+ {"id": "K03", "satir": "K03", "kim": "ogrenci", "text": "Kim gitti ki oraya?", "plan": 16.6},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir ölçümün, ve yaklaşık yedi yüz seksen milyon dolarlık bir yolculuğun hikâyesi.", "plan": 18.9},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "İki bin altı. NASA'nın New Horizons aracı Plüton'a doğru yola çıkıyor.", "plan": 27.9, "altyazi": "2006. NASA'nın New Horizons aracı Plüton'a doğru yola çıkıyor."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Dokuz buçuk yıl sonra, on dört Temmuz iki bin on beşte Plüton'un yanından geçiyor.", "plan": 33.2, "altyazi": "Dokuz buçuk yıl sonra, 14 Temmuz 2015'te Plüton'un yanından geçiyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "İlk kez net ölçüyor: Plüton'un yarıçapı bin yüz seksen sekiz kilometre. Düşünülenden büyük.", "plan": 39.8, "altyazi": "İlk kez net ölçüyor: Plüton'un yarıçapı 1.188 kilometre. Düşünülenden büyük."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Bu da yaklaşık on yedi virgül yedi milyon kilometrekare yüzey demek. Rusya on yedi virgül bir.", "plan": 46.0, "altyazi": "Bu da yaklaşık 17,7 milyon kilometrekare yüzey demek. Rusya 17,1."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Yani bugün doğrusu tersi: Plüton, Rusya'dan biraz daha geniş.", "plan": 53.6},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Görevin maliyeti yaklaşık yedi yüz seksen milyon dolar. Bir ders kitabı satırını değiştirmek için uzun bir yol.", "plan": 58.0},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Terazi hâlâ orada. Sadece öbür yana eğik.", "plan": 66.0}
+]

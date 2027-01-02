@@ -1,0 +1,17 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Seattle. Bir adam yüzünde mağara adamı maskesiyle kampüste yürüyor.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Ve kargalar ona bağırıyor.", "plan": 4.7},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: kargalar hep aynı insanlara kin besler. Bu doğru.", "plan": 6.8},
+ {"id": "K01", "satir": "K01", "kim": "ogrenci", "text": "Hocam, bu kargalar neden bize bağırıyor?", "plan": 11.7},
+ {"id": "K02", "satir": "K02", "kim": "hoca", "text": "Bize değil. Maskeye.", "plan": 14.8},
+ {"id": "K03", "satir": "K03", "kim": "ogrenci", "text": "Ama maskeyi siz taktınız!", "plan": 16.6},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir maskenin, ve kargaların hafızasının hikâyesi.", "plan": 18.9},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "İki bin altı. Biyolog John Marzluff kampüste yedi kargayı yakalatıyor. Yakalayan kişi mağara adamı maskeli.", "plan": 25.2, "altyazi": "2006. Biyolog John Marzluff kampüste yedi kargayı yakalatıyor. Yakalayan kişi mağara adamı maskeli."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Kargalar zarar görmeden bırakılıyor. Ama maskeyi unutmuyorlar.", "plan": 32.3},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Maske her çıktığında azar daha da büyüyor. O gün orada olmayan kargalar da bağırıyor: öğrenmişler.", "plan": 35.8},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "İkinci, zararsız bir maskeye ise kimse aldırmıyor.", "plan": 42.9},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Azar ancak on yedi yıl sonra, iki bin yirmi üçte tamamen kesiliyor.", "plan": 46.4, "altyazi": "Azar ancak 17 yıl sonra, 2023'te tamamen kesiliyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Bu akıl paraya da dönüşmek istedi. İki bin yirmi iki, İsveç: kargalara izmarit toplatıp karşılığında yem veren bir girişim.", "plan": 52.1, "altyazi": "Bu akıl paraya da dönüşmek istedi. 2022, İsveç: kargalara izmarit toplatıp karşılığında yem veren bir girişim."},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Temizlik masrafını yüzde yetmiş beş düşürme iddiası, kurucunun tahminiydi. Şirket sonunda kapandı.", "plan": 61.0, "altyazi": "Temizlik masrafını %75 düşürme iddiası, kurucunun tahminiydi. Şirket sonunda kapandı."},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Kargalar ise yüzleri hâlâ hatırlıyor.", "plan": 66.8}
+]

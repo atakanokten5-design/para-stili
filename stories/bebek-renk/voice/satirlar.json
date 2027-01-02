@@ -1,0 +1,15 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir bebek odası. Beşiğin üstünde siyah beyaz kartlar.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Çünkü bebekler siyah beyaz görürmüş. Öyle mi?", "plan": 4.2},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi yanlış. Yenidoğanlar renk görür; sadece soluk ve bulanık.", "plan": 7.8},
+ {"id": "K01", "satir": "K01", "kim": "baba", "text": "Gri olanı alsın, nasılsa renk görmüyor.", "plan": 12.6},
+ {"id": "K02", "satir": "K02", "kim": "anne", "text": "Bak, kırmızıya dönüyor.", "plan": 15.8},
+ {"id": "K03", "satir": "K03", "kim": "baba", "text": "Tesadüf.", "plan": 17.6},
+ {"id": "K04", "satir": "K04", "kim": "anne", "text": "Üç kere mi?", "plan": 18.4},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir yanlış bilginin, ve gelişen bir gözün hikâyesi.", "plan": 20.2},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Doğduğumuzda gözümüzün ve beynimizin görme bölgesi henüz gelişiyor. Keskinlik düşük, kontrast zayıf.", "plan": 27.4},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Ama renkler orada. Önce yoğun kırmızı fark ediliyor. Tam renkli görme iki üç ayda oturuyor.", "plan": 33.2},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "İki bin on yedide Sussex Üniversitesi bir şey daha gösteriyor: dört altı aylık bebekler renkleri gruplara ayırmaya başlıyor.", "plan": 40.3, "altyazi": "2017'de Sussex Üniversitesi bir şey daha gösteriyor: dört altı aylık bebekler renkleri gruplara ayırmaya başlıyor."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Peki siyah beyaz kartlar? İşe yarıyorlar, ama renk görmedikleri için değil. Bulanık bir gözde en güçlü işaret, yüksek kontrast.", "plan": 48.8},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Bir bebek odası. Beşiğin üstünde siyah beyaz kartlar. Ve bir kırmızı top.", "plan": 57.6}
+]

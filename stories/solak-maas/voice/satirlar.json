@@ -1,0 +1,15 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Sol elle atılan bir imza. Mürekkep yine bulaştı.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Dünyada her on kişiden biri solak.", "plan": 4.2},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: erkeklerin solak olma olasılığı yüzde yirmi üç daha fazla. Bu doğru.", "plan": 7.3},
+ {"id": "K01", "satir": "K01", "kim": "calisan", "text": "Benimki neden daha az?", "plan": 13.5},
+ {"id": "K02", "satir": "K02", "kim": "muhasebeci", "text": "Bilmem. Belki solaksınızdır.", "plan": 15.8},
+ {"id": "K03", "satir": "K03", "kim": "calisan", "text": "Bu bir sebep mi?", "plan": 17.6},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir elin, ve bir maaş araştırmasının hikâyesi.", "plan": 19.8},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "İki bin sekizde yüzlerce çalışmayı birleştiren bir analiz yapılıyor.", "plan": 26.6, "altyazi": "2008'de yüzlerce çalışmayı birleştiren bir analiz yapılıyor."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Sonuç: erkeklerin solak olma olasılığı kadınlarınkinin bir virgül yirmi üç katı.", "plan": 30.9, "altyazi": "Sonuç: erkeklerin solak olma olasılığı kadınlarınkinin 1,23 katı."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Dünya ise sağ eller için yapılmış. Makas, defter, kapı kolu.", "plan": 36.2},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "İki bin on dörtte Harvard'dan iktisatçı Joshua Goodman bir şey daha buluyor: solaklar ortalama yüzde on, on iki daha az kazanıyor.", "plan": 41.1, "altyazi": "2014'te Harvard'dan iktisatçı Joshua Goodman bir şey daha buluyor: solaklar ortalama yüzde on, on iki daha az kazanıyor."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Ama dikkat: fark, hesabın nasıl yapıldığına göre küçülüyor. Kesin bir 'solak cezası' yok.", "plan": 50.9},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Sol elle atılan bir imza. Mürekkep, her zamanki gibi.", "plan": 57.1}
+]

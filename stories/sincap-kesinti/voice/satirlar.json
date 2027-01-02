@@ -1,0 +1,21 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir sincap, bir tel ve bir kıvılcım.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Bütün mahalle karanlıkta.", "plan": 3.8},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternete göre Amerika'daki elektrik kesintilerinin yüzde yirmisi sincaplardan.", "plan": 5.5, "altyazi": "İnternete göre Amerika'daki elektrik kesintilerinin %20'si sincaplardan."},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Gerçek tablo biraz farklı. Kamu elektrik şirketlerinin verisinde sincaplar ülke genelinde üçüncü sırada.", "plan": 9.4},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Yüzde yirmiye yaklaşan yer yalnız Orta Batı: yüzde on dokuz virgül iki.", "plan": 15.6, "altyazi": "%20'ye yaklaşan yer yalnız Orta Batı: %19,2."},
+ {"id": "K01", "satir": "K01", "kim": "operator", "text": "Arıza var. Yine trafo.", "plan": 21.4},
+ {"id": "K02", "satir": "K02", "kim": "tekniker", "text": "Kim yaptı? Bir hacker mı?", "plan": 23.6},
+ {"id": "K03", "satir": "K03", "kim": "operator", "text": "Hayır. Sincap.", "plan": 26.3},
+ {"id": "L06", "satir": "L06", "kim": "anlatici", "text": "Bu, siber saldırıdan korkan bir ülkenin asıl düşmanını sayan adamın hikâyesi.", "plan": 27.7},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Güvenlik araştırmacısı Cris Thomas bir proje başlatıyor: Siber Sincap Bir.", "plan": 35.8},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Haberlere yansıyan her hayvan kaynaklı kesintiyi tek tek kaydediyor.", "plan": 40.6},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "İki bin on yedi başında liste bin yedi yüz elli üç kesintiye ulaşıyor.", "plan": 45.0, "altyazi": "2017 başında liste 1.753 kesintiye ulaşıyor."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Bunların sekiz yüz yetmiş dokuzu sincap. Sonra kuşlar: dört yüz otuz dört.", "plan": 51.2, "altyazi": "Bunların 879'u sincap. Sonra kuşlar: 434."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Yılanlar seksen üç, rakunlar yetmiş iki.", "plan": 57.0, "altyazi": "Yılanlar 83, rakunlar 72."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Thomas'ın hesabına göre bu kesintilerden etkilenen insan sayısı dört milyon yedi yüz bini aşıyor.", "plan": 60.0, "altyazi": "Thomas'ın hesabına göre bu kesintilerden etkilenen insan sayısı 4,7 milyonu aşıyor."},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Neden sincap? Çünkü ön dişleri hiç durmadan uzar. Kemirmek zorundadır.", "plan": 66.7},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Kablonun kılıfı da ona göre kemirilecek bir dal.", "plan": 71.5},
+ {"id": "D09", "satir": "D09", "kim": "anlatici", "text": "Şirketler tellere plastik kalkanlar takıyor. Sincaplar yine de bir yol buluyor.", "plan": 75.5},
+ {"id": "D10", "satir": "D10", "kim": "anlatici", "text": "Şebekeyi en sık kesen bir hacker değil. Kuyruğunu sallayan küçük bir hayvan.", "plan": 80.8}
+]

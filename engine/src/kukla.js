@@ -263,7 +263,8 @@ export function drawKukla(g, spec, pose = {}, x = 0, y = 0, R = 100) {
     g.beginPath(); g.moveTo(hx - .14, hy - .06); g.lineTo(hx + .14, hy - .06); g.stroke();
   }
   // hair on top
-  if (H.style === 'short' || H.style === 'side' || H.style === 'fringe') {
+  if (H.style === 'topuz' && !S.hat) { g.beginPath(); g.arc(0, hy - 1.15, .42, 0, 7); outlined(g, H.col, 1, .06); }
+  if (H.style === 'short' || H.style === 'side' || H.style === 'fringe' || H.style === 'topuz') {
     g.beginPath();
     if (H.style === 'side') { g.moveTo(-1.0, hy - .05); g.quadraticCurveTo(-1.05, hy - 1.05, -.1, hy - 1.1); g.quadraticCurveTo(.9, hy - 1.1, 1.02, hy - .1); g.quadraticCurveTo(.7, hy - .62, .15, hy - .68); g.quadraticCurveTo(-.5, hy - .62, -1.0, hy - .05); }
     else if (H.style === 'fringe') { g.moveTo(-1.0, hy + .05); g.quadraticCurveTo(-1.08, hy - .55, -.75, hy - .55); g.lineTo(-.7, hy - .25); g.quadraticCurveTo(-.95, hy - .1, -1.0, hy + .05); g.moveTo(1.0, hy + .05); g.quadraticCurveTo(1.08, hy - .55, .75, hy - .55); g.lineTo(.7, hy - .25); g.quadraticCurveTo(.95, hy - .1, 1.0, hy + .05); }
@@ -288,6 +289,20 @@ export function drawKukla(g, spec, pose = {}, x = 0, y = 0, R = 100) {
       if (T.plume) { g.beginPath(); g.moveTo(.4, hy - 1.2); g.bezierCurveTo(1.0, hy - 2.1, 1.7, hy - 1.8, 1.85, hy - 1.15); g.bezierCurveTo(1.4, hy - 1.5, .9, hy - 1.45, .5, hy - 1.0); g.closePath(); outlined(g, T.plume, 1, .05); }
     } else if (T.style === 'skullcap') {
       g.beginPath(); g.arc(0, hy - .3, .78, Math.PI * 1.08, Math.PI * 1.92); g.closePath(); outlined(g, T.col, 1, .06);
+    } else if (T.style === 'kep') {          // 1900s uniform cap: flat crown, band, short black visor, a small brass badge
+      g.beginPath(); g.moveTo(-.95, hy - .62); g.lineTo(-1.08, hy - 1.28); g.quadraticCurveTo(0, hy - 1.5, 1.08, hy - 1.28); g.lineTo(.95, hy - .62); g.closePath(); outlined(g, T.col, 1);
+      g.fillStyle = T.band ?? shade(T.col, .7); g.beginPath(); g.moveTo(-.96, hy - .66); g.lineTo(-.99, hy - .9); g.lineTo(.99, hy - .9); g.lineTo(.96, hy - .66); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(-.98, hy - .64); g.quadraticCurveTo(0, hy - .42, .98, hy - .64); g.quadraticCurveTo(0, hy - .58, -.98, hy - .64); outlined(g, '#1a1614', 1, .05);
+      g.beginPath(); g.ellipse(0, hy - 1.08, .16, .12, 0, 0, 7); outlined(g, T.badge ?? '#d8b45a', 1, .035);
+    } else if (T.style === 'melon') {        // bowler: round crown, narrow curled brim
+      g.beginPath(); g.ellipse(0, hy - .78, 1.3, .2, 0, 0, Math.PI * 2); outlined(g, T.col, 1);
+      g.beginPath(); g.moveTo(-.82, hy - .8); g.bezierCurveTo(-.86, hy - 1.95, .86, hy - 1.95, .82, hy - .8); g.closePath(); outlined(g, shade(T.col, 1.12), 1);
+      g.fillStyle = T.band ?? shade(T.col, .6); g.fillRect(-.8, hy - 1.0, 1.6, .17);
+    } else if (T.style === 'kadin') {        // 1910s lady's hat: wide soft brim, low crown, ribbon and a flower
+      g.beginPath(); g.ellipse(0, hy - .75, 1.75, .34, .05, 0, Math.PI * 2); outlined(g, T.col, 1);
+      g.beginPath(); g.moveTo(-.8, hy - .82); g.quadraticCurveTo(-.75, hy - 1.55, 0, hy - 1.55); g.quadraticCurveTo(.75, hy - 1.55, .8, hy - .82); g.closePath(); outlined(g, shade(T.col, 1.08), 1);
+      g.fillStyle = T.band ?? '#8e2420'; g.beginPath(); g.moveTo(-.8, hy - .86); g.lineTo(-.78, hy - 1.06); g.lineTo(.78, hy - 1.06); g.lineTo(.8, hy - .86); g.closePath(); g.fill();
+      if (T.flower) { for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283; g.beginPath(); g.arc(.62 + Math.cos(a) * .13, hy - .98 + Math.sin(a) * .13, .11, 0, 7); outlined(g, T.flower, 1, .03); } g.beginPath(); g.arc(.62, hy - .98, .07, 0, 7); g.fillStyle = '#f2d36a'; g.fill(); }
     }
   }
   g.restore();   // head group

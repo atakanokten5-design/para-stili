@@ -1,0 +1,21 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Altı yüz yetmiş dört.", "plan": 0.3, "altyazi": "674."},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Eyfel Kulesi'nde merdivenle çıkabileceğiniz son basamak bu.", "plan": 2.4},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternete göre kulede bin yedi yüz on basamak var.", "plan": 5.9, "altyazi": "İnternete göre kulede 1.710 basamak var."},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bugünkü sayı bin altı yüz altmış beş. Ve hepsine çıkamazsınız.", "plan": 10.3, "altyazi": "Bugünkü sayı 1.665. Ve hepsine çıkamazsınız."},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Ziyaretçi merdiveni ikinci katta bitiyor. Zirveye yalnız asansör çıkıyor.", "plan": 15.2},
+ {"id": "K01", "satir": "K01", "kim": "ziyaretci", "text": "Yukarı çıkmak kaç para?", "plan": 19.6},
+ {"id": "K02", "satir": "K02", "kim": "gisedar", "text": "Hangi kata kadar?", "plan": 21.8},
+ {"id": "K03", "satir": "K03", "kim": "ziyaretci", "text": "En tepeye.", "plan": 23.6},
+ {"id": "L06", "satir": "L06", "kim": "anlatici", "text": "Bu, kendi parasını kendisi kazanan bir kulenin hikâyesi.", "plan": 25.0},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Paris, bin sekiz yüz seksen yedi. Dünya fuarı için bir kule yapılıyor.", "plan": 31.8, "altyazi": "Paris, 1887. Dünya fuarı için bir kule yapılıyor."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Devlet yaklaşık bir buçuk milyon frank veriyor. Kalanını Gustave Eiffel üstleniyor.", "plan": 37.5, "altyazi": "Devlet yaklaşık 1,5 milyon frank veriyor. Kalanını Gustave Eiffel üstleniyor."},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Karşılığında kuleyi yirmi yıl işletme hakkı alıyor.", "plan": 42.8, "altyazi": "Karşılığında kuleyi 20 yıl işletme hakkı alıyor."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Bin sekiz yüz seksen dokuz. Kule açılıyor. Dünyanın en yüksek yapısı.", "plan": 46.3, "altyazi": "1889. Kule açılıyor. Dünyanın en yüksek yapısı."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Fuar boyunca bilet geliri yaklaşık altı buçuk milyon frankı buluyor.", "plan": 51.6, "altyazi": "Fuar boyunca bilet geliri yaklaşık 6,5 milyon frankı buluyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Yapım maliyetinin büyük kısmı ilk yılda geri dönüyor.", "plan": 56.4},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Bin dokuz yüz seksen üç. Yeni asansörler gelince zirveye çıkan sarmal merdiven sökülüyor.", "plan": 60.4, "altyazi": "1983. Yeni asansörler gelince zirveye çıkan sarmal merdiven sökülüyor."},
+ {"id": "D08", "satir": "D08", "kim": "anlatici", "text": "Parçaların çoğu açık artırmada satılıyor. Biri iki bin on altıda beş yüz yirmi üç bin euroyu buluyor.", "plan": 66.6, "altyazi": "Parçaların çoğu açık artırmada satılıyor. Biri 2016'da 523.800 euroyu buluyor."},
+ {"id": "D09", "satir": "D09", "kim": "anlatici", "text": "Basamaklar azalınca sayı da değişiyor.", "plan": 74.6},
+ {"id": "D10", "satir": "D10", "kim": "anlatici", "text": "Altı yüz yetmiş dört basamak. Gerisi asansör.", "plan": 77.2}
+]

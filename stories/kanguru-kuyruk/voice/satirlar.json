@@ -1,0 +1,17 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir dolar. Üstünde beş kanguru.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Ve her birinin aslında beş bacağı var.", "plan": 2.9},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: kuyruğunu yerden kaldırırsanız kanguru zıplayamaz. Bunu gösteren bir çalışma bulamadık.", "plan": 6.4},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Zıplarken kuyruk zaten havada.", "plan": 12.2},
+ {"id": "K01", "satir": "K01", "kim": "turist", "text": "Kuyruğunu tutsam ne olur?", "plan": 14.3},
+ {"id": "K02", "satir": "K02", "kim": "bekci", "text": "Size bir tekme olur.", "plan": 16.6},
+ {"id": "K03", "satir": "K03", "kim": "turist", "text": "Peki kuyruk ne işe yarıyor?", "plan": 18.8},
+ {"id": "K04", "satir": "K04", "kim": "bekci", "text": "Yürürken bir bacak gibi.", "plan": 21.5},
+ {"id": "L05", "satir": "L05", "kim": "anlatici", "text": "Bu bir kuyruğun, ve onu ölçen bir deneyin hikâyesi.", "plan": 23.8},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "İki bin on dört. Araştırmacılar yavaş yürüyen kanguruların ayaklarının ve kuyruğunun altına kuvvet plakası koyuyor.", "plan": 30.9, "altyazi": "2014. Araştırmacılar yavaş yürüyen kanguruların ayaklarının ve kuyruğunun altına kuvvet plakası koyuyor."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Kangurular otlarken ön ayaklarını, arka ayaklarını ve kuyruklarını yere koyuyor. Kuyruk, ön ve arka bacakların toplamı kadar itiyor.", "plan": 38.0},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Yani kuyruk bir denge sopası değil. Beşinci bir bacak.", "plan": 46.5},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Para işine gelince: bin dokuz yüz seksen dörtte Avustralya bir dolarlık banknotu kaldırıp madenî paraya geçiyor.", "plan": 50.9, "altyazi": "Para işine gelince: 1984'te Avustralya bir dolarlık banknotu kaldırıp madenî paraya geçiyor."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Tasarımcı Stuart Devlin paraya beş kanguru koyuyor. Halk ona 'kanguru sürüsü' diyor.", "plan": 58.4},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Bir dolar. Beş kanguru. Yirmi beş bacak.", "plan": 64.2}
+]

@@ -1,0 +1,16 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Bir bina. Tavana kadar raflar. Raflarda milyarlarca hamam böceği.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Ve bu bir hata değil, bir fabrika.", "plan": 4.7},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: hamam böceği kafası olmadan haftalarca yaşar. Bu büyük ölçüde doğru.", "plan": 8.2},
+ {"id": "K01", "satir": "K01", "kim": "bekci", "text": "Kaç tane var içeride?", "plan": 13.9},
+ {"id": "K02", "satir": "K02", "kim": "muhendis", "text": "Altı milyar civarı.", "plan": 16.2},
+ {"id": "K03", "satir": "K03", "kim": "bekci", "text": "Hepsini kim sayıyor?", "plan": 18.0},
+ {"id": "K04", "satir": "K04", "kim": "muhendis", "text": "Kimse. Tartıyoruz.", "plan": 19.8},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu dayanıklı bir böceğin, ve onu işe koşan fabrikaların hikâyesi.", "plan": 21.2},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Hamam böceği burnuyla nefes almaz. Gövdesindeki küçük deliklerle alır. Beyni de tek bir merkezde değil.", "plan": 28.8},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Kafası gidince haftalarca yaşayabilir. Ama su içemez: genelde açlıktan önce susuzluktan ölür.", "plan": 35.9},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Çin'de Xichang'daki bir tesiste yaklaşık altı milyar hamam böceği yetiştiriliyor. Geleneksel ilaç yapımı için.", "plan": 41.6, "altyazi": "Çin'de Xichang'daki bir tesiste yaklaşık 6 milyar hamam böceği yetiştiriliyor. Geleneksel ilaç yapımı için."},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Jinan'da başka bir tesis her gün elli ton yemek atığını hamam böceklerine yediriyor.", "plan": 48.3, "altyazi": "Jinan'da başka bir tesis her gün 50 ton yemek atığını hamam böceklerine yediriyor."},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Böcekler atığı yiyor, sonra kendileri hayvan yemi oluyor.", "plan": 54.5},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Bir bina. Tavana kadar raflar. Ve hiçbiri pes etmiyor.", "plan": 58.5}
+]

@@ -1,0 +1,16 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Sarı, yeşil, kaynayan havuzlar. Havada zehirli buhar.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Burası Etiyopya'da Dallol. Lakabı: cehennemin kapısı.", "plan": 3.8},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "Burası dünyada yerleşim olmuş yerler arasında en yüksek yıllık ortalama sıcaklığın kaydedildiği yer.", "plan": 6.8},
+ {"id": "K01", "satir": "K01", "kim": "kervanci", "text": "Kaç kalıp çıkardın?", "plan": 13.1},
+ {"id": "K02", "satir": "K02", "kim": "madenci", "text": "Devenin taşıyabileceği kadar.", "plan": 14.9},
+ {"id": "K03", "satir": "K03", "kim": "kervanci", "text": "Pazarda bunlarla ne alacağız?", "plan": 16.7},
+ {"id": "K04", "satir": "K04", "kim": "madenci", "text": "Eskiden her şeyi.", "plan": 18.9},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir tuz kalıbının, ve onun para olduğu zamanların hikâyesi.", "plan": 20.7},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Bin dokuz yüz altmış ile altmış altı arasında ölçülen yıllık ortalama: yaklaşık otuz dört virgül altı derece.", "plan": 28.4, "altyazi": "1960–1966 ölçülen yıllık ortalama: yaklaşık 34,6 derece."},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Bu sıcakta insanlar yüzyıllardır tuz kazıyor. Tuz düzgün kalıplar hâlinde kesiliyor. Adı amole.", "plan": 36.4},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Ve bu kalıplar Etiyopya'da yüzyıllarca para olarak dolaşıyor. Tuzla kumaş, tuzla tahıl alınıyor.", "plan": 42.6},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Kervanlar tuzu günlerce yürüyerek pazar kasabalarına taşıyor. Bugün de taşıyorlar.", "plan": 48.8},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Ama artık para değil. İki bin on altı haberlerine göre madende bir kalıp yaklaşık dört birr: yirmi sent kadar.", "plan": 53.6, "altyazi": "Ama artık para değil. 2016 haberlerine göre madende bir kalıp yaklaşık dört birr: yirmi sent kadar."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Cehennemin kapısı. Bir zamanlar, darphanesi.", "plan": 62.5}
+]

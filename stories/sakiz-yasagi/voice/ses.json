@@ -1,0 +1,14 @@
+{
+ "ayri_sesler": true,
+ "sesler": {
+  "memur": {
+   "voice_id": "exRx32NL158PW5v9XGp1",
+   "ad": "Murat - Friendly and Patient"
+  },
+  "yolcu": {
+   "voice_id": "nhdKQlPtAiGaPMemdVVb",
+   "ad": "Efe - Energetic & Friendly"
+  }
+ },
+ "not": "Skeç karakterleri ayrı, lisanslı hazır ElevenLabs kütüphane sesleri (eleven_v4); perde kaydırılmaz."
+}

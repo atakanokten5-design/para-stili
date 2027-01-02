@@ -1,0 +1,17 @@
+[
+ {"id": "L01", "satir": "L01", "kim": "anlatici", "text": "Uzaydan Antarktika. Beyazın ortasında kahverengi lekeler.", "plan": 0.3},
+ {"id": "L02", "satir": "L02", "kim": "anlatici", "text": "Bunlar kaya değil. Penguenler.", "plan": 3.4},
+ {"id": "L03", "satir": "L03", "kim": "anlatici", "text": "İnternetteki bilgi: Antarktika buzlarının yüzde üçü penguen idrarı. Bu rakamın bir kaynağı yok.", "plan": 5.5},
+ {"id": "K01", "satir": "K01", "kim": "pilot", "text": "Bu leke ne?", "plan": 11.7},
+ {"id": "K02", "satir": "K02", "kim": "arastirmaci", "text": "Bir penguen kolonisi.", "plan": 13.5},
+ {"id": "K03", "satir": "K03", "kim": "pilot", "text": "Penguenleri mi görüyoruz?", "plan": 15.3},
+ {"id": "K04", "satir": "K04", "kim": "arastirmaci", "text": "Hayır. Arkalarında bıraktıklarını.", "plan": 17.1},
+ {"id": "L04", "satir": "L04", "kim": "anlatici", "text": "Bu bir lekenin hikâyesi: bilim için de, para için de değerli.", "plan": 18.9},
+ {"id": "D01", "satir": "D01", "kim": "anlatici", "text": "Penguenler idrar etmez. İdrar keseleri yok.", "plan": 27.0},
+ {"id": "D02", "satir": "D02", "kim": "anlatici", "text": "Atıklarını ürik asit olarak, beyaz bir macun hâlinde çıkarırlar. Adı guano.", "plan": 30.1},
+ {"id": "D03", "satir": "D03", "kim": "anlatici", "text": "Guano buzu boyar. İngiliz Antarktika Araştırmaları bu lekelerden imparator penguen kolonilerini uydudan buluyor.", "plan": 35.4},
+ {"id": "D04", "satir": "D04", "kim": "anlatici", "text": "Guanonun bir de altın çağı var. On dokuzuncu yüzyılda deniz kuşlarının guanosu en değerli gübre.", "plan": 41.6},
+ {"id": "D05", "satir": "D05", "kim": "anlatici", "text": "Peru zenginleşiyor. ABD bin sekiz yüz elli altıda sahipsiz guano adalarına el koymasına izin veren bir yasa çıkarıyor.", "plan": 48.7, "altyazi": "Peru zenginleşiyor. ABD 1856'da sahipsiz guano adalarına el koymasına izin veren bir yasa çıkarıyor."},
+ {"id": "D06", "satir": "D06", "kim": "anlatici", "text": "Antarktika'da ise guano satılmıyor. Sadece sayılıyor.", "plan": 57.1},
+ {"id": "D07", "satir": "D07", "kim": "anlatici", "text": "Uzaydan bakınca, buzun üstünde kahverengi lekeler.", "plan": 60.2}
+]

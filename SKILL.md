@@ -57,9 +57,10 @@ başlamadan önce onu baştan sona oku.
    `{ "id": "L01a", "kim": "anlatici", "text": "Bin altı yüz otuz yedi, Hollanda." }`
    - Uzun cümleyi iki satıra böl (`L01a`, `L01b`).
    - Skeç replikleri için `kim` alanına karakteri yaz: `alici`, `satici`…
-   - Karakterin perdesi `voice/ses.json` içinde: `{ "ayri_sesler": false, "perde": { "alici": 1.19, "satici": 0.84 } }`.
-     Sayı, anlatıcının sesine uygulanan perde çarpanı. Dosya yoksa herkes anlatıcının perdesiyle konuşur. Şablonda bu dosya
-     yok; skeç yazınca ekle (örnek: `stories/laleden-yapay-zekaya/voice/ses.json`).
+   - Karakter sesleri `voice/ses.json` içinde. Tercih: her karaktere ayrı bir kütüphane sesi,
+     `{ "ayri_sesler": true, "sesler": { "anne": { "voice_id": "…", "ad": "Deniz" } } }` (örnek:
+     `stories/postayla-bebek/voice/ses.json`). Eski yol, anlatıcının sesini perde ile kaydırmak
+     (`{ "ayri_sesler": false, "perde": { "alici": 1.19 } }`, örnek film), yapay duyuluyor; kullanma.
 5. **Hikâye klasörü.** `stories/_sablon/` klasörünü `stories/<ad>/` olarak kopyala. `story.js` içindeki `SHOTS` tablosunu
    metne göre yaz (aşağıdaki "Hikâye dosyası"). Ses yoksa satır sürelerini tahmin et (Türkçe anlatım ~2,3 kelime/sn) ve
    planları bu sürelere göre kur.
@@ -91,10 +92,17 @@ başlamadan önce onu baştan sona oku.
     node render.mjs <ad> --name=<ad>_v1          # out/<ad>_v1.mp4, 1920×1080, 30 kare/sn, sesli
     ```
     Taslak için `--scale=0.5`, bir parça için `--from=10 --to=16`.
+    - **Dikey (9:16) film:** `--dikey` (1080×1920; `--scale=0.75` ile 810×1440). Pencere 16:9 sahnenin ortasındaki
+      dilimdir; planın kadrajı `story.js` içindeki `DIKEY` tablosunda `[pan, k]` (bkz. `uretim/GUNLUK.md` §2). Altyazıyı
+      `python dikey.py ../stories/<ad> <dikey.mp4> <cikis.mp4> --yerel` basar.
+    - **Satırlar hızlandırılmaz** (`audio/ses.py`, MAX_TEMPO 1,0). Bitmiş bir filmin hızlandırılmış satırlarını geri almak
+      için `python audio/esnet.py ../stories/<ad>`: satırlar doğal hızına döner, film uzar, `story.js` içine
+      `ZAMAN` (film zamanı → çizim zamanı) yazılır; planlar ve sahnelerdeki mutlak zamanlar elle kaydırılmaz.
 
 ## Hikâye dosyası (`story.js`)
 
-`main.js` hikâyeden şunları okur: `DUR`, `FPS`, `NAME`, `SHOTS`, `LINES`, `CUES`, `QUIET`, `setup(ctx)`, `frame(t, ctx)` → look,
+`main.js` hikâyeden şunları okur: `DUR`, `FPS`, `NAME`, `SHOTS` (isteğe bağlı `dikey: {pan, k}`), `LINES`, `CUES`, `QUIET`,
+`ZAMAN` (isteğe bağlı, `audio/esnet.py` yazar), `setup(ctx)`, `frame(t, ctx)` → look,
 `overlay(g, t, ctx, look)`. Şablondaki `story.js` bunların hepsini yapıyor; çoğu zaman yalnız `NAME` (çıktının varsayılan adı),
 `SHOTS`, `DUR` (son planın `t1` değeri), `LINES` ve `QUIET` (bölüm kartının zamanı) değişir.
 
