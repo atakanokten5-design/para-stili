@@ -15,6 +15,12 @@ altında, stok `stok_hedefi` (14) dolu, ya da bu çalışmada 3 film yapıldı. 
 
 Kullanıcı 14.12.2026'da "yayın için onay sorma" dedi (`kuyruk.json` → `onay`). Haftalık toplu onay kalktı.
 
+## Önce analiz, sonra metin (kullanıcı, 2027-01-02)
+
+Film seçmeden ve metin yazmadan önce `otomasyon` dalındaki `analiz/AKIS.md` uygulanır (`../para-stili-otomasyon/analiz/AKIS.md` ya da
+`git show origin/otomasyon:analiz/AKIS.md`): kanal verisi `analiz/cizgi-evren.md`, niş taraması `analiz/nis.py para-film`, kanca seçimi, başlık ve
+açıklama denetimi. `kuyruk.json`'daki `fikir` filmleri analize göre sıralanır, sonra ilki alınır. Film klasörüne `analiz.md` yazılır.
+
 ## Video stili: cizgi-hikaye (kullanıcı, 2027-01-01: "bu skill artık para stili yerine, bütün otomasyonlara")
 
 Yeni bölümler ve filmler artık para-stili motoruyla (`engine/`) değil, `cizgi-hikaye` skill'iyle yapılır:
